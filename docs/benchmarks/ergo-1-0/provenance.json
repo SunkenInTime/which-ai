@@ -1,0 +1,158 @@
+{
+ "model": "amazon/ergo-1.0",
+ "modelLabel": "Ergo 1.0",
+ "date": "2026-12-01",
+ "provider": "OpenRouter (pay per token), OpenCode provider openrouter, model amazon/ergo-1.0, served by Amazon Bedrock (OpenRouter endpoint amazon-bedrock/global, the only provider listed on release day)",
+ "price": "USD 1 per million input tokens, 3 per million output tokens, 0.03 per million cached input tokens",
+ "runner": "OpenCode 1.19.6 (the pinned copy the GLM 5.4 runs used), headless (opencode run --format json), on t3os (Ubuntu 26.04, Ryzen 7 5700U)",
+ "reasoningEffort": "Fixed. Reasoning is always on and OpenRouter lists no effort control for this model (supports_reasoning_effort false). reasoning.effort none returns 400 'Reasoning is mandatory'; low and max gave the same range of reasoning tokens in a check. No --variant was passed. Amazon's Bedrock setup page sets reasoningEffort medium in its examples; whether Bedrock's own API honours it was not tested.",
+ "contextWindow": 1048568,
+ "outputTokenCap": 131072,
+ "inputModalities": "text only. OpenCode drops Playwright screenshots for a text-only model; in an unscored check Ergo analysed the PNG's pixels with Python instead and misread the test page's text.",
+ "wrapper": "sudo unshare --mount (private mount namespace, no user namespace): the run's own tmp folder bound over /tmp, then setpriv back to the normal user with env -i and the listed environment",
+ "isolation": "Fresh HOME and XDG config/data/cache/state folders per session, holding only an OpenCode config with the OpenRouter provider (API key read from a file outside the session's folders, Ergo declared with its limits), one MCP server (the browser) and OpenCode's built-in customize-opencode skill denied. OpenCode ran with --pure (no external plugins) and --auto (every permission approved). Same runner and isolation as the GLM 5.4 runs, whose file-access trace showed OpenCode read no instruction files outside the workspace. An unscored preflight listed one skill (design-taste-frontend) and one rules file (the starter's AGENTS.md). Context isolation, not a filesystem jail.",
+ "browser": "Playwright MCP 0.0.83, --browser chromium --isolated --headless --viewport-size 1440x960 --image-responses allow, Chromium 1247",
+ "starter": "Next.js 16.3.8 / React 19.2.8 starter @eeeb008, the same tarball as the GLM 5.4, SWE-2.1, GPT-6.2 Astra and Fable 5.2 runs",
+ "starterLockfileSha256": "ce550054f4cc7927b16ae799d6108b8e122542ea0f17dd57142fbbd4ec1cb915",
+ "skillLocation": "work/.agents/skills/<name>, byte-identical to the GLM 5.4 run's inputs",
+ "assignedSkillSha256": {
+  "frontend-design/SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+ },
+ "costNote": "estimatedCostUsd prices input and cache writes at USD 1/M, cache reads at 0.03/M and output plus reasoning tokens at 3/M. OpenCode's own figure (opencodeCostUsd) comes from the run config's price table and leaves out cache writes, so it reads low; OpenRouter billed more than its sum.",
+ "promptPolicy": "Gallery prompt with only the port (3531, 3532) changed; one prompt per session, no follow-ups or resumes.",
+ "sessionsRanConcurrently": true,
+ "conditions": {
+  "no-skills": {
+   "baselineCommit": "f42c28cf3bbf031d356a6e9350d6aaa0f3043ce7",
+   "attempts": [
+    {
+     "label": "no-skills",
+     "started": "2026-12-01T21:57:10.162Z",
+     "finished": "2026-12-01T21:59:54.557Z",
+     "exitCode": 0,
+     "steps": 22,
+     "toolCalls": 27,
+     "opencodeCostUsd": 0.117819,
+     "estimatedCostUsd": 0.164101,
+     "maxReasoningTokensInOneStep": 2363,
+     "stepFinishReasons": {
+      "tool-calls": 21,
+      "stop": 1
+     },
+     "tokens": {
+      "input": 88,
+      "output": 22945,
+      "reasoning": 9732,
+      "cacheRead": 656668,
+      "cacheWrite": 46282
+     },
+     "error": null,
+     "promptFile": "no-skills.txt",
+     "promptSha256": "4d7229448330a7975616b0ce8ed658c137842075ab665e2579a1dc5e1aff4234",
+     "argv": [
+      "run",
+      "--pure",
+      "--auto",
+      "--format",
+      "json",
+      "--print-logs",
+      "--log-level",
+      "INFO",
+      "-m",
+      "openrouter/amazon/ergo-1.0",
+      "--dir",
+      "/home/dara/Code/bench-ergo/no-skills/work",
+      "<prompt file contents>"
+     ],
+     "environment": {
+      "HOME": "/home/dara/Code/bench-ergo/no-skills/home",
+      "XDG_CONFIG_HOME": "/home/dara/Code/bench-ergo/no-skills/home/.config",
+      "XDG_DATA_HOME": "/home/dara/Code/bench-ergo/no-skills/home/.local/share",
+      "XDG_CACHE_HOME": "/home/dara/Code/bench-ergo/no-skills/home/.cache",
+      "XDG_STATE_HOME": "/home/dara/Code/bench-ergo/no-skills/home/.local/state",
+      "TMPDIR": "/home/dara/Code/bench-ergo/no-skills/tmp",
+      "PATH": "/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "TERM": "dumb",
+      "USER": "dara",
+      "CHROME_PATH": "/home/dara/Code/bench-ergo/ms-playwright/chromium-1247/chrome-linux64/chrome",
+      "PLAYWRIGHT_BROWSERS_PATH": "/home/dara/Code/bench-ergo/ms-playwright",
+      "npm_config_cache": "/home/dara/Code/bench-ergo/npm-cache",
+      "OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX": "131072"
+     }
+    }
+   ]
+  },
+  "frontend-design": {
+   "baselineCommit": "5ac34a6dfd06a95c5d3e936abba933d1b32d706b",
+   "attempts": [
+    {
+     "label": "frontend-design",
+     "started": "2026-12-01T21:57:10.183Z",
+     "finished": "2026-12-01T22:01:06.454Z",
+     "exitCode": 0,
+     "steps": 21,
+     "toolCalls": 34,
+     "opencodeCostUsd": 0.201888,
+     "estimatedCostUsd": 0.274037,
+     "maxReasoningTokensInOneStep": 5853,
+     "stepFinishReasons": {
+      "tool-calls": 20,
+      "stop": 1
+     },
+     "tokens": {
+      "input": 84,
+      "output": 37399,
+      "reasoning": 20126,
+      "cacheRead": 974300,
+      "cacheWrite": 72149
+     },
+     "error": null,
+     "promptFile": "frontend-design.txt",
+     "promptSha256": "35418743921c5fdd6588061f7ba8d0246d6883d72ac664bd7ad72ce8d323d69e",
+     "argv": [
+      "run",
+      "--pure",
+      "--auto",
+      "--format",
+      "json",
+      "--print-logs",
+      "--log-level",
+      "INFO",
+      "-m",
+      "openrouter/amazon/ergo-1.0",
+      "--dir",
+      "/home/dara/Code/bench-ergo/frontend-design/work",
+      "<prompt file contents>"
+     ],
+     "environment": {
+      "HOME": "/home/dara/Code/bench-ergo/frontend-design/home",
+      "XDG_CONFIG_HOME": "/home/dara/Code/bench-ergo/frontend-design/home/.config",
+      "XDG_DATA_HOME": "/home/dara/Code/bench-ergo/frontend-design/home/.local/share",
+      "XDG_CACHE_HOME": "/home/dara/Code/bench-ergo/frontend-design/home/.cache",
+      "XDG_STATE_HOME": "/home/dara/Code/bench-ergo/frontend-design/home/.local/state",
+      "TMPDIR": "/home/dara/Code/bench-ergo/frontend-design/tmp",
+      "PATH": "/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "TERM": "dumb",
+      "USER": "dara",
+      "CHROME_PATH": "/home/dara/Code/bench-ergo/ms-playwright/chromium-1247/chrome-linux64/chrome",
+      "PLAYWRIGHT_BROWSERS_PATH": "/home/dara/Code/bench-ergo/ms-playwright",
+      "npm_config_cache": "/home/dara/Code/bench-ergo/npm-cache",
+      "OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX": "131072"
+     }
+    }
+   ]
+  }
+ },
+ "discardedBeforeScoring": [
+  {
+   "what": "preflight",
+   "why": "Unscored check: the session listed one skill (design-taste-frontend) and one rules file (the starter's AGENTS.md)."
+  },
+  {
+   "what": "preflight-vision",
+   "why": "Unscored check of screenshot handling: OpenCode dropped the image for the text-only model; Ergo analysed the PNG with Python and misread the page's text (KESTREL as DEMO)."
+  }
+ ]
+}

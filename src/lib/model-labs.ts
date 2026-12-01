@@ -13,7 +13,8 @@ export type LabSlug =
   | "z-ai"
   | "cursor"
   | "cognition"
-  | "deepseek";
+  | "deepseek"
+  | "amazon";
 
 export interface ModelLab {
   slug: LabSlug;
@@ -77,6 +78,7 @@ const MODEL_TO_LAB: Record<ModelSlug, ModelLab> = {
   "swe-2": { slug: "cognition", label: "Cognition" },
   "swe-2-flash": { slug: "cognition", label: "Cognition" },
   "swe-2.1": { slug: "cognition", label: "Cognition" },
+  "ergo-1.0": { slug: "amazon", label: "Amazon" },
 };
 
 export const LAB_OPTIONS: ModelLab[] = [
@@ -92,6 +94,7 @@ export const LAB_OPTIONS: ModelLab[] = [
   { slug: "z-ai", label: "Z.ai" },
   { slug: "cursor", label: "Cursor" },
   { slug: "cognition", label: "Cognition" },
+  { slug: "amazon", label: "Amazon" },
 ];
 
 export function getModelLab(model: ModelSlug): ModelLab {
