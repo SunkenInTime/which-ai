@@ -62,6 +62,7 @@ const MODEL_BRAND_LOGO: Record<ModelSlug, ModelBrandLogoPaths> = {
   "swe-2": { light: "/cognition.svg", dark: "/cognition-dark.svg" },
   "swe-2-flash": { light: "/cognition.svg", dark: "/cognition-dark.svg" },
   "swe-2.1": { light: "/cognition.svg", dark: "/cognition-dark.svg" },
+  "ergo-1.0": { light: "/amazon.svg", dark: "/amazon-dark.svg" },
 };
 
 export function getModelBrandLogoPath(model: ModelSlug): string {

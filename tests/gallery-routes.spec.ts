@@ -172,6 +172,16 @@ const sampleRouteSmokeCases = [
   { group: "with-taste-skill", model: "gemini-4-argon", iteration: "4" },
   { group: "with-taste-skill", model: "gemini-4-argon", iteration: "5" },
 
+  { group: "without-design-skill", model: "ergo-1.0", iteration: "1" },
+  { group: "without-design-skill", model: "ergo-1.0", iteration: "2" },
+  { group: "without-design-skill", model: "ergo-1.0", iteration: "3" },
+  { group: "without-design-skill", model: "ergo-1.0", iteration: "4" },
+  { group: "without-design-skill", model: "ergo-1.0", iteration: "5" },
+  { group: "with-design-skill", model: "ergo-1.0", iteration: "1" },
+  { group: "with-design-skill", model: "ergo-1.0", iteration: "2" },
+  { group: "with-design-skill", model: "ergo-1.0", iteration: "3" },
+  { group: "with-design-skill", model: "ergo-1.0", iteration: "4" },
+  { group: "with-design-skill", model: "ergo-1.0", iteration: "5" },
   { group: "without-design-skill", model: "swe-2.1", iteration: "1" },
   { group: "without-design-skill", model: "swe-2.1", iteration: "2" },
   { group: "without-design-skill", model: "swe-2.1", iteration: "3" },
@@ -860,6 +870,16 @@ test("With Gemini Design Skill pages draw their headings in their own fonts and 
   await page.goto("/preview/with-gemini-design-skill/opus-5.5/5");
   await page.getByRole("link", { name: "Kept home" }).click();
   await expect(page).toHaveURL(/\/preview\/with-gemini-design-skill\/opus-5\.5\/5#top$/);
+});
+
+test("Ergo 1.0 With Design Skill logos stay in the compare pane", async ({ page }) => {
+  // The source's logos linked to "/<n>"; like SWE-2.1's, they now scroll to the top of the design instead of loading a
+  // gallery page inside a compare or Lab Guess pane.
+  for (const iteration of ["1", "2", "3", "4", "5"]) {
+    await page.goto(`/preview/with-design-skill/ergo-1.0/${iteration}`);
+    await page.locator('header a[href="#top"]').first().click();
+    await expect(page).toHaveURL(new RegExp(`/preview/with-design-skill/ergo-1\\.0/${iteration}#top$`));
+  }
 });
 
 test("SWE-2.1 Without Design Skill logos stay in the compare pane", async ({ page }) => {

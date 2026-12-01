@@ -20,6 +20,7 @@ const LAB_ALIASES: Record<LabSlug, string[]> = {
   cursor: ["anysphere", "composer"],
   cognition: ["devin", "swe", "swe bench", "swe-bench", "windsurf"],
   deepseek: ["deep seek", "high-flyer"],
+  amazon: ["aws", "bedrock", "amazon frontier model research", "fmr", "nova"],
 };
 
 const MODEL_ALIASES: Partial<Record<ModelSlug, string[]>> = {
@@ -58,6 +59,7 @@ const MODEL_ALIASES: Partial<Record<ModelSlug, string[]>> = {
   "muse-spark-1.3": ["muse", "spark"],
   "muse-wonder-1.0": ["muse", "wonder", "muse wonder", "muse-wonder-1.0", "extra high", "xhigh"],
   "swe-2": ["swe2", "swe 2", "swe-2 max"],
+  "ergo-1.0": ["ergo", "ergo 1.0", "ergo-1", "amazon ergo", "bedrock", "openrouter", "opencode"],
   "swe-2.1": ["swe 2.1", "swe2.1", "swe-2-1", "swe 21", "devin", "cognition", "swe-2-1-xhigh", "xhigh", "extra high"],
   "swe-2-flash": ["swe 2 flash", "swe2 flash", "swe-2 flash", "flash", "devin", "swe-2-flash-high"],
 };

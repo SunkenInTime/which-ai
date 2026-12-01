@@ -62,7 +62,8 @@ export type ModelSlug =
   | "terra"
   | "swe-2"
   | "swe-2-flash"
-  | "swe-2.1";
+  | "swe-2.1"
+  | "ergo-1.0";
 /** `"{group}/{model}"`, for per-entry data such as added dates and run costs. */
 export type GalleryEntryKey = `${GalleryGroupSlug}/${ModelSlug}`;
 export type IterationId = "1" | "2" | "3" | "4" | "5";

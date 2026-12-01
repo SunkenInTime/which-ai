@@ -69,6 +69,7 @@ const GUESS_OPTIONS: GuessOption[] = [
   { slug: "z-ai", label: "GLM", logoLightPath: "/glm.webp" },
   { slug: "cursor", label: "Composer", logoLightPath: "/cursor-composer.webp" },
   { slug: "cognition", label: "SWE", logoLightPath: "/cognition.svg", logoDarkPath: "/cognition-dark.svg" },
+  { slug: "amazon", label: "Ergo", logoLightPath: "/amazon.svg", logoDarkPath: "/amazon-dark.svg" },
 ] as const;
 
 function shuffle<T>(items: readonly T[]): T[] {
