@@ -369,8 +369,13 @@ for (const [n, page] of Object.entries(config.pages)) {
   const texts = [css, body ?? "", ...rewritten.map((text) => renameMarkupFamilies(text, families, n)), ...scripts];
   if (body) texts[1] = renameMarkupFamilies(body, families, n);
   let assets = await hostAssets(texts, n, pageRoot);
-  // A React file rewritten by an earlier run names only local copies now; keep that run's record of where they came from.
-  if (rewrite.length && assets.length === 0) assets = previous.get(n)?.assets ?? [];
+  // A React file rewritten by an earlier run names local copies; keep that run's record of where each one came from,
+  // for every copy the files still use, alongside anything this run hosted.
+  if (rewrite.length) {
+    const all = texts.join("\n");
+    const kept = (previous.get(n)?.assets ?? []).filter((a) => !assets.some((b) => b.to === a.to) && all.includes(a.to));
+    assets = [...kept, ...assets];
+  }
   [css, body] = texts;
   await Promise.all(rewrite.map((file, i) => fs.writeFile(file, texts[2 + i])));
   scripts = texts.slice(2 + rewrite.length);
