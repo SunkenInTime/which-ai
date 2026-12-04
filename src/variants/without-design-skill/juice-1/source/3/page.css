@@ -2059,17 +2059,17 @@
     }
 
     [data-source-html="3"] .arrow-link .link-arrow,[data-source-html="3"].arrow-link .link-arrow,[data-source-html="3"] 
-    .btn-offer .offer-arrow,[data-source-html="3"]
-    .btn-offer .offer-arrow,[data-source-html="3"] 
+    .btn-offer .offer-arrow,
+    [data-source-html="3"].btn-offer .offer-arrow,[data-source-html="3"] 
     .use-case-thumb-inner {
       transition: none !important;
     }
 
     [data-source-html="3"] .arrow-link:hover .link-arrow,[data-source-html="3"].arrow-link:hover .link-arrow,[data-source-html="3"] 
-    .btn-offer:hover .offer-arrow,[data-source-html="3"]
-    .btn-offer:hover .offer-arrow,[data-source-html="3"] 
-    .use-case-card:hover .use-case-thumb-inner,[data-source-html="3"]
-    .use-case-card:hover .use-case-thumb-inner,[data-source-html="3"] 
+    .btn-offer:hover .offer-arrow,
+    [data-source-html="3"].btn-offer:hover .offer-arrow,[data-source-html="3"] 
+    .use-case-card:hover .use-case-thumb-inner,
+    [data-source-html="3"].use-case-card:hover .use-case-thumb-inner,[data-source-html="3"] 
     .btn-offer:active {
       transform: none !important;
     }

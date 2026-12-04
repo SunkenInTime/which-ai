@@ -62,7 +62,12 @@ function remapSelectors(selector, n) {
         sel.nodes.length > firstCompound.length;
       if (couldMatchRoot) {
         const onRoot = sel.clone();
-        onRoot.prepend(pageRootNode(n));
+        // The root attribute takes over the first node's leading whitespace (a line break in a multi-line list);
+        // left in between them, it would be a descendant combinator again.
+        const pageRoot = pageRootNode(n);
+        pageRoot.spaces.before = onRoot.first.spaces.before;
+        onRoot.first.spaces.before = "";
+        onRoot.prepend(pageRoot);
         additions.push([sel, onRoot]);
       }
       sel.prepend(selectorParser.combinator({ value: " " }));

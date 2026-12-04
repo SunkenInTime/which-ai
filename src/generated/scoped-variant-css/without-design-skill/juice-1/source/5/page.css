@@ -1968,8 +1968,8 @@
       }
 
       :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .email-input,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
-      .closing-form .btn-primary,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
-      .closing-form .btn-primary {
+      .closing-form .btn-primary,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+      [data-source-html="5"].closing-form .btn-primary {
         width: 100%;
       }
 
@@ -1996,16 +1996,16 @@
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .hero-line,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .hero-line,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
-      .js-motion .hero-fade,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
-      .js-motion .hero-fade,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
-      .js-motion .hero-stage,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
-      .js-motion .hero-stage,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
-      .js-motion .app-window,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
-      .js-motion .app-window,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
-      .js-motion .reveal-item,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
-      .js-motion .reveal-item,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
-      .js-motion .testimonial-portrait,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
-      .js-motion .testimonial-portrait {
+      .js-motion .hero-fade,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+      [data-source-html="5"].js-motion .hero-fade,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .js-motion .hero-stage,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+      [data-source-html="5"].js-motion .hero-stage,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .js-motion .app-window,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+      [data-source-html="5"].js-motion .app-window,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .js-motion .reveal-item,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+      [data-source-html="5"].js-motion .reveal-item,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .js-motion .testimonial-portrait,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+      [data-source-html="5"].js-motion .testimonial-portrait {
         opacity: 1 !important;
         transform: none !important;
         clip-path: none !important;

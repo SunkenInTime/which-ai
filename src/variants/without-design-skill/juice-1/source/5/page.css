@@ -1968,8 +1968,8 @@
       }
 
       [data-source-html="5"] .email-input,[data-source-html="5"] 
-      .closing-form .btn-primary,[data-source-html="5"]
-      .closing-form .btn-primary {
+      .closing-form .btn-primary,
+      [data-source-html="5"].closing-form .btn-primary {
         width: 100%;
       }
 
@@ -1996,16 +1996,16 @@
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       [data-source-html="5"] .js-motion .hero-line,[data-source-html="5"].js-motion .hero-line,[data-source-html="5"] 
-      .js-motion .hero-fade,[data-source-html="5"]
-      .js-motion .hero-fade,[data-source-html="5"] 
-      .js-motion .hero-stage,[data-source-html="5"]
-      .js-motion .hero-stage,[data-source-html="5"] 
-      .js-motion .app-window,[data-source-html="5"]
-      .js-motion .app-window,[data-source-html="5"] 
-      .js-motion .reveal-item,[data-source-html="5"]
-      .js-motion .reveal-item,[data-source-html="5"] 
-      .js-motion .testimonial-portrait,[data-source-html="5"]
-      .js-motion .testimonial-portrait {
+      .js-motion .hero-fade,
+      [data-source-html="5"].js-motion .hero-fade,[data-source-html="5"] 
+      .js-motion .hero-stage,
+      [data-source-html="5"].js-motion .hero-stage,[data-source-html="5"] 
+      .js-motion .app-window,
+      [data-source-html="5"].js-motion .app-window,[data-source-html="5"] 
+      .js-motion .reveal-item,
+      [data-source-html="5"].js-motion .reveal-item,[data-source-html="5"] 
+      .js-motion .testimonial-portrait,
+      [data-source-html="5"].js-motion .testimonial-portrait {
         opacity: 1 !important;
         transform: none !important;
         clip-path: none !important;

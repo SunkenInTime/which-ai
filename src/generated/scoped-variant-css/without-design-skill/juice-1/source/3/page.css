@@ -2059,17 +2059,17 @@
     }
 
     :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] .arrow-link .link-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"].arrow-link .link-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] 
-    .btn-offer .offer-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"]
-    .btn-offer .offer-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] 
+    .btn-offer .offer-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+    [data-source-html="3"].btn-offer .offer-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] 
     .use-case-thumb-inner {
       transition: none !important;
     }
 
     :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] .arrow-link:hover .link-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"].arrow-link:hover .link-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] 
-    .btn-offer:hover .offer-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"]
-    .btn-offer:hover .offer-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] 
-    .use-case-card:hover .use-case-thumb-inner,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"]
-    .use-case-card:hover .use-case-thumb-inner,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] 
+    .btn-offer:hover .offer-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+    [data-source-html="3"].btn-offer:hover .offer-arrow,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] 
+    .use-case-card:hover .use-case-thumb-inner,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+    [data-source-html="3"].use-case-card:hover .use-case-thumb-inner,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="3"] 
     .btn-offer:active {
       transform: none !important;
     }

@@ -57,40 +57,81 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
       cleanups.push(() => target.removeEventListener(type, listener, options));
     };
 
+  // Scripts request a frame or timeout on every scroll, so only the pending ones are kept: each leaves its set when it
+  // runs, and whatever is still pending when the design goes is cancelled.
+  const timeouts = new Set<number>();
+  const intervals = new Set<number>();
+  const frames = new Set<number>();
+  cleanups.push(() => {
+    timeouts.forEach((id) => window.clearTimeout(id));
+    intervals.forEach((id) => window.clearInterval(id));
+    frames.forEach((id) => window.cancelAnimationFrame(id));
+  });
+
   const timers = {
     setTimeout: (handler: TimerHandler, ms?: number, ...args: unknown[]) => {
-      const id = window.setTimeout(handler, ms, ...args);
-      cleanups.push(() => window.clearTimeout(id));
+      const id: number = window.setTimeout(
+        typeof handler === "function"
+          ? (...callArgs: unknown[]) => {
+              timeouts.delete(id);
+              handler(...callArgs);
+            }
+          : handler,
+        ms,
+        ...args,
+      );
+      timeouts.add(id);
       return id;
+    },
+    clearTimeout: (id?: number) => {
+      if (id !== undefined) timeouts.delete(id);
+      window.clearTimeout(id);
     },
     setInterval: (handler: TimerHandler, ms?: number, ...args: unknown[]) => {
       const id = window.setInterval(handler, ms, ...args);
-      cleanups.push(() => window.clearInterval(id));
+      intervals.add(id);
       return id;
     },
+    clearInterval: (id?: number) => {
+      if (id !== undefined) intervals.delete(id);
+      window.clearInterval(id);
+    },
     requestAnimationFrame: (callback: FrameRequestCallback) => {
-      const id = window.requestAnimationFrame((t) => {
+      const id: number = window.requestAnimationFrame((t) => {
+        frames.delete(id);
         if (live) callback(t);
       });
-      cleanups.push(() => window.cancelAnimationFrame(id));
+      frames.add(id);
       return id;
+    },
+    cancelAnimationFrame: (id: number) => {
+      frames.delete(id);
+      window.cancelAnimationFrame(id);
     },
   };
 
   // Observers the scripts make are disconnected with the design, so a reveal can't fire on a page that has gone.
+  // Where a browser lacks one, the scripts get undefined, so their own `'IntersectionObserver' in window` fallbacks
+  // still run.
   const observers = {
-    IntersectionObserver: class extends IntersectionObserver {
-      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
-        super(callback, options);
-        cleanups.push(() => this.disconnect());
-      }
-    },
-    ResizeObserver: class extends ResizeObserver {
-      constructor(callback: ResizeObserverCallback) {
-        super(callback);
-        cleanups.push(() => this.disconnect());
-      }
-    },
+    IntersectionObserver:
+      typeof IntersectionObserver === "function"
+        ? class extends IntersectionObserver {
+            constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+              super(callback, options);
+              cleanups.push(() => this.disconnect());
+            }
+          }
+        : undefined,
+    ResizeObserver:
+      typeof ResizeObserver === "function"
+        ? class extends ResizeObserver {
+            constructor(callback: ResizeObserverCallback) {
+              super(callback);
+              cleanups.push(() => this.disconnect());
+            }
+          }
+        : undefined,
     MutationObserver: class extends MutationObserver {
       constructor(callback: MutationCallback) {
         super(callback);
@@ -124,6 +165,9 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
         "setTimeout",
         "setInterval",
         "requestAnimationFrame",
+        "clearTimeout",
+        "clearInterval",
+        "cancelAnimationFrame",
         "IntersectionObserver",
         "ResizeObserver",
         "MutationObserver",
@@ -138,6 +182,9 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
         timers.setTimeout,
         timers.setInterval,
         timers.requestAnimationFrame,
+        timers.clearTimeout,
+        timers.clearInterval,
+        timers.cancelAnimationFrame,
         observers.IntersectionObserver,
         observers.ResizeObserver,
         observers.MutationObserver,
