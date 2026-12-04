@@ -1,0 +1,440 @@
+{
+  "api": {
+    "base_url": "https://api.tryjuice.ai/v1",
+    "openapi_version": "2026-10-15",
+    "client": "curl, from t3os (Ubuntu 26.04)"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/generations",
+      "body": {
+        "prompt": "I want you to design the landing page for a note-taking application as essentially a second brain.",
+        "model": "juice-1",
+        "external_reference": "which-ai-1",
+        "wait": "completed",
+        "wait_timeout_ms": 60000
+      },
+      "produced": [
+        "1"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/generations",
+      "body": {
+        "prompt": "I want you to design the landing page for a note-taking application as essentially a second brain.",
+        "model": "juice-1",
+        "external_reference": "which-ai-2-5",
+        "count": 4
+      },
+      "produced": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  ],
+  "fetched_with": "GET /generations/{id}?include=artifacts; artifacts.html is saved verbatim as src/variants/without-design-skill/juice-1/source/originals/<n>.html",
+  "generations": [
+    {
+      "iteration": "1",
+      "id": "gen__CtLEzcBMELamZTEaIzhh_Zx",
+      "model": "juice-1",
+      "source": "api",
+      "seed": null,
+      "external_reference": "which-ai-1",
+      "title": "Mindspark \u2014 Build your second brain",
+      "created_at": "2026-12-04T18:23:40.947Z",
+      "started_at": "2026-12-04T18:23:40.987Z",
+      "completed_at": "2026-12-04T18:28:18.107Z",
+      "attempts": 1,
+      "stages": {
+        "page": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:23:40.995Z",
+          "completed_at": "2026-12-04T18:28:17.802Z",
+          "duration_ms": 276807,
+          "chars": 84844,
+          "finish_reason": "stop"
+        },
+        "images": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:24:25.657Z",
+          "completed_at": "2026-12-04T18:28:18.107Z",
+          "duration_ms": 232449,
+          "generated": 5,
+          "total": 5
+        }
+      },
+      "usage": {
+        "prompt_tokens": 11880,
+        "completion_tokens": 38431,
+        "images_generated": 5
+      },
+      "warnings": [],
+      "html_chars": 84902,
+      "assets": [
+        {
+          "url": "https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/0.jpg",
+          "width": 1024,
+          "height": 1273,
+          "alt": "Black-and-white chest-up portrait of a short-haired man in a dark jacket over a light collared shirt against a soft pale grey background",
+          "content_type": "image/jpeg",
+          "bytes": 95088
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/1.jpg",
+          "width": 1536,
+          "height": 834,
+          "alt": "illustration: deep indigo pixel-art night sky with scattered small stars and a faint horizon",
+          "content_type": "image/jpeg",
+          "bytes": 59774
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/2.jpg",
+          "width": 1536,
+          "height": 834,
+          "alt": "illustration: pixel-art outdoor scene of turquoise water against a vertical wooden pier post in warm brown with dark foliage",
+          "content_type": "image/jpeg",
+          "bytes": 99006
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/3.jpg",
+          "width": 1536,
+          "height": 990,
+          "alt": "illustration: soft pixel-art mountain landscape in mint and seafoam greens with layered ridges, pale mist bands, and dark pine trees",
+          "content_type": "image/jpeg",
+          "bytes": 75205
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/4.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "Portrait of a dark-haired person in warm indoor light",
+          "content_type": "image/jpeg",
+          "bytes": 92076
+        }
+      ]
+    },
+    {
+      "iteration": "2",
+      "id": "gen_sGVeHqu59oZRJztkb4XEQdSa",
+      "model": "juice-1",
+      "source": "api",
+      "seed": null,
+      "external_reference": "which-ai-2-5",
+      "title": "Brain \u2014 Infinitely Scalable Second Brain",
+      "created_at": "2026-12-04T18:28:39.270Z",
+      "started_at": "2026-12-04T18:28:39.309Z",
+      "completed_at": "2026-12-04T18:32:50.487Z",
+      "attempts": 1,
+      "stages": {
+        "page": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:28:39.315Z",
+          "completed_at": "2026-12-04T18:32:50.474Z",
+          "duration_ms": 251160,
+          "chars": 68927,
+          "finish_reason": "stop"
+        },
+        "images": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:29:18.749Z",
+          "completed_at": "2026-12-04T18:32:50.487Z",
+          "duration_ms": 211738,
+          "generated": 0,
+          "total": 0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 10215,
+        "completion_tokens": 35083,
+        "images_generated": 0
+      },
+      "warnings": [],
+      "html_chars": 68927,
+      "assets": []
+    },
+    {
+      "iteration": "3",
+      "id": "gen_UEH71olWsg8iqqzMneyRApJa",
+      "model": "juice-1",
+      "source": "api",
+      "seed": null,
+      "external_reference": "which-ai-2-5",
+      "title": "Turtlemind \u2014 A second brain for every human",
+      "created_at": "2026-12-04T18:28:39.270Z",
+      "started_at": "2026-12-04T18:28:39.315Z",
+      "completed_at": "2026-12-04T18:32:45.884Z",
+      "attempts": 1,
+      "stages": {
+        "page": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:28:39.322Z",
+          "completed_at": "2026-12-04T18:32:45.859Z",
+          "duration_ms": 246537,
+          "chars": 67628,
+          "finish_reason": "stop"
+        },
+        "images": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:29:26.053Z",
+          "completed_at": "2026-12-04T18:32:45.884Z",
+          "duration_ms": 199831,
+          "generated": 0,
+          "total": 0
+        }
+      },
+      "usage": {
+        "prompt_tokens": 11420,
+        "completion_tokens": 33692,
+        "images_generated": 0
+      },
+      "warnings": [],
+      "html_chars": 67628,
+      "assets": []
+    },
+    {
+      "iteration": "4",
+      "id": "gen_L7VW7IQtr5vmZSSPKRRXy1HF",
+      "model": "juice-1",
+      "source": "api",
+      "seed": null,
+      "external_reference": "which-ai-2-5",
+      "title": "Basin \u2014 Your second brain for information",
+      "created_at": "2026-12-04T18:28:39.270Z",
+      "started_at": "2026-12-04T18:28:39.322Z",
+      "completed_at": "2026-12-04T18:32:52.425Z",
+      "attempts": 1,
+      "stages": {
+        "page": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:28:39.327Z",
+          "completed_at": "2026-12-04T18:32:50.674Z",
+          "duration_ms": 251347,
+          "chars": 75598,
+          "finish_reason": "stop"
+        },
+        "images": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:29:22.036Z",
+          "completed_at": "2026-12-04T18:32:52.425Z",
+          "duration_ms": 210389,
+          "generated": 15,
+          "total": 15
+        }
+      },
+      "usage": {
+        "prompt_tokens": 10611,
+        "completion_tokens": 35188,
+        "images_generated": 15
+      },
+      "warnings": [],
+      "html_chars": 75846,
+      "assets": [
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/0.webp",
+          "width": 1067,
+          "height": 1067,
+          "alt": "illustration: cutout small hand-drawn figure of a person in a high chair facing a laptop, loose dark outlines with yellow, green and pink fills",
+          "content_type": "image/webp",
+          "bytes": 85580
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/1.jpg",
+          "width": 1600,
+          "height": 788,
+          "alt": "illustration: wide softly painted mountain landscape on pale grey ground, rolling green and ochre hills receding to pale blue peaks in mist, dark pine trees on slopes and still lake reflecting them in lower right, flat matte colour with gentle gradients, no outlines, no people",
+          "content_type": "image/jpeg",
+          "bytes": 57697
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/2.webp",
+          "width": 913,
+          "height": 913,
+          "alt": "illustration: cutout loose dark-outlined padlocked briefcase with yellow clasp",
+          "content_type": "image/webp",
+          "bytes": 32528
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/3.webp",
+          "width": 942,
+          "height": 942,
+          "alt": "illustration: cutout small dark-outlined magnifying glass with green rim",
+          "content_type": "image/webp",
+          "bytes": 35134
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/4.webp",
+          "width": 1042,
+          "height": 1042,
+          "alt": "illustration: cutout small dark-outlined folder tag in green and yellow",
+          "content_type": "image/webp",
+          "bytes": 42990
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/5.webp",
+          "width": 968,
+          "height": 968,
+          "alt": "illustration: cutout loose dark-outlined drawing of a curled classical scroll with strokes of pale green",
+          "content_type": "image/webp",
+          "bytes": 38666
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/6.webp",
+          "width": 856,
+          "height": 856,
+          "alt": "illustration: cutout small upright dark-outlined document with folded corner and pale blue lines",
+          "content_type": "image/webp",
+          "bytes": 18782
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/7.webp",
+          "width": 938,
+          "height": 938,
+          "alt": "illustration: cutout loose dark-outlined magnifying glass with short angled handle",
+          "content_type": "image/webp",
+          "bytes": 35770
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/8.webp",
+          "width": 1005,
+          "height": 1005,
+          "alt": "illustration: cutout small dark-outlined telescope with yellow lens",
+          "content_type": "image/webp",
+          "bytes": 41892
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/9.webp",
+          "width": 1029,
+          "height": 1029,
+          "alt": "illustration: cutout small orange-red flame",
+          "content_type": "image/webp",
+          "bytes": 41090
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/10.webp",
+          "width": 1028,
+          "height": 1028,
+          "alt": "illustration: cutout dark-outlined lightbulb with rays",
+          "content_type": "image/webp",
+          "bytes": 44288
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/11.webp",
+          "width": 1067,
+          "height": 1067,
+          "alt": "illustration: cutout small dark-outlined hand making an OK gesture with a green band",
+          "content_type": "image/webp",
+          "bytes": 44804
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/12.webp",
+          "width": 1009,
+          "height": 1009,
+          "alt": "illustration: cutout small dark-outlined hand holding a green potted plant",
+          "content_type": "image/webp",
+          "bytes": 53026
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/13.webp",
+          "width": 952,
+          "height": 952,
+          "alt": "illustration: cutout small dark-outlined blue open padlock",
+          "content_type": "image/webp",
+          "bytes": 33420
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_L7VW7IQtr5vmZSSPKRRXy1HF/14.webp",
+          "width": 868,
+          "height": 868,
+          "alt": "illustration: cutout tiny dark-outlined magnifying glass with red handle",
+          "content_type": "image/webp",
+          "bytes": 32614
+        }
+      ]
+    },
+    {
+      "iteration": "5",
+      "id": "gen_97XS9YSLHMoAsDi7STMEjXle",
+      "model": "juice-1",
+      "source": "api",
+      "seed": null,
+      "external_reference": "which-ai-2-5",
+      "title": "Memorize \u2014 Your second brain, built on autopilot",
+      "created_at": "2026-12-04T18:28:39.270Z",
+      "started_at": "2026-12-04T18:28:39.327Z",
+      "completed_at": "2026-12-04T18:31:35.999Z",
+      "attempts": 1,
+      "stages": {
+        "page": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:28:39.331Z",
+          "completed_at": "2026-12-04T18:31:35.591Z",
+          "duration_ms": 176260,
+          "chars": 56182,
+          "finish_reason": "stop"
+        },
+        "images": {
+          "status": "completed",
+          "started_at": "2026-12-04T18:29:17.107Z",
+          "completed_at": "2026-12-04T18:31:35.999Z",
+          "duration_ms": 138892,
+          "generated": 5,
+          "total": 5
+        }
+      },
+      "usage": {
+        "prompt_tokens": 10008,
+        "completion_tokens": 26049,
+        "images_generated": 5
+      },
+      "warnings": [],
+      "html_chars": 56236,
+      "assets": [
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/0.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "Portrait of a dark-haired man against an orange background",
+          "content_type": "image/jpeg",
+          "bytes": 95465
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/1.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "Portrait of a smiling light-haired woman against a blue background",
+          "content_type": "image/jpeg",
+          "bytes": 112266
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/2.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "Portrait of Adithi Shankar outdoors against green foliage",
+          "content_type": "image/jpeg",
+          "bytes": 131625
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/3.jpg",
+          "width": 1536,
+          "height": 768,
+          "alt": "Smiling dark-haired woman seated at a silver laptop outdoors with green foliage behind her",
+          "content_type": "image/jpeg",
+          "bytes": 107439
+        },
+        {
+          "url": "https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/4.jpg",
+          "width": 1024,
+          "height": 1024,
+          "alt": "Livia avatar",
+          "content_type": "image/jpeg",
+          "bytes": 122701
+        }
+      ]
+    }
+  ]
+}

@@ -172,6 +172,11 @@ const sampleRouteSmokeCases = [
   { group: "with-taste-skill", model: "gemini-4-argon", iteration: "4" },
   { group: "with-taste-skill", model: "gemini-4-argon", iteration: "5" },
 
+  { group: "without-design-skill", model: "juice-1", iteration: "1" },
+  { group: "without-design-skill", model: "juice-1", iteration: "2" },
+  { group: "without-design-skill", model: "juice-1", iteration: "3" },
+  { group: "without-design-skill", model: "juice-1", iteration: "4" },
+  { group: "without-design-skill", model: "juice-1", iteration: "5" },
   { group: "without-design-skill", model: "ergo-1.0", iteration: "1" },
   { group: "without-design-skill", model: "ergo-1.0", iteration: "2" },
   { group: "without-design-skill", model: "ergo-1.0", iteration: "3" },
@@ -870,6 +875,36 @@ test("With Gemini Design Skill pages draw their headings in their own fonts and 
   await page.goto("/preview/with-gemini-design-skill/opus-5.5/5");
   await page.getByRole("link", { name: "Kept home" }).click();
   await expect(page).toHaveURL(/\/preview\/with-gemini-design-skill\/opus-5\.5\/5#top$/);
+});
+
+test("Juice-1 pages run their scripts on their own root and clean up when they go", async ({ page }) => {
+  // The originals' scripts mark <html> and <body>; in the gallery those classes land on the page's own divs, where
+  // page.css moved the html and body rules.
+  await page.goto("/without-design-skill/juice-1/5");
+  const root = page.locator('[data-source-html="5"]');
+  await expect(root).toHaveClass(/\bis-loaded\b/);
+  await expect(page.locator("html")).not.toHaveClass(/\bis-loaded\b/);
+  await expect(page.locator('[data-source-html="5"] h1')).toHaveCSS("font-family", /^"Juice-1 Arimo"/);
+
+  await page.goto("/without-design-skill/juice-1/1");
+  await expect(page.locator('[data-source-html="1"] [data-source-body]')).toHaveClass(/\bloaded\b/);
+  await expect(page.locator("body")).not.toHaveClass(/\bloaded\b/);
+  await expect(page.locator('[data-source-html="1"] h1')).toHaveCSS("font-family", /^"Juice-1 STIX Two Text"/);
+
+  // Page 2 listens to window resize (page 3 doesn't); switching designs without a page load must remove its listener.
+  const cdp = await page.context().newCDPSession(page);
+  const windowListeners = async (type: string) => {
+    const { result } = await cdp.send("Runtime.evaluate", { expression: "window" });
+    const { listeners } = await cdp.send("DOMDebugger.getEventListeners", { objectId: result.objectId! });
+    return listeners.filter((listener) => listener.type === type).length;
+  };
+  await page.getByRole("link", { name: "Open iteration 2", exact: true }).first().click();
+  await expect(page.locator('[data-source-html="2"]')).toBeVisible();
+  const withPage2 = await windowListeners("resize");
+  await page.getByRole("link", { name: "Open iteration 3", exact: true }).first().click();
+  await expect(page.locator('[data-source-html="3"]')).toBeVisible();
+  await expect(page.locator('[data-source-html="2"]')).toHaveCount(0);
+  expect(await windowListeners("resize")).toBe(withPage2 - 1);
 });
 
 test("Ergo 1.0 With Design Skill logos stay in the compare pane", async ({ page }) => {

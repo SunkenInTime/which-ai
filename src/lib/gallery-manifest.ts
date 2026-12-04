@@ -327,6 +327,17 @@ export const galleryManifest: GalleryEntry[] = [
   {
     group: "without-design-skill",
     groupLabel: "Without Design Skill",
+    model: "juice-1",
+    modelLabel: "Juice-1",
+    sourceDir: "juice-1",
+    sourceAppType: "html",
+    defaultIteration: "1",
+    summary: "Five Juice-1 second-brain landing pages, each a single HTML page from its own call to the Juice API with the gallery brief.",
+    iterations: iterations(["1", "2", "3", "4", "5"], "without-design-skill", "juice-1"),
+  },
+  {
+    group: "without-design-skill",
+    groupLabel: "Without Design Skill",
     model: "swe-2.1",
     modelLabel: "SWE-2.1",
     sourceDir: "swe-2-1/no-skills",

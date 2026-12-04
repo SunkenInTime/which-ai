@@ -160,7 +160,7 @@ test("Sonnet 5.5 no longer has a new badge", () => {
 });
 
 test("all previous models stay unbadged even on their addition dates", () => {
-  for (const entry of galleryManifest.filter(entry => !(["muse-wonder-1.0", "gemini-4-argon", "kimi-k3-1-pro", "deepseek-v4-1-flash", "gpt-6.2-astra", "sol-6-2", "gemini-4-neon", "glm-5.4", "opus-5.5", "fable-5.2", "swe-2.1", "ergo-1.0"] as string[]).includes(entry.model))) {
+  for (const entry of galleryManifest.filter(entry => !(["muse-wonder-1.0", "gemini-4-argon", "kimi-k3-1-pro", "deepseek-v4-1-flash", "gpt-6.2-astra", "sol-6-2", "gemini-4-neon", "glm-5.4", "opus-5.5", "fable-5.2", "swe-2.1", "ergo-1.0", "juice-1"] as string[]).includes(entry.model))) {
     const date = getGalleryEntryAddedAt(entry)!;
     expect(getGalleryEntryNewArrival(groupEntries(entry.group), entry, isoDateToUtcMs(date))).toBeNull();
   }
@@ -246,4 +246,13 @@ test("Ergo 1.0 leads its two groups on December 1 and its badge expires", () => 
     expect(sortGalleryEntriesForHome(entries, { now })[0].model).toBe("ergo-1.0");
     expect(getGalleryEntryNewArrival(entries, ergo, isoDateToUtcMs("2026-12-15"))).toBeNull();
   }
+});
+
+test("Juice-1 leads Without Design Skill on December 4 and its badge expires", () => {
+  const entries = groupEntries("without-design-skill");
+  const juice = entries.find(entry => entry.model === "juice-1")!;
+  const now = isoDateToUtcMs("2026-12-04");
+  expect(getGalleryEntryNewArrival(entries, juice, now)).not.toBeNull();
+  expect(sortGalleryEntriesForHome(entries, { now })[0].model).toBe("juice-1");
+  expect(getGalleryEntryNewArrival(entries, juice, isoDateToUtcMs("2026-12-18"))).toBeNull();
 });
