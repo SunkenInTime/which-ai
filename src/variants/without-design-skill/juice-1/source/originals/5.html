@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorize — Your second brain, built on autopilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-testimonial: #f9f8fa;
+      --bg-footer: #f9f7fa;
+      --ink-primary: #161516;
+      --ink-active: #111111;
+      --ink-body: #777777;
+      --ink-placeholder: #888888;
+      --ink-muted: #999999;
+      --btn-bg: #000000;
+      --btn-bg-hover: #333333;
+      --btn-ink: #ffffff;
+      --rule-nav: #eeeeee;
+      --rule-field: #dddddd;
+      --slate: #c4c9d4;
+      --grad-pink: #f5d1d9;
+      --grad-lilac: #ecd1e7;
+      --grad-lavender: #d5d4f0;
+      --app-bg: #f8f6f9;
+      --app-panel: #ffffff;
+      --app-ink: #333333;
+      --app-sidebar: #555555;
+      --app-glyph: #666666;
+      --app-clock: #aaaaaa;
+      --app-toolbar-rule: #cccccc;
+      --app-selected: #e8e5e9;
+      --app-search: #e9e6ea;
+      --app-notice-ink: #a9a7a9;
+      --app-notice-border: #fafafa;
+      --app-recent-rule: #e4e1e4;
+      --app-divider: #e4e2e5;
+      --app-avatar-bg: #e5e2e7;
+      --app-task-rule: #e7e4e8;
+      --app-task-ink: #8b888b;
+      --app-field-bg: #f7f5f8;
+      --app-field-ink: #101010;
+      --chat-out: #ffffff;
+      --chat-in: #f1f1f5;
+      --chat-time: #929094;
+      --chat-react: #b5b5bd;
+      --chat-dot: #c8c8d0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* Brand mark */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-mark-arc {
+      transform-origin: 12px 12px;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand:hover .brand-mark-arc {
+      transform: rotate(90deg);
+    }
+
+    .brand-wordmark {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--btn-bg);
+      color: var(--btn-ink);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1;
+      padding: 10px 14px;
+      min-height: 34px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--btn-bg-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1;
+      padding: 8px 10px;
+      min-height: 34px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: color 150ms ease, opacity 150ms ease;
+    }
+
+    .btn-ghost:hover {
+      opacity: 0.7;
+    }
+
+    /* Navigation */
+    .nav {
+      width: 100%;
+      height: 58px;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--rule-nav);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-link.is-active {
+      color: var(--ink-active);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-actions .btn-primary {
+      padding: 8px 10px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 110px;
+      text-align: center;
+    }
+
+    .hero-copy {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero-title {
+      font-size: 64px;
+      line-height: 68px;
+      font-weight: 500;
+      letter-spacing: -2px;
+      color: var(--ink-primary);
+    }
+
+    .hero-line-wrap {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+      margin-bottom: -4px;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .hero-subline {
+      margin-top: 20px;
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-body);
+    }
+
+    .hero-cta {
+      margin-top: 35px;
+    }
+
+    /* Hero Stage */
+    .hero-stage-wrap {
+      margin-top: 64px;
+      width: 100%;
+      height: 580px;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(ellipse 65% 75% at 50% 42%, #303030 0%, #171717 100%);
+    }
+
+    .hero-stage {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding-top: 18px;
+      padding-left: 24px;
+      padding-right: 24px;
+      background: radial-gradient(ellipse 65% 75% at 50% 42%, #303030 0%, #171717 100%);
+      will-change: transform;
+    }
+
+    .hero-stage-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 90px;
+      background: linear-gradient(to bottom, rgba(23, 23, 23, 0) 0%, #171717 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* App Window */
+    .app-window {
+      width: 100%;
+      max-width: 980px;
+      height: 530px;
+      background-color: var(--app-bg);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: flex;
+      overflow: hidden;
+      text-align: left;
+      position: relative;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+
+    .app-sidebar {
+      width: 170px;
+      flex-shrink: 0;
+      background-color: var(--app-panel);
+      border-right: 1px solid var(--app-divider);
+      padding: 14px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      font-size: 10px;
+      color: var(--app-sidebar);
+    }
+
+    .app-sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 6px 12px;
+    }
+
+    .app-sidebar-brand .brand-mark {
+      width: 16px;
+      height: 16px;
+    }
+
+    .app-sidebar-brand span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--ink-primary);
+    }
+
+    .app-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      color: var(--app-sidebar);
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+
+    .app-nav-item svg {
+      width: 14px;
+      height: 14px;
+      color: var(--app-clock);
+      flex-shrink: 0;
+    }
+
+    .app-nav-item.is-search {
+      background-color: var(--app-search);
+      color: var(--app-sidebar);
+      margin: 4px 0 6px;
+    }
+
+    .app-nav-item.is-selected {
+      background-color: var(--app-selected);
+      color: var(--ink-active);
+      font-weight: 500;
+    }
+
+    .app-nav-item.is-selected svg {
+      color: var(--ink-active);
+    }
+
+    .app-demo-notice {
+      margin-top: 10px;
+      padding: 8px;
+      font-size: 8px;
+      line-height: 1.4;
+      color: var(--app-notice-ink);
+      border: 1px solid var(--app-notice-border);
+      background-color: #fcfbfc;
+      border-radius: 6px;
+    }
+
+    .app-recent-label {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--app-recent-rule);
+      font-size: 9px;
+      color: var(--app-clock);
+      padding-left: 6px;
+      margin-bottom: 6px;
+    }
+
+    .app-recent-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 6px;
+      border-radius: 6px;
+    }
+
+    .app-recent-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: var(--slate);
+      flex-shrink: 0;
+    }
+
+    .app-recent-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--app-avatar-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--app-glyph);
+    }
+
+    .app-recent-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .app-recent-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .app-recent-name {
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--app-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-recent-time {
+      font-size: 8px;
+      color: var(--app-clock);
+    }
+
+    .app-sidebar-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+    }
+
+    .app-footer-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--app-avatar-bg);
+      flex-shrink: 0;
+    }
+
+    /* App Main Panel */
+    .app-main {
+      flex: 1;
+      background-color: var(--app-panel);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      position: relative;
+    }
+
+    .app-header {
+      padding: 12px 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--app-ink);
+    }
+
+    .app-toolbar {
+      height: 28px;
+      padding: 0 26px;
+      margin-top: 6px;
+      border-bottom: 1px solid var(--app-toolbar-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--app-glyph);
+    }
+
+    .app-toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-toolbar svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .app-body {
+      padding: 20px 26px;
+      font-size: 11px;
+      line-height: 15px;
+      color: var(--app-ink);
+      flex: 1;
+    }
+
+    .app-body p {
+      margin-bottom: 12px;
+      max-width: 540px;
+    }
+
+    .app-body ol {
+      margin: 0 0 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .app-checklist-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .app-checklist-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--app-ink);
+    }
+
+    .app-subscribe-glyph {
+      width: 16px;
+      height: 16px;
+      color: var(--app-clock);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-task-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-top: 1px solid var(--app-task-rule);
+      border-bottom: 1px solid var(--app-task-rule);
+      font-size: 9px;
+      color: var(--app-task-ink);
+    }
+
+    .app-task-row svg {
+      width: 14px;
+      height: 14px;
+      color: var(--app-clock);
+      flex-shrink: 0;
+    }
+
+    .app-assistant-wrap {
+      padding: 0 26px 18px;
+      margin-top: auto;
+    }
+
+    .app-assistant-field {
+      height: 42px;
+      background-color: var(--app-field-bg);
+      border-radius: 8px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--app-field-ink);
+    }
+
+    .app-assistant-field svg {
+      width: 15px;
+      height: 15px;
+      color: var(--app-glyph);
+    }
+
+    /* Centred 940px column */
+    .container {
+      width: 100%;
+      max-width: 988px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Platform Statement */
+    .platform-intro {
+      padding-top: 160px;
+      padding-bottom: 110px;
+      text-align: center;
+    }
+
+    .platform-statement {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Feature Rows */
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 90px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      min-height: 560px;
+    }
+
+    .feature-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .feature-title {
+      font-size: 36px;
+      line-height: 43px;
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: var(--ink-primary);
+    }
+
+    .feature-desc {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-body);
+      max-width: 390px;
+    }
+
+    .art-panel {
+      width: 100%;
+      height: 445px;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .art-panel--slate {
+      background-color: var(--slate);
+      align-items: center;
+      gap: 16px;
+    }
+
+    .art-panel--gradient {
+      background: linear-gradient(135deg, var(--grad-pink) 0%, var(--grad-lilac) 52%, var(--grad-lavender) 100%);
+    }
+
+    /* Capture Feature Bubbles */
+    .add-task-bubble {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      padding: 12px 18px 12px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .add-task-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #000000;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .add-task-circle svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .add-task-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .chat-bubble {
+      background-color: var(--chat-out);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      max-width: 300px;
+    }
+
+    /* Sync Feature Bubbles */
+    .sync-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .sync-stack .chat-bubble {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    /* Knowledge Feature Chat */
+    .art-panel--chat {
+      padding: 0;
+      justify-content: flex-start;
+    }
+
+    .chat-header {
+      height: 50px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: var(--slate);
+      flex-shrink: 0;
+    }
+
+    .chat-header .chat-avatar {
+      width: 32px;
+      height: 32px;
+    }
+
+    .chat-header-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .chat-header-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-muted);
+    }
+
+    .chat-header-icons svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .chat-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 16px 18px 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .chat-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-col--in {
+      align-items: flex-start;
+    }
+
+    .chat-col--out {
+      align-items: flex-end;
+    }
+
+    .chat-in-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-msg {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11px;
+      line-height: 15px;
+      color: var(--ink-primary);
+      position: relative;
+    }
+
+    .chat-msg--out {
+      background-color: var(--chat-out);
+      max-width: 175px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .chat-msg--out::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      bottom: 8px;
+      width: 0;
+      height: 0;
+      border-left: 6px solid var(--chat-out);
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+    }
+
+    .chat-msg--in {
+      background-color: var(--chat-in);
+      max-width: 190px;
+    }
+
+    .chat-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--chat-time);
+    }
+
+    .chat-reactions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--chat-react);
+      font-size: 11px;
+    }
+
+    .chat-react-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--chat-react);
+    }
+
+    .chat-react-pill svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .loading-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 2px;
+    }
+
+    .loading-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--chat-dot);
+      animation: dotPulse 900ms ease-in-out infinite;
+    }
+
+    .loading-dot:nth-child(2) {
+      animation-delay: 150ms;
+    }
+
+    .loading-dot:nth-child(3) {
+      animation-delay: 300ms;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Testimonial Band */
+    .testimonial-section {
+      margin-top: 110px;
+    }
+
+    .testimonial-band {
+      background-color: var(--bg-testimonial);
+      border-radius: 25px;
+      padding: 95px 9.4%;
+      display: grid;
+      grid-template-columns: 215px 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .testimonial-portrait-wrap {
+      width: 215px;
+      height: 215px;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--slate);
+    }
+
+    .testimonial-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .testimonial-quote {
+      font-size: 32px;
+      line-height: 35px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink-primary);
+    }
+
+    .testimonial-author {
+      margin-top: 28px;
+      font-size: 16px;
+      line-height: 22px;
+      color: var(--ink-primary);
+    }
+
+    .testimonial-role {
+      font-size: 16px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+
+    /* Sanctuary Photo Band */
+    .sanctuary-band {
+      width: 100%;
+      background-color: var(--bg-page);
+      padding: 120px 0;
+    }
+
+    .sanctuary-frame {
+      width: 100%;
+      height: 670px;
+      border-radius: 20px;
+      background-color: var(--slate);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sanctuary-photo {
+      width: 100%;
+      height: 116%;
+      object-fit: cover;
+      display: block;
+      transform: scaleX(-1) translateY(0);
+      will-change: transform;
+      position: relative;
+      top: -8%;
+    }
+
+    .sanctuary-app {
+      position: absolute;
+      right: 6%;
+      top: 19%;
+      width: 47%;
+      height: 58%;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .sanctuary-app-head {
+      padding: 12px 16px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--app-ink);
+    }
+
+    .sanctuary-app-toolbar {
+      padding: 0 16px 8px;
+      border-bottom: 1px solid var(--app-toolbar-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--app-glyph);
+    }
+
+    .sanctuary-app-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sanctuary-app-tools svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .sanctuary-send-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #000000;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sanctuary-send-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .sanctuary-app-body {
+      padding: 14px 16px;
+      font-size: 11px;
+      line-height: 15px;
+      color: var(--app-ink);
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .sanctuary-app-body p {
+      margin-bottom: 10px;
+    }
+
+    .sanctuary-app-body ol {
+      margin-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sanctuary-app-field {
+      margin: 0 16px 14px;
+      height: 34px;
+      background-color: var(--app-field-bg);
+      border-radius: 8px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      font-size: 10px;
+      color: var(--app-field-ink);
+    }
+
+    .sanctuary-caption {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      background-color: rgba(255, 255, 255, 0.19);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 5px;
+      padding: 12px 18px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      line-height: 14px;
+    }
+
+    .sanctuary-caption strong {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .sanctuary-caption span {
+      color: #e4e4e7;
+    }
+
+    /* Closing Call */
+    .closing {
+      padding: 115px 24px 120px;
+      text-align: center;
+    }
+
+    .closing-title {
+      font-size: 36px;
+      line-height: 40px;
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: var(--ink-primary);
+    }
+
+    .closing-sub {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 23px;
+      color: var(--ink-body);
+    }
+
+    .closing-form {
+      margin: 32px auto 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .email-input {
+      width: 170px;
+      height: 40px;
+      padding: 0 10px;
+      border: 1px solid var(--rule-field);
+      border-radius: 3px;
+      font-size: 13px;
+      color: var(--ink-primary);
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .email-input::placeholder {
+      color: var(--ink-placeholder);
+    }
+
+    .email-input:focus {
+      border-color: var(--ink-muted);
+    }
+
+    .closing-form .btn-primary {
+      height: 40px;
+      padding: 0 16px;
+    }
+
+    /* Footer */
+    .footer-wrap {
+      padding: 0 24px 24px;
+    }
+
+    .footer-panel {
+      background-color: var(--bg-footer);
+      border-radius: 28px;
+      padding: 50px 48px 22px;
+      max-width: 1392px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    .footer-cols {
+      display: flex;
+      gap: 25px;
+    }
+
+    .footer-col {
+      width: 130px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .footer-col-title {
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .footer-col a {
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink-primary);
+    }
+
+    .footer-bottom {
+      margin-top: 45px;
+      padding-bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+
+    .footer-email {
+      color: var(--ink-primary);
+    }
+
+    .footer-copy {
+      color: var(--ink-muted);
+    }
+
+    /* Motion states (enabled only when JS adds .js-motion) */
+    .js-motion .hero-line {
+      transform: translateY(105%);
+      opacity: 0;
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-motion.is-loaded .hero-line--1 {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .js-motion.is-loaded .hero-line--2 {
+      transform: translateY(0);
+      opacity: 1;
+      transition-delay: 120ms;
+    }
+
+    .js-motion .hero-fade {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .js-motion.is-loaded .hero-fade {
+      opacity: 1;
+      transition-delay: 320ms;
+    }
+
+    .js-motion .hero-stage {
+      transform: scale(1.03);
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-motion.is-loaded .hero-stage {
+      transform: scale(1);
+    }
+
+    .js-motion .app-window {
+      transform: translateY(24px);
+      opacity: 0;
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
+    }
+
+    .js-motion.is-loaded .app-window {
+      transform: translateY(0);
+      opacity: 1;
+      transition-delay: 620ms;
+    }
+
+    .js-motion .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-motion .is-inview .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-motion .is-inview .reveal-delay-1 { transition-delay: 350ms; }
+    .js-motion .is-inview .reveal-delay-sync { transition-delay: 600ms; }
+    .js-motion .is-inview .reveal-delay-k1 { transition-delay: 250ms; }
+    .js-motion .is-inview .reveal-delay-k2 { transition-delay: 500ms; }
+    .js-motion .is-inview .reveal-delay-k3 { transition-delay: 750ms; }
+
+    .js-motion .testimonial-portrait {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-motion .is-inview .testimonial-portrait {
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* Responsive <= 1050px */
+    @media (max-width: 1050px) {
+      .nav-inner {
+        padding: 0 20px;
+      }
+
+      .feature-row {
+        gap: 40px;
+      }
+
+      .feature-desc {
+        max-width: 100%;
+      }
+
+      .testimonial-quote {
+        font-size: 28px;
+        line-height: 32px;
+      }
+
+      .app-sidebar {
+        width: 140px;
+      }
+    }
+
+    /* Responsive <= 650px */
+    @media (max-width: 650px) {
+      .nav {
+        height: auto;
+        padding: 12px 0;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 6px;
+        border-top: 1px solid var(--rule-nav);
+      }
+
+      .nav-link {
+        font-size: 11px;
+        height: 28px;
+      }
+
+      .hero {
+        padding-top: 64px;
+      }
+
+      .hero-title {
+        font-size: 43px;
+        line-height: 47px;
+        letter-spacing: -1.5px;
+      }
+
+      .hero-subline {
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .hero-stage-wrap {
+        height: 470px;
+      }
+
+      .hero-stage {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .app-window {
+        height: 430px;
+      }
+
+      .app-sidebar {
+        width: 85px;
+        padding: 10px 6px;
+        font-size: 8px;
+      }
+
+      .app-sidebar-brand span {
+        font-size: 9px;
+      }
+
+      .app-demo-notice,
+      .app-recent-time {
+        display: none;
+      }
+
+      .app-recent-avatar {
+        width: 20px;
+        height: 20px;
+      }
+
+      .app-body {
+        padding: 14px 14px;
+        font-size: 9px;
+        line-height: 13px;
+      }
+
+      .app-header,
+      .app-toolbar,
+      .app-assistant-wrap {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .container {
+        padding: 0 22px;
+      }
+
+      .platform-intro {
+        padding-top: 90px;
+        padding-bottom: 70px;
+      }
+
+      .feature-row {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        min-height: 0;
+      }
+
+      .feature-row--reverse .art-panel {
+        order: -1;
+      }
+
+      .art-panel {
+        height: 330px;
+      }
+
+      .feature-title {
+        font-size: 29px;
+        line-height: 35px;
+      }
+
+      .testimonial-band {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 48px 28px;
+      }
+
+      .testimonial-portrait-wrap {
+        width: 130px;
+        height: 130px;
+      }
+
+      .testimonial-quote {
+        font-size: 23px;
+        line-height: 28px;
+      }
+
+      .sanctuary-band {
+        padding: 72px 0;
+      }
+
+      .sanctuary-frame {
+        height: 420px;
+        border-radius: 15px;
+      }
+
+      .sanctuary-app {
+        width: 82%;
+        height: 62%;
+        right: 9%;
+        top: 12%;
+      }
+
+      .closing-form {
+        flex-direction: column;
+        width: 100%;
+        max-width: 260px;
+      }
+
+      .email-input,
+      .closing-form .btn-primary {
+        width: 100%;
+      }
+
+      .footer-panel {
+        padding: 36px 24px 20px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-cols {
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .js-motion .hero-line,
+      .js-motion .hero-fade,
+      .js-motion .hero-stage,
+      .js-motion .app-window,
+      .js-motion .reveal-item,
+      .js-motion .testimonial-portrait {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+
+      .loading-dot {
+        animation: none !important;
+        opacity: 0.7;
+      }
+
+      .brand-mark-arc {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#" class="brand" aria-label="Memorize home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="11" fill="#000000" />
+          <path class="brand-mark-arc" d="M16.2 7.8A6 6 0 1 0 16.2 16.2" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <span class="brand-wordmark">Memorize</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#" class="nav-link is-active">Home</a>
+        <a href="#features" class="nav-link">Pricing</a>
+        <a href="#sanctuary" class="nav-link">About</a>
+        <a href="#closing" class="nav-link">Careers</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#closing" class="btn-ghost">Log in</a>
+        <a href="#closing" class="btn-primary">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span class="hero-line-wrap"><span class="hero-line hero-line--1">Your second brain,</span></span>
+          <span class="hero-line-wrap"><span class="hero-line hero-line--2">built on autopilot.</span></span>
+        </h1>
+        <p class="hero-subline hero-fade">
+          Meet the intelligent note-taking app that organizes<br>
+          itself and works while you sleep.
+        </p>
+        <div class="hero-cta hero-fade">
+          <a href="#closing" class="btn-primary">Get started</a>
+        </div>
+      </div>
+
+      <!-- Hero Stage & App Window -->
+      <div class="hero-stage-wrap">
+        <div class="hero-stage">
+          <div class="app-window" role="region" aria-label="Memorize workspace preview">
+            <aside class="app-sidebar">
+              <div class="app-sidebar-brand">
+                <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="#000000" />
+                  <path d="M16.2 7.8A6 6 0 1 0 16.2 16.2" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+                <span>Memorize</span>
+              </div>
+
+              <div class="app-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 14" />
+                </svg>
+                <span>Today</span>
+              </div>
+
+              <div class="app-nav-item is-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="20" y1="20" x2="16.2" y2="16.2" />
+                </svg>
+                <span>Search</span>
+              </div>
+
+              <div class="app-nav-item is-selected">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>Assistant</span>
+              </div>
+
+              <div class="app-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3h9l5 5v13H6z" />
+                  <polyline points="15 3 15 8 20 8" />
+                </svg>
+                <span>Documents</span>
+              </div>
+
+              <div class="app-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h6l2 2h10v11H3z" />
+                </svg>
+                <span>Folders</span>
+              </div>
+
+              <div class="app-demo-notice">
+                This is a demo. Click Get started to access your workspace.
+              </div>
+
+              <div class="app-recent-label">Recent</div>
+
+              <div class="app-recent-item">
+                <img class="app-recent-avatar" src="https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/4.jpg" alt="Livia avatar" data-img="4">
+                <div class="app-recent-meta">
+                  <span class="app-recent-name">Livia</span>
+                  <span class="app-recent-time">Yesterday</span>
+                </div>
+              </div>
+
+              <div class="app-recent-item">
+                <div class="app-recent-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h6l2 2h10v11H3z" />
+                  </svg>
+                </div>
+                <div class="app-recent-meta">
+                  <span class="app-recent-name">Personal brain</span>
+                </div>
+              </div>
+
+              <div class="app-sidebar-footer">
+                <div class="app-footer-avatar" aria-hidden="true"></div>
+                <span class="app-recent-time">1 day ago</span>
+              </div>
+            </aside>
+
+            <div class="app-main">
+              <div class="app-header">
+                <div class="app-title">Assistant</div>
+              </div>
+
+              <div class="app-toolbar">
+                <div class="app-toolbar-group">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <line x1="9" y1="4" x2="9" y2="20" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="20" y1="20" x2="16.2" y2="16.2" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                </div>
+                <div class="app-toolbar-group">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="3" width="6" height="11" rx="3" />
+                    <path d="M5 11a7 7 0 0 0 14 0" />
+                    <line x1="12" y1="18" x2="12" y2="21" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="12 8 16 12 12 16" />
+                    <line x1="8" y1="12" x2="16" y2="12" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="app-body">
+                <p>Hi, I'm your assistant. I'm here to help you find things, take action and be more productive. How can I help you today?</p>
+                <ol>
+                  <li>Search for a specific note or document.</li>
+                  <li>Ask me to summarize a folder or set of documents.</li>
+                  <li>Let me know if you need help with something.</li>
+                </ol>
+
+                <div class="app-checklist-head">
+                  <span class="app-checklist-title">Getting Started Checklist</span>
+                  <span class="app-subscribe-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <polyline points="9 12 11 14 15 10" />
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="app-task-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="5 13 9 17 19 7" />
+                  </svg>
+                  <span>Create your workspace and invite your team</span>
+                </div>
+              </div>
+
+              <div class="app-assistant-wrap">
+                <div class="app-assistant-field">
+                  <span>Ask me anything...</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="3" width="6" height="11" rx="3" />
+                    <path d="M5 11a7 7 0 0 0 14 0" />
+                    <line x1="12" y1="18" x2="12" y2="21" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-stage-fade" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 940px Column -->
+    <div class="container">
+      <!-- Platform Statement -->
+      <section class="platform-intro">
+        <p class="platform-statement">
+          Memorize is a local-first, AI-powered platform that<br>
+          gives you superhuman recall, crystal-clear summaries,<br>
+          and instant answers to anything you've ever noted.
+        </p>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="features">
+        <!-- Feature 1: Capture -->
+        <div class="feature-row" data-reveal>
+          <div class="art-panel art-panel--slate">
+            <div class="add-task-bubble reveal-item">
+              <div class="add-task-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </div>
+              <span class="add-task-label">Add task</span>
+            </div>
+            <div class="chat-bubble reveal-item reveal-delay-1">
+              Add completing certification course to John's tasks
+            </div>
+          </div>
+
+          <div class="feature-text">
+            <h2 class="feature-title">Capture thoughts instantly</h2>
+            <p class="feature-desc">
+              Jot down ideas, meetings, and to-dos with lightning speed. No folders, no tags, no friction. Memorize handles the organization so you can focus on what matters.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 2: Sync -->
+        <div class="feature-row feature-row--reverse" data-reveal>
+          <div class="feature-text">
+            <h2 class="feature-title">Sync across all devices</h2>
+            <p class="feature-desc">
+              Your notes follow you everywhere—phone, tablet, desktop. Capture on the go, refine at your desk. Everything stays perfectly in sync, offline or online.
+            </p>
+          </div>
+
+          <div class="art-panel art-panel--gradient">
+            <div class="sync-stack">
+              <div class="chat-bubble reveal-item">
+                I need to buy milk, eggs, and bread from the store
+              </div>
+              <div class="chat-bubble reveal-item reveal-delay-sync">
+                Got it! I've created a new note in your “Shopping List” — Milk, Eggs, Bread.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 3: Knowledge -->
+        <div class="feature-row" data-reveal>
+          <div class="art-panel art-panel--gradient art-panel--chat">
+            <div class="chat-header">
+              <div class="chat-header-left">
+                <img class="chat-avatar" src="https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/0.jpg" alt="Portrait of a dark-haired man against an orange background" data-img="1">
+                <span class="chat-header-title">Knowledge at your service</span>
+              </div>
+              <div class="chat-header-icons" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 14" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="1" fill="currentColor" />
+                  <circle cx="12" cy="12" r="1" fill="currentColor" />
+                  <circle cx="12" cy="19" r="1" fill="currentColor" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="chat-columns">
+              <!-- Incoming Column -->
+              <div class="chat-col chat-col--in">
+                <div class="chat-in-top reveal-item reveal-delay-k2">
+                  <img class="chat-avatar" src="https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/1.jpg" alt="Portrait of a smiling light-haired woman against a blue background" data-img="2">
+                  <div>
+                    <div class="chat-meta-row" style="margin-top:0;">10:15 AM</div>
+                    <div class="chat-reactions">
+                      <span class="chat-react-pill">👍 2</span>
+                      <span class="chat-react-pill">😂 1</span>
+                      <span class="chat-react-pill">❤ 5</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reveal-item reveal-delay-k2">
+                  <div class="chat-msg chat-msg--in">
+                    Here's the Q3 earnings call transcript with Sarah from last Tuesday that you sent me:
+                  </div>
+                  <div class="chat-meta-row">10:15 AM</div>
+                </div>
+
+                <div class="reveal-item reveal-delay-k3">
+                  <div class="chat-msg chat-msg--in">
+                    <div class="loading-dots" aria-label="Assistant typing">
+                      <span class="loading-dot"></span>
+                      <span class="loading-dot"></span>
+                      <span class="loading-dot"></span>
+                    </div>
+                  </div>
+                  <div class="chat-meta-row">10:16 AM</div>
+                </div>
+              </div>
+
+              <!-- Outgoing Column -->
+              <div class="chat-col chat-col--out">
+                <div class="reveal-item">
+                  <div class="chat-msg chat-msg--out">
+                    Hey, can you find that document I sent you regarding the Q3 earnings call with Sarah from last Tuesday?
+                  </div>
+                  <div class="chat-meta-row" style="justify-content:flex-end;">
+                    <span class="chat-react-pill">👍 3</span>
+                    <span>10:12 AM</span>
+                  </div>
+                </div>
+
+                <div class="reveal-item reveal-delay-k1">
+                  <div class="chat-msg chat-msg--out">
+                    Oh, and also summarize the key action items from our product strategy meeting with the design team?
+                  </div>
+                  <div class="chat-meta-row" style="justify-content:flex-end;">
+                    <span class="chat-react-pill">👍 3</span>
+                    <span>10:14 AM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-text">
+            <h2 class="feature-title">Knowledge at your fingertips</h2>
+            <p class="feature-desc">
+              Ask questions about anything you've captured. Get instant answers with context from your personal knowledge base. It's like having a research assistant who knows everything you know.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonial -->
+      <section class="testimonial-section" data-reveal>
+        <div class="testimonial-band">
+          <div class="testimonial-portrait-wrap">
+            <img class="testimonial-portrait" src="https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/2.jpg" alt="Portrait of Adithi Shankar outdoors against green foliage" data-img="3">
+          </div>
+          <div>
+            <blockquote class="testimonial-quote">
+              “I used to spend hours organizing notes and trying to remember where I put things. Now everything just... flows. I capture thoughts in seconds, and when I need something, it's already there, perfectly organized. It's like having a personal knowledge assistant.”
+            </blockquote>
+            <div class="testimonial-author">Adithi Shankar</div>
+            <div class="testimonial-role">Community Manager @ Framer</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Sanctuary Full-Width Band -->
+    <section id="sanctuary" class="sanctuary-band">
+      <div class="container">
+        <div class="sanctuary-frame">
+          <img class="sanctuary-photo" id="sanctuaryPhoto" src="https://images.tryjuice.ai/assets/gen_97XS9YSLHMoAsDi7STMEjXle/3.jpg" alt="Smiling dark-haired woman seated at a silver laptop outdoors with green foliage behind her" data-img="0">
+
+          <div class="sanctuary-app" role="region" aria-label="Memorize note preview">
+            <div class="sanctuary-app-head">Create new note</div>
+            <div class="sanctuary-app-toolbar">
+              <div class="sanctuary-app-tools">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="20" y1="20" x2="16.2" y2="16.2" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 3 14.9 8.9 21.4 9.8 16.7 14.4 17.8 20.8 12 17.8 6.2 20.8 7.3 14.4 2.6 9.8 9.1 8.9" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </div>
+              <div class="sanctuary-send-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5" />
+                  <polyline points="6 11 12 5 18 11" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="sanctuary-app-body">
+              <p>Sure! Here are 5 book recommendations based on your interests in psychology and human behavior:</p>
+              <ol>
+                <li>Thinking, Fast and Slow by Daniel Kahneman</li>
+                <li>The Power of Habit by Charles Duhigg</li>
+                <li>Influence: The Psychology of Persuasion by Robert Cialdini</li>
+                <li>Predictably Irrational by Dan Ariely</li>
+                <li>Mindset: The New Psychology of Success by Carol S. Dweck</li>
+              </ol>
+            </div>
+
+            <div class="sanctuary-app-field">Ask me anything...</div>
+          </div>
+
+          <div class="sanctuary-caption">
+            <strong>Memorize</strong>
+            <span>A digital sanctuary for your mind.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Call -->
+    <section id="closing" class="closing">
+      <h2 class="closing-title">Start building your second brain</h2>
+      <p class="closing-sub">Join thousands who've reclaimed their mental space.</p>
+      <form class="closing-form" onsubmit="event.preventDefault();">
+        <input type="email" class="email-input" placeholder="Email address" aria-label="Email address" required>
+        <button type="submit" class="btn-primary">Get started for free</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-wrap">
+    <div class="footer-panel">
+      <div class="footer-top">
+        <a href="#" class="brand" aria-label="Memorize home">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#000000" />
+            <path class="brand-mark-arc" d="M16.2 7.8A6 6 0 1 0 16.2 16.2" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          <span class="brand-wordmark">Memorize</span>
+        </a>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <div class="footer-col-title">Product</div>
+            <a href="#">Home</a>
+            <a href="#features">Pricing</a>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Company</div>
+            <a href="#sanctuary">About</a>
+            <a href="#closing">Careers</a>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Social</div>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="mailto:hello@memorize.io" class="footer-email">hello@memorize.io</a>
+        <div class="footer-copy">© 2025 Memorize. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        document.documentElement.classList.add('js-motion');
+
+        // Hero entrance
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            document.documentElement.classList.add('is-loaded');
+          });
+        });
+
+        // Scroll reveals
+        var revealNodes = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-inview');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.2 });
+
+          revealNodes.forEach(function (node) {
+            observer.observe(node);
+          });
+        } else {
+          revealNodes.forEach(function (node) {
+            node.classList.add('is-inview');
+          });
+        }
+
+        // Sanctuary photo gentle parallax (~90% scroll speed)
+        var photo = document.getElementById('sanctuaryPhoto');
+        var frame = photo ? photo.parentElement : null;
+        if (photo && frame) {
+          var ticking = false;
+          var updateParallax = function () {
+            ticking = false;
+            var rect = frame.getBoundingClientRect();
+            var vh = window.innerHeight || 800;
+            if (rect.bottom < 0 || rect.top > vh) return;
+            var progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+            var offset = Math.max(-36, Math.min(36, progress * 36));
+            photo.style.transform = 'scaleX(-1) translateY(' + offset.toFixed(1) + 'px)';
+          };
+
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateParallax);
+            }
+          }, { passive: true });
+          updateParallax();
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('js-motion');
+      }
+    })();
+  </script>
+</body>
+</html>

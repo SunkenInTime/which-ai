@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mindspark — Build your second brain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-card: #f8f8f8;
+      --bg-org-tray: #f8f7f8;
+      --bg-collab-tray: #f1f1f1;
+      --bg-pricing-tray: #f7f7f7;
+      --bg-template: #f4f4f4;
+      --bg-share: #f6f6f6;
+      --bg-hover-light: #fafafa;
+
+      --ink: #192129;
+      --ink-deep: #141b23;
+      --ink-edge: #2e3743;
+      --ink-bezel: #3a434d;
+
+      --line: #e6e6e6;
+      --line-strong: #d4d4d4;
+
+      --muted: #6b7480;
+      --muted-faint: #9ca3af;
+      --dot-idle: #d1d5db;
+
+      --brand: #2f6df6;
+      --brand-tint: #e8effe;
+
+      --state-green: #2fb35b;
+      --state-orange: #f97316;
+      --state-amber: #a16636;
+      --avatar-fallback: #f0e4d8;
+
+      --laptop-outer: #4b5563;
+      --laptop-screen: #0f1115;
+      --laptop-sidebar: #151a21;
+      --laptop-map: #1d232c;
+      --laptop-toolbar-text: #566375;
+      --laptop-title: #cfd6e0;
+
+      --node-blue: #63b3ed;
+      --node-orange: #f6ad55;
+      --node-pink: #f68ab2;
+      --node-yellow: #fcc419;
+      --node-green: #48bb78;
+      --node-purple: #9f7aea;
+
+      --font-serif: 'STIX Two Text', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --shadow-float: 0 12px 32px rgba(25, 33, 41, 0.08), 0 2px 6px rgba(25, 33, 41, 0.04);
+      --shadow-laptop: 0 28px 70px rgba(25, 33, 41, 0.22);
+      --shadow-tray-inset: inset 0 1px 6px rgba(25, 33, 41, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 23px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .icon-sm {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Navigation */
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      padding: 10px 0;
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand);
+    }
+
+    .btn-outline-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--bg-page);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 10px 16px;
+      transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-outline-nav:hover {
+      border-color: var(--ink-bezel);
+      background: var(--bg-hover-light);
+    }
+
+    .btn-outline-nav:active {
+      transform: scale(0.98);
+    }
+
+    /* Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      line-height: 20px;
+      font-weight: 500;
+      padding: 12px 20px;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+    }
+
+    .btn-pill .arrow-icon {
+      transition: transform 160ms ease;
+    }
+
+    .btn-pill:hover .arrow-icon {
+      transform: translateX(3px);
+    }
+
+    .btn-pill:active {
+      transform: scale(0.98);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: var(--ink-deep);
+    }
+
+    .btn-light-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-light-outline:hover {
+      background: var(--bg-hover-light);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .btn-white:hover {
+      background: var(--bg-hover-light);
+    }
+
+    /* Typography helpers */
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--ink);
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      line-height: 53px;
+      font-weight: 400;
+      letter-spacing: -1.4px;
+      text-align: center;
+      color: var(--ink);
+      max-width: 850px;
+      margin: 112px auto 48px;
+      padding: 0 28px;
+    }
+
+    .section-heading .accent {
+      color: var(--brand);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 42px 28px 0;
+      text-align: center;
+    }
+
+    .reveal-line {
+      overflow: hidden;
+      display: block;
+    }
+
+    .reveal-line > span {
+      display: inline-block;
+      transform: translateY(105%);
+      opacity: 0;
+      transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), opacity 700ms ease;
+    }
+
+    .loaded .reveal-line.d1 > span {
+      transform: translateY(0);
+      opacity: 1;
+      transition-delay: 0ms;
+    }
+
+    .loaded .reveal-line.d2 > span {
+      transform: translateY(0);
+      opacity: 1;
+      transition-delay: 120ms;
+    }
+
+    .loaded .reveal-line.d3 > span {
+      transform: translateY(0);
+      opacity: 1;
+      transition-delay: 240ms;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      line-height: 69px;
+      font-weight: 400;
+      letter-spacing: -1.9px;
+      color: var(--ink);
+      margin-top: 22px;
+    }
+
+    .hero-sub-wrap {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 500ms ease 450ms, transform 500ms cubic-bezier(0.16, 1, 0.3, 1) 450ms;
+    }
+
+    .loaded .hero-sub-wrap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      line-height: 23px;
+      color: var(--muted);
+      max-width: 465px;
+      margin: 22px auto 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    /* Hero Laptop */
+    .hero-laptop-stage {
+      max-width: 890px;
+      margin: 96px auto 0;
+      padding: 0 28px;
+    }
+
+    .laptop-frame {
+      width: 780px;
+      max-width: 100%;
+      aspect-ratio: 780 / 515;
+      background: var(--ink-bezel);
+      border: 2px solid var(--laptop-outer);
+      border-radius: 24px 24px 14px 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-laptop);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-laptop-anim {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1) 550ms, transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 550ms;
+    }
+
+    .loaded .hero-laptop-anim {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .laptop-screen-dark {
+      flex: 1;
+      background: var(--laptop-screen);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-toolbar {
+      height: 40px;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .win-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .win-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .toolbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--laptop-toolbar-text);
+    }
+
+    .toolbar-tool-active {
+      color: var(--brand);
+      background: rgba(47, 109, 246, 0.14);
+      padding: 4px 6px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .toolbar-right {
+      font-size: 10.5px;
+      color: var(--laptop-toolbar-text);
+      font-weight: 500;
+    }
+
+    .app-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    .app-sidebar {
+      width: 150px;
+      background: var(--laptop-sidebar);
+      padding: 14px 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-section-label {
+      font-size: 9.5px;
+      line-height: 14px;
+      color: var(--muted-faint);
+      font-weight: 500;
+      padding: 0 6px 4px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9.5px;
+      line-height: 14px;
+      color: #cbd5e1;
+      padding: 5px 6px;
+      border-radius: 6px;
+    }
+
+    .sidebar-item.active {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+
+    .sidebar-item .icon {
+      width: 12px;
+      height: 12px;
+      color: #94a3b8;
+    }
+
+    .sidebar-item.active .icon {
+      color: var(--brand);
+    }
+
+    .app-map-panel {
+      flex: 1;
+      background: var(--laptop-map);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px;
+      overflow: hidden;
+    }
+
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .map-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--laptop-title);
+    }
+
+    .map-count {
+      position: absolute;
+      right: 0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .mindmap-canvas {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .mindmap-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .mm-curve {
+      fill: none;
+      stroke: #a0aec0;
+      stroke-opacity: 0.35;
+      stroke-width: 1.4;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .map-built .mm-curve {
+      stroke-dashoffset: 0;
+    }
+
+    .mm-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 7px 12px;
+      border-radius: 6px;
+      background: #151a21;
+      color: #f8f8f8;
+      font-size: 9px;
+      line-height: 1.2;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1.5px solid var(--node-blue);
+      opacity: 0;
+      transition: opacity 420ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mm-node.center {
+      left: 48%;
+      top: 50%;
+      font-size: 10px;
+      color: #ffffff;
+      border-color: var(--node-blue);
+      box-shadow: 0 0 18px rgba(99, 179, 237, 0.35), 0 0 0 3px rgba(99, 179, 237, 0.12);
+      z-index: 2;
+    }
+
+    .loaded .mm-node.center {
+      opacity: 1;
+      transition-delay: 1100ms;
+    }
+
+    .mm-node.n1 { left: 48%; top: 18%; border-color: var(--node-orange); }
+    .mm-node.n2 { left: 80%; top: 26%; border-color: var(--node-pink); }
+    .mm-node.n3 { left: 81%; top: 56%; border-color: var(--node-yellow); }
+    .mm-node.n4 { left: 22%; top: 76%; border-color: var(--node-green); }
+    .mm-node.n5 { left: 74%; top: 82%; border-color: var(--node-purple); }
+
+    .map-built .mm-node.n1 { opacity: 1; transition-delay: 260ms; }
+    .map-built .mm-node.n2 { opacity: 1; transition-delay: 370ms; }
+    .map-built .mm-node.n3 { opacity: 1; transition-delay: 480ms; }
+    .map-built .mm-node.n4 { opacity: 1; transition-delay: 590ms; }
+    .map-built .mm-node.n5 { opacity: 1; transition-delay: 700ms; }
+
+    /* Organization Bento */
+    .org-tray {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: var(--bg-org-tray);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-tray-inset);
+    }
+
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .org-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 600ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .org-tray.in-view .org-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .org-tray.in-view .org-card:nth-child(2) { transition-delay: 90ms; }
+    .org-tray.in-view .org-card:nth-child(3) { transition-delay: 180ms; }
+    .org-tray.in-view .org-card:nth-child(4) { transition-delay: 270ms; }
+
+    .org-card-title {
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 500;
+      letter-spacing: -0.27px;
+      color: var(--ink);
+    }
+
+    .org-card-copy {
+      font-size: 13.5px;
+      line-height: 21px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Card 1: Full width */
+    .org-card-wide {
+      grid-column: 1 / -1;
+      min-height: 486px;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .org-wide-text {
+      max-width: 340px;
+      padding-top: 8px;
+    }
+
+    .note-sheet {
+      width: 645px;
+      max-width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px 36px 48px;
+      margin-right: -72px;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(25, 33, 41, 0.03);
+      transform: translateX(20px);
+      transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms;
+    }
+
+    .org-tray.in-view .note-sheet {
+      transform: translateX(0);
+    }
+
+    .note-sheet h4 {
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .note-sheet p {
+      font-size: 12px;
+      line-height: 19px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .note-sheet p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .note-sheet strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .ai-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 10.5px;
+      line-height: 14px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .note-sheet .ai-chip {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+    }
+
+    /* Card 2: Left tall */
+    .org-card-tall {
+      min-height: 486px;
+      justify-content: space-between;
+      padding-bottom: 0;
+    }
+
+    .mini-map-window {
+      margin-top: 28px;
+      height: 295px;
+      background: var(--ink);
+      border-radius: 16px 16px 0 0;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-map-window .mm-curve {
+      stroke-dashoffset: 0;
+    }
+
+    .mini-map-window .mm-node {
+      opacity: 1;
+      font-size: 8.5px;
+      padding: 5px 9px;
+    }
+
+    /* Right column stack for cards 3 & 4 */
+    .org-right-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 24px;
+      min-height: 486px;
+    }
+
+    .org-card-compact {
+      justify-content: space-between;
+      min-height: 231px;
+    }
+
+    .chip-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 18px;
+      max-width: 340px;
+    }
+
+    .action-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .action-chip.clipped-top {
+      margin-top: -10px;
+      opacity: 0.92;
+    }
+
+    .ai-prompt-field {
+      margin-top: 22px;
+      max-width: 340px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ai-prompt-placeholder {
+      font-size: 12.5px;
+      color: var(--muted-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Visualize Gallery */
+    .visualize-grid {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .template-card {
+      background: var(--bg-template);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 500ms ease, transform 500ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+    }
+
+    .visualize-grid.in-view .template-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .visualize-grid.in-view .template-card:nth-child(n+4) {
+      transition-delay: 150ms;
+    }
+
+    .template-card:hover {
+      background: var(--bg-hover-light);
+    }
+
+    .template-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .template-tile {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      min-height: 72px;
+      padding: 12px 14px;
+      transition: transform 200ms ease;
+    }
+
+    .template-card:hover .template-tile {
+      transform: translateY(-2px);
+    }
+
+    .template-tile-title {
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .template-tile-caption {
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .template-name {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Collaboration */
+    .collab-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .collab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 32px;
+      min-height: 560px;
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      position: relative;
+    }
+
+    .collab-left {
+      max-width: 290px;
+      padding-top: 12px;
+    }
+
+    .collab-right {
+      width: 545px;
+      max-width: 100%;
+      margin-right: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .share-bar {
+      background: var(--bg-share);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 500ms ease, transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .collab-card.in-view .share-bar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .share-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .share-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--avatar-fallback);
+    }
+
+    .share-title {
+      font-size: 12.5px;
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .share-email {
+      font-size: 11.5px;
+      line-height: 15px;
+      color: var(--muted);
+    }
+
+    .share-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .share-cancel {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .share-btn {
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .collab-board {
+      background: var(--bg-collab-tray);
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 365px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      position: relative;
+      box-shadow: var(--shadow-tray-inset);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 550ms ease 140ms, transform 550ms cubic-bezier(0.16, 1, 0.3, 1) 140ms;
+    }
+
+    .collab-card.in-view .collab-board {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .board-note {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .board-note h4 {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .board-note p {
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .board-note strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .board-note ul {
+      list-style: disc;
+      padding-left: 16px;
+      font-size: 12.5px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    .board-note ul li + li {
+      margin-top: 6px;
+    }
+
+    .board-tasks-list {
+      list-style: none;
+      padding: 0;
+      font-size: 12.5px;
+      line-height: 22px;
+      color: var(--muted);
+    }
+
+    .board-cursor {
+      position: absolute;
+      left: 53%;
+      top: 52%;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(25, 33, 41, 0.16));
+    }
+
+    .floating-notes-group {
+      position: absolute;
+      right: -12px;
+      bottom: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 3;
+    }
+
+    .floating-note {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      width: 210px;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      transform: translateX(16px);
+      transition: opacity 500ms ease, transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .collab-card.in-view .floating-note:nth-child(1) {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 280ms;
+    }
+
+    .collab-card.in-view .floating-note:nth-child(2) {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 400ms;
+    }
+
+    .floating-note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .floating-note-title {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .floating-note-sub {
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--state-green);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--state-green);
+    }
+
+    /* Knowledge Panel */
+    .knowledge-wrap {
+      max-width: 1220px;
+      margin: 124px auto 96px;
+      padding: 0 28px;
+    }
+
+    .knowledge-panel {
+      background: var(--ink);
+      border: 1px solid var(--ink-edge);
+      border-radius: 20px;
+      padding: 64px 68px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      clip-path: inset(100% 0 0 0 round 20px);
+      transition: clip-path 800ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .knowledge-panel.in-view {
+      clip-path: inset(0 0 0 0 round 20px);
+    }
+
+    .knowledge-heading {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      line-height: 51px;
+      font-weight: 400;
+      letter-spacing: -1.4px;
+      color: #ffffff;
+      margin-top: 22px;
+    }
+
+    .knowledge-cta {
+      margin-top: 28px;
+    }
+
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      row-gap: 36px;
+      column-gap: 40px;
+    }
+
+    .knowledge-item {
+      opacity: 0;
+      transition: opacity 450ms ease;
+    }
+
+    .knowledge-panel.in-view .knowledge-item:nth-child(1) { opacity: 1; transition-delay: 350ms; }
+    .knowledge-panel.in-view .knowledge-item:nth-child(2) { opacity: 1; transition-delay: 430ms; }
+    .knowledge-panel.in-view .knowledge-item:nth-child(3) { opacity: 1; transition-delay: 510ms; }
+    .knowledge-panel.in-view .knowledge-item:nth-child(4) { opacity: 1; transition-delay: 590ms; }
+
+    .knowledge-item-title {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: #ffffff;
+      margin-top: 10px;
+    }
+
+    .knowledge-item-copy {
+      font-size: 13.5px;
+      line-height: 20px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Privacy */
+    .privacy-stage {
+      max-width: 880px;
+      margin: 0 auto 112px;
+      padding: 0 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .privacy-laptop {
+      width: 780px;
+      max-width: 100%;
+      aspect-ratio: 780 / 480;
+      background: var(--ink-bezel);
+      border: 2px solid var(--laptop-outer);
+      border-radius: 24px 24px 14px 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-laptop);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .privacy-screen {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .privacy-topbar {
+      height: 28px;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .privacy-pill {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--line);
+    }
+
+    .privacy-table-wrap {
+      flex: 1;
+      overflow-x: auto;
+    }
+
+    .privacy-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    .privacy-table th {
+      text-align: left;
+      background: var(--bg-hover-light);
+      color: var(--muted);
+      font-weight: 500;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .privacy-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+
+    .privacy-table td.muted-cell {
+      color: var(--muted);
+    }
+
+    .name-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 500;
+    }
+
+    .status-chip {
+      display: inline-block;
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-weight: 500;
+    }
+
+    .chip-orange {
+      background: var(--state-orange);
+      font-size: 9.5px;
+      line-height: 13px;
+    }
+
+    .chip-amber {
+      background: var(--state-amber);
+      font-size: 9px;
+      line-height: 13px;
+    }
+
+    .table-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .mini-toggle {
+      width: 24px;
+      height: 13px;
+      border-radius: 999px;
+      background: var(--ink);
+      position: relative;
+      display: inline-block;
+    }
+
+    .mini-toggle::after {
+      content: '';
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .action-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      display: inline-block;
+    }
+
+    /* Cropped Phone */
+    .privacy-phone {
+      position: absolute;
+      right: 28px;
+      top: 56px;
+      width: 220px;
+      aspect-ratio: 390 / 844;
+      background: var(--ink-bezel);
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: var(--shadow-laptop);
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 12px 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .phone-island {
+      width: 58px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    .phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .phone-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .phone-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+    }
+
+    .phone-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .phone-chip {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: var(--muted);
+      background: var(--bg-template);
+    }
+
+    .phone-chip.active {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .phone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phone-row {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+
+    .phone-row-title {
+      font-size: 10.5px;
+      line-height: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .phone-row-sub {
+      font-size: 9.5px;
+      line-height: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Testimonials */
+    .testimonials-band {
+      background: var(--ink-deep);
+      color: #ffffff;
+      padding: 96px 28px 108px;
+      text-align: center;
+    }
+
+    .testimonials-inner {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .testimonials-band .mono-label {
+      color: #ffffff;
+    }
+
+    .testimonial-quote {
+      font-size: 34px;
+      line-height: 44px;
+      font-weight: 500;
+      letter-spacing: -0.7px;
+      color: #ffffff;
+      margin-top: 96px;
+      opacity: 0;
+      transition: opacity 600ms ease;
+    }
+
+    .testimonials-band.in-view .testimonial-quote {
+      opacity: 1;
+    }
+
+    .testimonial-author {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .author-portrait {
+      width: 148px;
+      height: 184px;
+      object-fit: cover;
+      border-radius: 10px;
+      filter: grayscale(100%);
+      background: var(--ink-edge);
+    }
+
+    .author-name {
+      font-size: 15.5px;
+      line-height: 22px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    .author-role {
+      font-size: 13.5px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    .carousel-dots {
+      margin-top: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .carousel-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--dot-idle);
+      opacity: 0.45;
+    }
+
+    .carousel-dots span.active {
+      background: #ffffff;
+      opacity: 1;
+    }
+
+    /* Pricing */
+    .pricing-tray {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+      background: var(--bg-pricing-tray);
+      border-radius: 20px;
+      box-shadow: var(--shadow-tray-inset);
+    }
+
+    .pricing-card {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .pricing-title {
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 500;
+      letter-spacing: -0.27px;
+      color: var(--ink);
+    }
+
+    .pricing-price {
+      font-size: 48px;
+      line-height: 52px;
+      font-weight: 500;
+      letter-spacing: -1.4px;
+      color: var(--ink);
+      margin-top: 12px;
+    }
+
+    .pricing-sub {
+      font-size: 13.5px;
+      line-height: 20px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink);
+    }
+
+    .pricing-features .icon {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+    }
+
+    .pricing-cta-col {
+      flex: 0 0 40%;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .pricing-cta-col .btn-pill {
+      width: 100%;
+      height: 50px;
+    }
+
+    /* Closing CTA */
+    .closing-wrap {
+      max-width: 1220px;
+      margin: 112px auto 0;
+      padding: 0 28px;
+    }
+
+    .closing-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .closing-heading {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      line-height: 53px;
+      font-weight: 400;
+      letter-spacing: -1.4px;
+      color: var(--ink);
+    }
+
+    .closing-copy {
+      font-size: 17px;
+      line-height: 26px;
+      color: var(--muted);
+      max-width: 420px;
+      margin-top: 20px;
+    }
+
+    .closing-cta {
+      margin-top: 28px;
+    }
+
+    .notes-cluster {
+      position: relative;
+      width: 320px;
+      height: 250px;
+      margin: 0 auto;
+    }
+
+    .cluster-note {
+      position: absolute;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-float);
+      color: #ffffff;
+    }
+
+    .cluster-note img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cluster-note-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(25, 33, 41, 0.25) 0%, rgba(25, 33, 41, 0.72) 100%);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .cluster-note-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: #ffffff;
+    }
+
+    .cluster-note-lines {
+      font-size: 11px;
+      line-height: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 6px;
+    }
+
+    .cluster-note.back-left {
+      width: 175px;
+      height: 95px;
+      left: 0;
+      top: 10px;
+      transform: rotate(-4deg);
+      z-index: 1;
+    }
+
+    .cluster-note.back-right {
+      width: 175px;
+      height: 95px;
+      right: 0;
+      top: 24px;
+      transform: rotate(4deg);
+      z-index: 2;
+    }
+
+    .cluster-note.front-center {
+      width: 225px;
+      height: 145px;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 64px 28px 48px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .footer-col h5 {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col a {
+      font-size: 13.5px;
+      line-height: 20px;
+      color: var(--muted);
+      transition: color 150ms ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      margin-top: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+    }
+
+    .footer-socials a:hover {
+      color: var(--ink);
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .collab-card {
+        min-height: auto;
+        flex-direction: column;
+      }
+
+      .collab-right {
+        width: 100%;
+        margin-right: 0;
+      }
+
+      .floating-notes-group {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      .knowledge-panel,
+      .closing-panel {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 44px 36px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-title {
+        font-size: 48px;
+        line-height: 53px;
+      }
+
+      .section-heading,
+      .closing-heading,
+      .knowledge-heading {
+        font-size: 38px;
+        line-height: 43px;
+      }
+
+      .laptop-frame,
+      .privacy-laptop {
+        width: 90%;
+        margin: 0 auto;
+      }
+
+      .org-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .org-card-wide {
+        flex-direction: column;
+        min-height: auto;
+      }
+
+      .note-sheet {
+        margin-right: 0;
+        width: 100%;
+      }
+
+      .visualize-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .collab-board {
+        grid-template-columns: 1fr;
+      }
+
+      .privacy-stage {
+        overflow: visible;
+      }
+
+      .privacy-phone {
+        position: relative;
+        right: auto;
+        top: auto;
+        margin: 28px auto 0;
+      }
+
+      .testimonial-quote {
+        font-size: 26px;
+        line-height: 36px;
+      }
+
+      .testimonial-author {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .pricing-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .pricing-cta-col {
+        width: 100%;
+      }
+
+      .notes-cluster {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .cluster-note,
+      .cluster-note.back-left,
+      .cluster-note.back-right,
+      .cluster-note.front-center {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        transform: none;
+        width: 100%;
+        height: 120px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 40px;
+        line-height: 44px;
+      }
+
+      .section-heading,
+      .closing-heading,
+      .knowledge-heading {
+        font-size: 36px;
+        line-height: 41px;
+      }
+
+      .app-sidebar {
+        display: none;
+      }
+
+      .app-map-panel {
+        padding: 16px;
+      }
+
+      .knowledge-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-brand-col {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 150ms !important;
+        transition-delay: 0ms !important;
+        animation: none !important;
+      }
+
+      .reveal-line > span,
+      .hero-sub-wrap,
+      .hero-laptop-anim,
+      .mm-node,
+      .org-card,
+      .note-sheet,
+      .template-card,
+      .share-bar,
+      .collab-board,
+      .floating-note,
+      .knowledge-item,
+      .testimonial-quote {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .knowledge-panel {
+        clip-path: none !important;
+      }
+
+      .mm-curve {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-nav">
+    <a href="#" class="brand" aria-label="Mindspark Home">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="9" height="9" rx="2.5" fill="#2f6df6"/>
+        <rect x="12" y="1" width="9" height="9" rx="2.5" fill="#192129"/>
+        <rect x="1" y="12" width="9" height="9" rx="2.5" fill="#192129"/>
+        <clipPath id="ms-split">
+          <rect x="12" y="12" width="9" height="9" rx="2.5"/>
+        </clipPath>
+        <g clip-path="url(#ms-split)">
+          <rect x="12" y="12" width="9" height="9" fill="#192129"/>
+          <polygon points="12,12 21,12 12,21" fill="#2f6df6"/>
+        </g>
+      </svg>
+      <span>Mindspark</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+      <a href="#pages">Pages</a>
+    </nav>
+
+    <a href="#pricing" class="btn-outline-nav">Download</a>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="reveal-line d1"><span class="mono-label">MADE BY HUMAN</span></div>
+      <h1 class="hero-title">
+        <span class="reveal-line d2"><span>Build your</span></span>
+        <span class="reveal-line d3"><span>second brain</span></span>
+      </h1>
+      <div class="hero-sub-wrap">
+        <p class="hero-subtitle">Organize your ideas with a note-taking application that helps you visualize, collaborate, and achieve more.</p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn-pill btn-dark">
+            <span>Get started</span>
+            <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#visualize" class="btn-pill btn-light-outline">Watch video</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Laptop -->
+    <section class="hero-laptop-stage" aria-label="Mindspark desktop application preview">
+      <div class="laptop-frame hero-laptop-anim">
+        <div class="laptop-screen-dark">
+          <div class="app-toolbar">
+            <div class="toolbar-left">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <svg width="14" height="14" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="9" height="9" rx="2.5" fill="#2f6df6"/>
+                <rect x="12" y="1" width="9" height="9" rx="2.5" fill="#ffffff"/>
+                <rect x="1" y="12" width="9" height="9" rx="2.5" fill="#ffffff"/>
+                <rect x="12" y="12" width="9" height="9" rx="2.5" fill="#2f6df6"/>
+              </svg>
+              <div class="toolbar-tools">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                <span class="toolbar-tool-active">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><line x1="9.5" y1="10.2" x2="6.5" y2="7.5"/><line x1="14.5" y1="10.2" x2="17.5" y2="7.5"/><line x1="14.5" y1="13.8" x2="17.5" y2="16.5"/></svg>
+                </span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+            </div>
+            <div class="toolbar-right">Map</div>
+          </div>
+          <div class="app-body">
+            <aside class="app-sidebar">
+              <div class="sidebar-section-label">Workspace</div>
+              <div class="sidebar-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+                <span>Home</span>
+              </div>
+              <div class="sidebar-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span>Inbox</span>
+              </div>
+              <div class="sidebar-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>Templates</span>
+              </div>
+              <div class="sidebar-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                <span>My brain</span>
+              </div>
+              <div class="sidebar-item active">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><line x1="9.5" y1="10.2" x2="6.5" y2="7.5"/><line x1="14.5" y1="10.2" x2="17.5" y2="7.5"/></svg>
+                <span>Visualize</span>
+              </div>
+            </aside>
+            <div class="app-map-panel">
+              <div class="map-header">
+                <div class="map-title">Product Marketing Strategy</div>
+                <div class="map-count">6 nodes</div>
+              </div>
+              <div class="mindmap-canvas" id="hero-mindmap">
+                <svg class="mindmap-svg" viewBox="0 0 560 360" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="mm-curve" d="M 269 180 C 269 125, 269 100, 269 65"/>
+                  <path class="mm-curve" d="M 269 180 C 340 165, 390 120, 448 94"/>
+                  <path class="mm-curve" d="M 269 180 C 345 185, 395 196, 454 202"/>
+                  <path class="mm-curve" d="M 269 180 C 205 205, 165 245, 123 274"/>
+                  <path class="mm-curve" d="M 269 180 C 330 225, 365 268, 414 295"/>
+                </svg>
+                <div class="mm-node center">Product Marketing</div>
+                <div class="mm-node n1">Marketing Channels</div>
+                <div class="mm-node n2">Target Audience</div>
+                <div class="mm-node n3">Messaging &amp; Positioning</div>
+                <div class="mm-node n4">Competitive Analysis</div>
+                <div class="mm-node n5">Campaigns &amp; Promotion</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organization -->
+    <section id="features">
+      <h2 class="section-heading">Organization</h2>
+      <div class="org-tray reveal-on-scroll">
+        <div class="org-grid">
+          <!-- Card 1 -->
+          <article class="org-card org-card-wide">
+            <div class="org-wide-text">
+              <h3 class="org-card-title">Create notes with a simple editor</h3>
+              <p class="org-card-copy">Capture your ideas cleanly in a distraction-free workspace designed for clarity and flow.</p>
+            </div>
+            <div class="note-sheet">
+              <h4>Product Marketing Strategy</h4>
+              <p>Our product marketing strategy focuses on <strong>positioning the product</strong> as the go-to solution for teams looking to <strong>streamline their workflows</strong>. By highlighting key features, benefits, and customer success stories, we aim to <strong>build trust</strong> and drive engagement across all marketing channels.</p>
+              <p>We’ll target industry-specific platforms and communities where our ideal customers spend time, leveraging content marketing, social media, and email campaigns to create awareness and generate leads. We’ll also explore partnerships with complementary brands to expand our reach and drive conversions.</p>
+              <p>By continuously measuring and refining our strategy, we’ll ensure that our messaging resonates with the target audience, maximizes engagement, and drives long-term growth.</p>
+              <span class="ai-chip">AI Powered</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="org-card org-card-tall">
+            <div>
+              <h3 class="org-card-title">Visualize your ideas</h3>
+              <p class="org-card-copy">Create a mind map from your note with a click<br>of a button</p>
+            </div>
+            <div class="mini-map-window" aria-hidden="true">
+              <div class="mindmap-canvas" style="height: 100%;">
+                <svg class="mindmap-svg" viewBox="0 0 480 260" preserveAspectRatio="none">
+                  <path class="mm-curve" d="M 230 130 C 230 90, 230 70, 230 46"/>
+                  <path class="mm-curve" d="M 230 130 C 295 118, 335 88, 384 68"/>
+                  <path class="mm-curve" d="M 230 130 C 295 135, 340 142, 388 146"/>
+                  <path class="mm-curve" d="M 230 130 C 175 150, 140 178, 105 198"/>
+                  <path class="mm-curve" d="M 230 130 C 282 165, 315 195, 355 214"/>
+                </svg>
+                <div class="mm-node center">Product Marketing</div>
+                <div class="mm-node n1">Marketing Channels</div>
+                <div class="mm-node n2">Target Audience</div>
+                <div class="mm-node n3">Messaging &amp; Positioning</div>
+                <div class="mm-node n4">Competitive Analysis</div>
+                <div class="mm-node n5">Campaigns &amp; Promotion</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cards 3 & 4 -->
+          <div class="org-right-stack">
+            <article class="org-card org-card-compact">
+              <div>
+                <h3 class="org-card-title">Organize and find notes fast</h3>
+                <p class="org-card-copy">Keep your workspace organized and find what<br>you need fast with tags, filters, and pinning</p>
+              </div>
+              <div class="chip-stack">
+                <div class="action-chip clipped-top">
+                  <svg class="icon icon-sm" style="color: var(--state-green);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 15.5 9.5"/></svg>
+                  <span>Share with anyone</span>
+                </div>
+                <div class="action-chip">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                  <span>Set a reminder</span>
+                </div>
+                <div class="action-chip">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="9"/><polyline points="10 9 15 9 15 14"/></svg>
+                  <span>Embed images</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="org-card org-card-compact">
+              <div>
+                <h3 class="org-card-title">Built with AI</h3>
+                <p class="org-card-copy">Generate note summaries, mind maps, and more<br>with a single click</p>
+              </div>
+              <div class="ai-prompt-field">
+                <span class="ai-chip">AI Powered</span>
+                <span class="ai-prompt-placeholder">What can I help you with?</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualize -->
+    <section id="visualize">
+      <h2 class="section-heading"><span class="accent">Visualize</span><br>your thoughts</h2>
+      <div class="visualize-grid reveal-on-scroll">
+        <a href="#pricing" class="template-card">
+          <span class="template-badge" style="background: #7c3aed;">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </span>
+          <div class="template-tile">
+            <div class="template-tile-title">To-do list</div>
+            <div class="template-tile-caption">Manage tasks and track progress</div>
+          </div>
+          <div class="template-name">Simple To-do list</div>
+        </a>
+
+        <a href="#pricing" class="template-card">
+          <span class="template-badge" style="background: #0ea5e9;">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
+          <div class="template-tile">
+            <div class="template-tile-title">Brainstorming</div>
+            <div class="template-tile-caption">Capture ideas and organize thoughts</div>
+          </div>
+          <div class="template-name">Mind Map</div>
+        </a>
+
+        <a href="#pricing" class="template-card">
+          <span class="template-badge" style="background: #6366f1;">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </span>
+          <div class="template-tile">
+            <div class="template-tile-title">Meeting notes</div>
+            <div class="template-tile-caption">Document discussions and action items</div>
+          </div>
+          <div class="template-name">Meeting notes</div>
+        </a>
+
+        <a href="#pricing" class="template-card">
+          <span class="template-badge" style="background: #14b8a6;">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </span>
+          <div class="template-tile">
+            <div class="template-tile-title">Project plan</div>
+            <div class="template-tile-caption">Plan milestones and timelines</div>
+          </div>
+          <div class="template-name">Project plan</div>
+        </a>
+
+        <a href="#pricing" class="template-card">
+          <span class="template-badge" style="background: #ec4899;">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <div class="template-tile">
+            <div class="template-tile-title">Project notes</div>
+            <div class="template-tile-caption">Organize notes and key information</div>
+          </div>
+          <div class="template-name">Project notes</div>
+        </a>
+
+        <a href="#pricing" class="template-card">
+          <span class="template-badge" style="background: #f59e0b;">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </span>
+          <div class="template-tile">
+            <div class="template-tile-title">Project documentation</div>
+            <div class="template-tile-caption">Store and reference project details</div>
+          </div>
+          <div class="template-name">Project documentation</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Collaboration -->
+    <section>
+      <h2 class="section-heading">Collaboration</h2>
+      <div class="collab-wrap">
+        <div class="collab-card reveal-on-scroll">
+          <div class="collab-left">
+            <h3 class="org-card-title">Seamless sharing and<br>collaboration</h3>
+            <p class="org-card-copy">Easily share your notes and collaborate with others in real-time.</p>
+          </div>
+          <div class="collab-right">
+            <div class="share-bar">
+              <div class="share-user">
+                <img class="share-avatar" src="https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/4.jpg" alt="Portrait of a dark-haired person in warm indoor light" data-img="1">
+                <div>
+                  <div class="share-title">Share with anyone</div>
+                  <div class="share-email">youremail@gmail.com</div>
+                </div>
+              </div>
+              <div class="share-actions">
+                <button type="button" class="share-cancel">Cancel</button>
+                <button type="button" class="share-btn">Share</button>
+              </div>
+            </div>
+
+            <div class="collab-board">
+              <div class="board-note">
+                <h4>GTM Strategy</h4>
+                <p>Key takeaways from our discussion about <strong>GTM strategy</strong>.</p>
+                <ul>
+                  <li>Focus on product-led growth</li>
+                  <li>Leverage existing partnerships</li>
+                  <li>Target mid-market companies</li>
+                </ul>
+              </div>
+              <div class="board-note">
+                <h4>Tasks &amp; action items</h4>
+                <ul class="board-tasks-list">
+                  <li>• Finalize messaging framework</li>
+                  <li>• Create demo video</li>
+                  <li>• Update landing page copy</li>
+                </ul>
+              </div>
+              <svg class="board-cursor" width="18" height="22" viewBox="0 0 24 24" fill="#ffffff" stroke="#192129" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="4 3 19 12 12 13.5 9 20 4 3"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="floating-notes-group">
+            <div class="floating-note">
+              <div class="floating-note-head">
+                <div class="floating-note-title">Onboarding flow</div>
+                <span class="live-badge"><span class="live-dot"></span>Live</span>
+              </div>
+              <div class="floating-note-sub">Welcome sequence</div>
+            </div>
+            <div class="floating-note">
+              <div class="floating-note-title">Design assets</div>
+              <div class="floating-note-sub">Style guide link</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Panel -->
+    <section class="knowledge-wrap">
+      <div class="knowledge-panel reveal-on-scroll">
+        <div>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="9" height="9" rx="2.5" fill="#ffffff"/>
+            <rect x="12" y="1" width="9" height="9" rx="2.5" fill="#ffffff" fill-opacity="0.4"/>
+            <rect x="1" y="12" width="9" height="9" rx="2.5" fill="#ffffff" fill-opacity="0.4"/>
+            <rect x="12" y="12" width="9" height="9" rx="2.5" fill="#ffffff"/>
+          </svg>
+          <h2 class="knowledge-heading">Everything you need to organize, visualize and achieve more</h2>
+          <div class="knowledge-cta">
+            <a href="#pricing" class="btn-pill btn-white">
+              <span>Download</span>
+              <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="knowledge-grid">
+          <div class="knowledge-item">
+            <svg class="icon" style="color: #ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <div class="knowledge-item-title">Note-taking</div>
+            <p class="knowledge-item-copy">Capture thoughts effortlessly with a simple, distraction-free editor.</p>
+          </div>
+          <div class="knowledge-item">
+            <svg class="icon" style="color: var(--brand);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><line x1="9.5" y1="10.2" x2="6.5" y2="7.5"/><line x1="14.5" y1="10.2" x2="17.5" y2="7.5"/><line x1="14.5" y1="13.8" x2="17.5" y2="16.5"/></svg>
+            <div class="knowledge-item-title">Visualize</div>
+            <p class="knowledge-item-copy">Turn notes into visual mind maps to connect ideas and explore concepts.</p>
+          </div>
+          <div class="knowledge-item">
+            <svg class="icon" style="color: #ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <div class="knowledge-item-title">Collaborate</div>
+            <p class="knowledge-item-copy">Share your work instantly and collaborate in real time with ease.</p>
+          </div>
+          <div class="knowledge-item">
+            <svg class="icon" style="color: #ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="9"/><polyline points="10 9 15 9 15 14"/></svg>
+            <div class="knowledge-item-title">Achieve more</div>
+            <p class="knowledge-item-copy">Stay focused and productive with tools designed to help you succeed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section>
+      <h2 class="section-heading">Privacy at its core</h2>
+      <div class="privacy-stage">
+        <div class="privacy-laptop">
+          <div class="privacy-screen">
+            <div class="privacy-topbar">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="privacy-pill" aria-hidden="true"></div>
+            </div>
+            <div class="privacy-table-wrap">
+              <table class="privacy-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Visibility</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="name-cell">
+                        <span>Google Credentials</span>
+                        <span class="status-chip chip-orange">Free trial ended</span>
+                      </div>
+                    </td>
+                    <td class="muted-cell">OAuth App</td>
+                    <td class="muted-cell">Private</td>
+                    <td>
+                      <div class="table-actions">
+                        <span class="mini-toggle" aria-hidden="true"></span>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                        <span class="action-dot" aria-hidden="true"></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="name-cell">
+                        <span>Production Database</span>
+                        <span class="status-chip chip-amber">Pro plan to upgrade</span>
+                      </div>
+                    </td>
+                    <td class="muted-cell">Secret</td>
+                    <td class="muted-cell">Internal</td>
+                    <td>
+                      <div class="table-actions">
+                        <span class="mini-toggle" aria-hidden="true"></span>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                        <span class="action-dot" aria-hidden="true"></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><div class="name-cell"><span>Slack Webhook</span></div></td>
+                    <td class="muted-cell">API Key</td>
+                    <td class="muted-cell">Public</td>
+                    <td>
+                      <div class="table-actions">
+                        <span class="mini-toggle" aria-hidden="true"></span>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                        <span class="action-dot" aria-hidden="true"></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><div class="name-cell"><span>Frontend API Key</span></div></td>
+                    <td class="muted-cell">API Key</td>
+                    <td class="muted-cell">Restricted</td>
+                    <td>
+                      <div class="table-actions">
+                        <span class="mini-toggle" aria-hidden="true"></span>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                        <span class="action-dot" aria-hidden="true"></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><div class="name-cell"><span>Staging Environment</span></div></td>
+                    <td class="muted-cell">OAuth App</td>
+                    <td class="muted-cell">Private</td>
+                    <td>
+                      <div class="table-actions">
+                        <span class="mini-toggle" aria-hidden="true"></span>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                        <span class="action-dot" aria-hidden="true"></span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="privacy-phone" aria-label="Mindspark mobile vault">
+          <div class="phone-screen">
+            <div class="phone-status">
+              <span>9:41</span>
+              <span class="phone-island" aria-hidden="true"></span>
+              <span>5G</span>
+            </div>
+            <div class="phone-header">
+              <span class="phone-title">vault</span>
+              <div class="phone-icons">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+            </div>
+            <div class="phone-chips">
+              <span class="phone-chip active">Search</span>
+              <span class="phone-chip">Filter</span>
+              <span class="phone-chip">Sort</span>
+            </div>
+            <div class="phone-list">
+              <div class="phone-row">
+                <div class="phone-row-title">Google Credentials</div>
+                <div class="phone-row-sub">OAuth App · Revoked</div>
+              </div>
+              <div class="phone-row">
+                <div class="phone-row-title">Slack Webhook URL</div>
+                <div class="phone-row-sub">API Key · Active</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-band reveal-on-scroll">
+      <div class="testimonials-inner">
+        <div class="mono-label">BUILT WITH AI</div>
+        <blockquote class="testimonial-quote">
+          “Mindspark has completely transformed the way I capture and organize my thoughts. The intuitive design and powerful features make it incredibly easy to stay on top of my notes and projects.”
+        </blockquote>
+        <div class="testimonial-author">
+          <img class="author-portrait" src="https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/0.jpg" alt="Black-and-white chest-up portrait of a short-haired man in a dark jacket over a light collared shirt against a soft pale grey background" data-img="2">
+          <div>
+            <div class="author-name">John Appleseed</div>
+            <div class="author-role">Manager at Apple Inc.</div>
+          </div>
+        </div>
+        <div class="carousel-dots" aria-hidden="true">
+          <span></span><span></span><span class="active"></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <h2 class="section-heading">Pricing</h2>
+      <div class="pricing-tray">
+        <div class="pricing-card">
+          <div>
+            <h3 class="pricing-title">One plan, one price</h3>
+            <div class="pricing-price">$10/month</div>
+            <p class="pricing-sub">Pay as you grow, no hidden fees</p>
+            <ul class="pricing-features">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>Unlimited Notes</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Advanced Encryption</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Unlimited Collaborators</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>Unlimited Projects</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pricing-cta-col">
+            <a href="#" class="btn-pill btn-dark">
+              <span>Get started</span>
+              <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing-wrap">
+      <div class="closing-panel">
+        <div>
+          <h2 class="closing-heading">Start your journey<br>with Mindspark</h2>
+          <p class="closing-copy">Take control of your notes and unlock your potential with Mindspark. Start your journey today.</p>
+          <div class="closing-cta">
+            <a href="#pricing" class="btn-pill btn-dark">
+              <span>Get started</span>
+              <svg class="icon icon-sm arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="notes-cluster">
+          <div class="cluster-note back-left">
+            <img src="https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/1.jpg" alt="illustration: deep indigo pixel-art night sky with scattered small stars and a faint horizon" data-img="4">
+            <div class="cluster-note-overlay">
+              <div class="cluster-note-title">Brainstorming</div>
+            </div>
+          </div>
+          <div class="cluster-note back-right">
+            <img src="https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/2.jpg" alt="illustration: pixel-art outdoor scene of turquoise water against a vertical wooden pier post in warm brown with dark foliage" data-img="5">
+            <div class="cluster-note-overlay">
+              <div class="cluster-note-title">Project Kickoff</div>
+            </div>
+          </div>
+          <div class="cluster-note front-center">
+            <img src="https://images.tryjuice.ai/assets/gen__CtLEzcBMELamZTEaIzhh_Zx/3.jpg" alt="illustration: soft pixel-art mountain landscape in mint and seafoam greens with layered ridges, pale mist bands, and dark pine trees" data-img="3">
+            <div class="cluster-note-overlay">
+              <div class="cluster-note-title">GTM Strategy</div>
+              <div class="cluster-note-lines">Focus on product-led growth to expand reach and engagement. Leverage partnerships and targeted outreach strategies.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a href="#" class="brand">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="9" height="9" rx="2.5" fill="#2f6df6"/>
+            <rect x="12" y="1" width="9" height="9" rx="2.5" fill="#192129"/>
+            <rect x="1" y="12" width="9" height="9" rx="2.5" fill="#192129"/>
+            <clipPath id="ms-split-footer">
+              <rect x="12" y="12" width="9" height="9" rx="2.5"/>
+            </clipPath>
+            <g clip-path="url(#ms-split-footer)">
+              <rect x="12" y="12" width="9" height="9" fill="#192129"/>
+              <polygon points="12,12 21,12 12,21" fill="#2f6df6"/>
+            </g>
+          </svg>
+          <span>Mindspark</span>
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" id="pages">
+        <h5>Other</h5>
+        <ul>
+          <li><a href="#">Style guide</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">404</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Mindspark. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="#" aria-label="X">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8.01" y2="8"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0-4 0"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function startPage() {
+        document.body.classList.add('loaded');
+        var heroMap = document.getElementById('hero-mindmap');
+        if (heroMap) {
+          if (prefersReduced) {
+            heroMap.classList.add('map-built');
+          } else {
+            setTimeout(function () {
+              heroMap.classList.add('map-built');
+            }, 1350);
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startPage);
+      } else {
+        requestAnimationFrame(startPage);
+      }
+
+      var scrollTargets = document.querySelectorAll('.reveal-on-scroll');
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        scrollTargets.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+      scrollTargets.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>

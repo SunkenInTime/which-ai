@@ -32,6 +32,7 @@ const entries = [
   { group: "with-taste-skill", model: "swe-2.1", iterations: ["1", "2", "3", "4", "5"] },
   { group: "without-design-skill", model: "ergo-1.0", iterations: ["1", "2", "3", "4", "5"] },
   { group: "with-design-skill", model: "ergo-1.0", iterations: ["1", "2", "3", "4", "5"] },
+  { group: "without-design-skill", model: "juice-1", iterations: ["1", "2", "3", "4", "5"] },
   { group: "without-design-skill", model: "swe-2-flash", iterations: ["1", "2", "3", "4", "5"] },
   { group: "with-taste-skill", model: "swe-2-flash", iterations: ["1", "2", "3", "4", "5"] },
   { group: "with-design-skill", model: "swe-2-flash", iterations: ["1", "2", "3", "4", "5"] },

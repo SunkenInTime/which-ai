@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turtlemind — A second brain for every human</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #000000;
+    --bg-panel: #191818;
+    --bg-card: #111111;
+    --bg-app: #090909;
+    --bg-thumb: #282626;
+
+    --surface-toolbar: #262424;
+    --surface-selected: #393737;
+    --surface-pill: #252323;
+    --surface-avatar: #1c1a1a;
+    --surface-orb-bottom: #191717;
+
+    --ink-primary: #efefef;
+    --ink-white: #ffffff;
+    --ink-dark: #111111;
+    --ink-body: #aaaaaa;
+    --ink-muted: #999999;
+    --ink-subtle: #555555;
+    --ink-nav: #bbbbbb;
+    --ink-selected: #dddddd;
+    --ink-popover: #eeeeee;
+    --ink-ring: #bfc0c4;
+
+    --line-app: #333333;
+    --line-benefit: #444444;
+    --line-popover: #262626;
+    --line-note: #303030;
+    --line-editor: #151515;
+    --editor-bar: #272525;
+    --ink-editor-glyph: #777777;
+    --orb-rim-bottom: #666666;
+    --glow: #343232;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: inherit;
+  }
+
+  .container {
+    max-width: 1250px;
+    padding-left: 48px;
+    padding-right: 48px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Header */
+  .site-header {
+    height: 100px;
+    padding: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 24px;
+    line-height: 29px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 300;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease, transform 120ms ease;
+  }
+
+  .btn-ghost {
+    height: 40px;
+    padding: 12px 16px;
+    border: 1px solid var(--ink-body);
+    color: var(--ink-body);
+    background: transparent;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+  }
+
+  .btn-white {
+    height: 40px;
+    padding: 12px 16px;
+    border: 1px solid var(--ink-white);
+    background: var(--ink-white);
+    color: var(--ink-dark);
+  }
+
+  .btn-white:hover {
+    background: var(--ink-primary);
+    border-color: var(--ink-primary);
+  }
+
+  .avatar-disc {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface-avatar);
+    color: var(--ink-subtle);
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 110px;
+    padding-bottom: 80px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-headline {
+    font-size: 68px;
+    line-height: 68px;
+    font-weight: 500;
+    letter-spacing: -2px;
+    color: var(--ink-primary);
+  }
+
+  .hero-line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 4px;
+  }
+
+  .hero-line-inner {
+    display: block;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: heroLineReveal 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-line-mask:nth-child(2) .hero-line-inner {
+    animation-delay: 120ms;
+  }
+
+  @keyframes heroLineReveal {
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .hero-sub-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: heroSubReveal 500ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
+  }
+
+  @keyframes heroSubReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-copy {
+    margin-top: 30px;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 300;
+    color: var(--ink-body);
+    max-width: 600px;
+  }
+
+  .btn-hero {
+    margin-top: 28px;
+    height: 42px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--ink-white);
+    background: var(--ink-white);
+    color: var(--ink-dark);
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 300;
+  }
+
+  .btn-hero:hover {
+    background: var(--ink-primary);
+    border-color: var(--ink-primary);
+  }
+
+  /* App Window Showcase */
+  .app-showcase {
+    margin-top: 5px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app-window-wrap {
+    width: 1000px;
+    max-width: 100%;
+    aspect-ratio: 1000 / 625;
+    position: relative;
+    border-radius: 10px;
+    background: var(--bg-app);
+    border: 1px solid var(--surface-toolbar);
+    box-shadow: 0 0 0 0 rgba(52, 50, 50, 0);
+    opacity: 0;
+    transform: translateY(40px);
+    animation: appWindowReveal 900ms cubic-bezier(0.22, 1, 0.36, 1) 500ms forwards;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  @keyframes appWindowReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      box-shadow: 0 0 35px 0 var(--glow);
+    }
+  }
+
+  /* App Toolbar */
+  .app-toolbar {
+    height: 42px;
+    background: var(--surface-toolbar);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    z-index: 2;
+  }
+
+  .app-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .window-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-right: 4px;
+  }
+
+  .window-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ink-subtle);
+  }
+
+  .toolbar-arrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .app-circle-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--line-benefit);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-body);
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .app-circle-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .app-toolbar-title {
+    color: var(--ink-body);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+  }
+
+  .app-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--ink-body);
+  }
+
+  .app-toolbar-right svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  .toolbar-glyph-text {
+    font-size: 14px;
+    line-height: 1;
+    color: var(--ink-body);
+    letter-spacing: 1px;
+  }
+
+  /* App Body Columns */
+  .app-body {
+    flex: 1;
+    display: flex;
+    padding: 48px 48px 0 48px;
+    gap: 35px;
+    min-height: 0;
+    position: relative;
+  }
+
+  .app-col-nav,
+  .app-col-linked {
+    width: 220px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .app-row {
+    padding: 13px 12px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    color: var(--ink-nav);
+    border-bottom: 1px solid var(--line-app);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .app-row-muted {
+    color: var(--ink-body);
+  }
+
+  .app-row-selected {
+    background: var(--surface-selected);
+    color: var(--ink-selected);
+    border-radius: 4px;
+    border-bottom-color: transparent;
+  }
+
+  /* App Center Note Column */
+  .app-col-note {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 7px 0 0 0;
+    position: relative;
+  }
+
+  .note-share-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface-selected);
+    color: var(--ink-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .note-share-circle svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .note-title {
+    margin-top: 35px;
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--ink-primary);
+    text-align: center;
+  }
+
+  .note-rule {
+    margin-top: 25px;
+    width: 60%;
+    height: 1px;
+    background: var(--line-note);
+    flex-shrink: 0;
+  }
+
+  .note-editor {
+    margin-top: 25px;
+    width: 100%;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 300;
+    color: var(--ink-body);
+    text-align: left;
+    position: relative;
+    padding: 0 8px;
+  }
+
+  .note-editor::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--line-editor);
+    pointer-events: none;
+  }
+
+  .note-editor p + p {
+    margin-top: 16px;
+  }
+
+  .note-quick-links {
+    margin-top: 30px;
+    width: 100%;
+    text-align: left;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .quick-links-heading {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    color: var(--ink-primary);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-app);
+  }
+
+  .quick-link-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 4px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    color: var(--ink-nav);
+    border-bottom: 1px solid var(--line-app);
+  }
+
+  .quick-link-row svg {
+    width: 13px;
+    height: 13px;
+    color: var(--ink-editor-glyph);
+    flex-shrink: 0;
+  }
+
+  .note-bottom-bar {
+    width: 100%;
+    height: 28px;
+    background: var(--editor-bar);
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9px;
+    line-height: 12px;
+    font-weight: 300;
+    color: var(--ink-editor-glyph);
+    flex-shrink: 0;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+  }
+
+  /* App Floating Popovers */
+  .app-popover {
+    position: absolute;
+    background: var(--surface-toolbar);
+    border: 1px solid var(--line-popover);
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65);
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 300;
+    color: var(--ink-popover);
+    z-index: 10;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 250ms ease-out, transform 250ms ease-out;
+  }
+
+  .app-popover.is-open {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .popover-header {
+    padding: 12px 14px;
+    color: var(--ink-popover);
+    border-bottom: 1px solid var(--line-app);
+    font-weight: 400;
+  }
+
+  .popover-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    color: var(--ink-popover);
+  }
+
+  .popover-row svg {
+    width: 12px;
+    height: 12px;
+    color: var(--ink-body);
+    flex-shrink: 0;
+  }
+
+  .popover-row-more {
+    justify-content: space-between;
+    color: var(--ink-body);
+    border-top: 1px solid var(--line-app);
+  }
+
+  .popover-insert {
+    width: 270px;
+    top: 52px;
+    left: 53%;
+  }
+
+  .popover-search {
+    width: 235px;
+    top: 70px;
+    left: 28px;
+  }
+
+  .popover-search-input {
+    margin: 10px 12px 6px;
+    padding: 7px 10px;
+    background: var(--bg-app);
+    border-radius: 8px;
+    color: var(--ink-subtle);
+    font-size: 10px;
+    line-height: 14px;
+  }
+
+  .popover-search .popover-row {
+    padding: 6px 14px;
+  }
+
+  .popover-quick {
+    width: 215px;
+    bottom: 58px;
+    left: 36%;
+  }
+
+  .popover-row-delete {
+    color: var(--ink-subtle);
+  }
+
+  .popover-row-delete svg {
+    color: var(--ink-subtle);
+  }
+
+  /* App Edge Round Arrows & Bottom-right Share */
+  .app-edge-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg-app);
+    border: 1px solid var(--line-benefit);
+    color: var(--ink-body);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 12;
+  }
+
+  .app-edge-arrow svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .app-edge-arrow-left {
+    left: 12px;
+  }
+
+  .app-edge-arrow-right {
+    right: 12px;
+  }
+
+  .app-share-fab {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--surface-selected);
+    color: var(--ink-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 12;
+  }
+
+  .app-share-fab svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Introduction Statement */
+  .intro-section {
+    padding-top: 110px;
+    padding-bottom: 100px;
+    text-align: center;
+  }
+
+  .intro-statement {
+    max-width: 850px;
+    margin: 0 auto;
+    font-size: 46px;
+    line-height: 49px;
+    font-weight: 500;
+    letter-spacing: -1.15px;
+    color: var(--ink-primary);
+  }
+
+  /* Benefit Strip */
+  .benefit-section {
+    padding-top: 65px;
+    padding-bottom: 100px;
+  }
+
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .benefit-card {
+    border: 1px solid var(--line-benefit);
+    border-radius: 20px;
+    padding: 36px;
+    min-height: 225px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .benefit-title {
+    font-size: 15px;
+    line-height: 19px;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .benefit-copy {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 300;
+    color: var(--ink-muted);
+  }
+
+  /* How It Works Panel */
+  .how-panel {
+    background: var(--bg-panel);
+    border-radius: 24px;
+    padding: 75px 64px;
+  }
+
+  .section-heading {
+    font-size: 56px;
+    line-height: 59px;
+    font-weight: 500;
+    letter-spacing: -1.4px;
+    color: var(--ink-primary);
+    text-align: center;
+  }
+
+  .how-rows {
+    margin-top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+  }
+
+  .how-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    min-height: 420px;
+  }
+
+  .how-copy-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .how-row-heading {
+    font-size: 36px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.7px;
+    color: var(--ink-primary);
+  }
+
+  .how-row-body {
+    margin-top: 30px;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 300;
+    color: var(--ink-body);
+    max-width: 420px;
+  }
+
+  .arrow-link {
+    margin-top: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .arrow-link .link-arrow {
+    display: inline-block;
+    font-size: 1em;
+    transition: transform 180ms ease;
+  }
+
+  .arrow-link:hover .link-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .how-demo-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .demo-frame {
+    width: 100%;
+    height: 350px;
+    background: var(--bg-page);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  .demo-frame-structure {
+    height: 330px;
+  }
+
+  .demo-caption {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 300;
+    color: var(--ink-body);
+    text-align: center;
+  }
+
+  /* Demo 1: Connect */
+  .connect-stack {
+    width: 285px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .connect-pill {
+    background: var(--surface-pill);
+    border-radius: 20px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    color: var(--ink-body);
+  }
+
+  .connect-pill svg {
+    width: 14px;
+    height: 14px;
+    color: var(--ink-body);
+    flex-shrink: 0;
+  }
+
+  .connect-pill-add {
+    height: 44px;
+    background: var(--surface-pill);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .connect-plus-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface-toolbar);
+    color: var(--ink-body);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  /* Demo 2: Structure */
+  .structure-stack {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .structure-pill {
+    width: 65%;
+    background: var(--surface-pill);
+    border-radius: 20px;
+    padding: 12px 18px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    color: var(--ink-body);
+    opacity: 0;
+    transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .structure-pill:nth-child(odd) {
+    align-self: flex-start;
+    transform: translateX(-24px);
+  }
+
+  .structure-pill:nth-child(even) {
+    align-self: flex-end;
+    transform: translateX(24px);
+  }
+
+  .structure-stack.is-visible .structure-pill {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .structure-stack.is-visible .structure-pill:nth-child(1) { transition-delay: 0ms; }
+  .structure-stack.is-visible .structure-pill:nth-child(2) { transition-delay: 80ms; }
+  .structure-stack.is-visible .structure-pill:nth-child(3) { transition-delay: 160ms; }
+  .structure-stack.is-visible .structure-pill:nth-child(4) { transition-delay: 240ms; }
+  .structure-stack.is-visible .structure-pill:nth-child(5) { transition-delay: 320ms; }
+
+  /* Demo 3: Recall */
+  .recall-panel {
+    width: 270px;
+    max-width: 100%;
+    background: var(--surface-toolbar);
+    border: 1px solid var(--line-popover);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 300;
+    color: var(--ink-popover);
+  }
+
+  .recall-search {
+    padding-bottom: 8px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid var(--line-app);
+    color: var(--ink-popover);
+    font-weight: 400;
+  }
+
+  .recall-row {
+    padding: 4px 2px;
+  }
+
+  .recall-more {
+    color: var(--ink-body);
+    padding-top: 4px;
+  }
+
+  /* Fade-in utility for Connect & Recall demos */
+  .demo-fade {
+    opacity: 0;
+    transition: opacity 500ms ease-out;
+  }
+
+  .demo-fade.is-visible {
+    opacity: 1;
+  }
+
+  /* Lifetime Offer */
+  .lifetime-offer {
+    margin-top: 150px;
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+  }
+
+  .offer-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-ring);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 300;
+    color: var(--ink-primary);
+    flex-shrink: 0;
+  }
+
+  .offer-content {
+    text-align: left;
+  }
+
+  .offer-heading {
+    font-size: 32px;
+    line-height: 34px;
+    font-weight: 500;
+    letter-spacing: -0.64px;
+    color: var(--ink-primary);
+  }
+
+  .offer-copy {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 300;
+    color: var(--ink-body);
+  }
+
+  .btn-offer {
+    margin-top: 25px;
+    height: 54px;
+    padding: 18px 28px;
+    border-radius: 10px;
+    border: 1px solid var(--ink-primary);
+    background: var(--ink-primary);
+    color: var(--ink-dark);
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 150ms ease, transform 120ms ease;
+  }
+
+  .btn-offer .offer-arrow {
+    display: inline-block;
+    transition: transform 180ms ease;
+  }
+
+  .btn-offer:hover .offer-arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-offer:active {
+    transform: scale(0.98);
+  }
+
+  /* Features Grid */
+  .features-section {
+    padding-top: 130px;
+    padding-bottom: 150px;
+  }
+
+  .features-grid {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: var(--bg-card);
+    border-radius: 18px;
+    padding: 32px;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .features-grid.is-visible .feature-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .features-grid.is-visible .feature-card:nth-child(n+4) {
+    transition-delay: 120ms;
+  }
+
+  .feature-icon {
+    width: 25px;
+    height: 25px;
+    color: var(--ink-primary);
+    flex-shrink: 0;
+  }
+
+  .feature-title {
+    margin-top: 25px;
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .feature-copy {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 300;
+    color: var(--ink-body);
+  }
+
+  .feature-card .arrow-link {
+    margin-top: 30px;
+  }
+
+  /* Use Cases Grid */
+  .use-cases-section {
+    padding-top: 110px;
+    padding-bottom: 120px;
+  }
+
+  .use-cases-grid {
+    margin-top: 55px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .use-case-card {
+    background: var(--bg-card);
+    border-radius: 18px;
+    padding: 32px;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .use-case-thumb-frame {
+    width: 100%;
+    height: 195px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg-thumb);
+  }
+
+  .use-case-thumb-inner {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-thumb);
+    position: relative;
+    transition: transform 250ms ease;
+  }
+
+  .use-case-card:hover .use-case-thumb-inner {
+    transform: scale(1.03);
+  }
+
+  .use-for-pill {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--surface-selected);
+    border-radius: 20px;
+    background: rgba(17, 17, 17, 0.35);
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 300;
+    color: var(--ink-primary);
+  }
+
+  .use-for-pill svg {
+    width: 15px;
+    height: 15px;
+    color: var(--ink-primary);
+    flex-shrink: 0;
+  }
+
+  .use-case-title {
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 23px;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .use-case-copy {
+    margin-top: 22px;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 300;
+    color: var(--ink-body);
+  }
+
+  /* Closing Statement & Orb */
+  .closing-section {
+    padding-top: 140px;
+    padding-bottom: 180px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .closing-orb {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--surface-avatar) 0%, var(--surface-orb-bottom) 100%);
+    box-shadow:
+      inset 0 1px 0 0 var(--ink-editor-glyph),
+      inset 0 -1px 0 0 var(--orb-rim-bottom),
+      0 0 80px 10px var(--glow);
+    transform: translateX(-50%) scale(0.94);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .closing-statement {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    text-align: center;
+    font-size: 34px;
+    line-height: 37px;
+    font-weight: 500;
+    letter-spacing: -0.6px;
+    color: var(--ink-primary);
+  }
+
+  /* Footer */
+  .site-footer {
+    padding-bottom: 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  .footer-tagline {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 300;
+    color: var(--ink-body);
+    max-width: 260px;
+  }
+
+  .footer-col-heading {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 300;
+    color: var(--ink-subtle);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 300;
+    color: var(--ink-body);
+    transition: color 150ms ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--ink-primary);
+  }
+
+  .footer-legal {
+    margin-top: 90px;
+    padding-top: 20px;
+    border-top: 1px solid var(--surface-toolbar);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    line-height: 17px;
+    font-weight: 300;
+    color: var(--ink-muted);
+  }
+
+  .footer-social {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    transition: color 150ms ease;
+  }
+
+  .footer-social a:hover {
+    color: var(--ink-primary);
+  }
+
+  /* Responsive: <= 1100px */
+  @media (max-width: 1100px) {
+    .app-window-wrap {
+      width: 100%;
+    }
+    .how-panel {
+      padding: 64px 36px;
+    }
+    .how-row {
+      gap: 48px;
+    }
+  }
+
+  /* Responsive: <= 800px */
+  @media (max-width: 800px) {
+    .container {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .header-actions {
+      gap: 14px;
+    }
+
+    .hero {
+      padding-top: 64px;
+      padding-bottom: 48px;
+    }
+
+    .hero-headline {
+      font-size: 48px;
+      line-height: 50px;
+      letter-spacing: -1.4px;
+    }
+
+    .section-heading {
+      font-size: 38px;
+      line-height: 42px;
+      letter-spacing: -1px;
+    }
+
+    .intro-statement {
+      font-size: 32px;
+      line-height: 36px;
+      letter-spacing: -0.8px;
+    }
+
+    .closing-statement {
+      font-size: 26px;
+      line-height: 30px;
+      letter-spacing: -0.4px;
+    }
+
+    /* Miniature App Window */
+    .app-window-wrap {
+      aspect-ratio: auto;
+      height: 260px;
+    }
+
+    .app-toolbar {
+      height: 18px;
+      padding: 0 8px;
+      font-size: 8px;
+      line-height: 10px;
+    }
+
+    .window-dot {
+      width: 5px;
+      height: 5px;
+    }
+
+    .app-circle-btn {
+      width: 14px;
+      height: 14px;
+    }
+
+    .app-circle-btn svg {
+      width: 7px;
+      height: 7px;
+    }
+
+    .app-toolbar-title {
+      font-size: 8px;
+    }
+
+    .app-toolbar-right {
+      gap: 6px;
+    }
+
+    .app-toolbar-right svg {
+      width: 8px;
+      height: 8px;
+    }
+
+    .toolbar-glyph-text {
+      font-size: 8px;
+    }
+
+    .app-body {
+      padding: 12px 12px 0;
+      gap: 10px;
+    }
+
+    .app-col-nav,
+    .app-col-linked {
+      width: 65px;
+    }
+
+    .app-row {
+      padding: 4px 4px;
+      font-size: 8px;
+      line-height: 10px;
+    }
+
+    .note-share-circle {
+      width: 16px;
+      height: 16px;
+    }
+
+    .note-share-circle svg {
+      width: 8px;
+      height: 8px;
+    }
+
+    .note-title {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 13px;
+    }
+
+    .note-rule {
+      margin-top: 8px;
+    }
+
+    .note-editor {
+      margin-top: 8px;
+      font-size: 8px;
+      line-height: 10px;
+    }
+
+    .note-editor p + p {
+      margin-top: 6px;
+    }
+
+    .note-quick-links {
+      margin-top: 10px;
+    }
+
+    .quick-links-heading,
+    .quick-link-row {
+      font-size: 8px;
+      line-height: 10px;
+      padding: 4px 2px;
+    }
+
+    .note-bottom-bar {
+      height: 16px;
+      font-size: 7px;
+    }
+
+    .app-popover {
+      display: none !important;
+    }
+
+    .app-edge-arrow {
+      top: auto;
+      bottom: 8px;
+      transform: none;
+      width: 24px;
+      height: 24px;
+    }
+
+    .app-edge-arrow-left {
+      left: 8px;
+    }
+
+    .app-edge-arrow-right {
+      right: 8px;
+    }
+
+    .app-share-fab {
+      display: none;
+    }
+
+    .benefit-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .how-panel {
+      padding: 48px 20px;
+    }
+
+    .how-rows {
+      margin-top: 60px;
+      gap: 64px;
+    }
+
+    .how-row {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      min-height: auto;
+    }
+
+    .how-row-structure .how-copy-col {
+      order: 1;
+    }
+
+    .how-row-structure .how-demo-col {
+      order: 2;
+    }
+
+    .lifetime-offer {
+      margin-top: 80px;
+      margin-bottom: 20px;
+      flex-direction: column;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .offer-circle {
+      width: 70px;
+      height: 70px;
+      font-size: 24px;
+    }
+
+    .offer-content {
+      text-align: center;
+    }
+
+    .features-grid,
+    .use-cases-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .closing-orb {
+      width: 350px;
+      height: 350px;
+      top: 60px;
+    }
+
+    .footer-top {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .footer-brand-col {
+      grid-column: 1 / -1;
+    }
+
+    .footer-legal {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-line-inner,
+    .hero-sub-group,
+    .app-window-wrap {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .app-window-wrap {
+      box-shadow: 0 0 35px 0 var(--glow) !important;
+    }
+
+    .app-popover,
+    .structure-pill,
+    .demo-fade,
+    .feature-card {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .closing-orb {
+      transform: translateX(-50%) scale(1) !important;
+    }
+
+    .arrow-link .link-arrow,
+    .btn-offer .offer-arrow,
+    .use-case-thumb-inner {
+      transition: none !important;
+    }
+
+    .arrow-link:hover .link-arrow,
+    .btn-offer:hover .offer-arrow,
+    .use-case-card:hover .use-case-thumb-inner,
+    .btn-offer:active {
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="container">
+    <div class="site-header">
+      <a href="#" class="brand" aria-label="Turtlemind home">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12.5" stroke="#efefef" stroke-width="2"/>
+          <rect x="7" y="7" width="14" height="14" rx="4" fill="#efefef"/>
+          <circle cx="14" cy="9.2" r="1.4" fill="#000000"/>
+          <ellipse cx="14" cy="14.5" rx="3.4" ry="4" fill="#000000"/>
+          <line x1="10.2" y1="12" x2="8.6" y2="10.8" stroke="#000000" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="17.8" y1="12" x2="19.4" y2="10.8" stroke="#000000" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="10.2" y1="17" x2="8.8" y2="18.4" stroke="#000000" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="17.8" y1="17" x2="19.2" y2="18.4" stroke="#000000" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">turtlemind</span>
+      </a>
+      <div class="header-actions">
+        <a href="#download" class="btn btn-ghost">Log in</a>
+        <a href="#download" class="btn btn-white">Download</a>
+        <div class="avatar-disc" aria-hidden="true">A</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="container hero" id="download">
+      <h1 class="hero-headline">
+        <span class="hero-line-mask"><span class="hero-line-inner">A second brain for</span></span>
+        <span class="hero-line-mask"><span class="hero-line-inner">every human</span></span>
+      </h1>
+      <div class="hero-sub-group">
+        <p class="hero-copy">Build a personal knowledge base to capture, organize and recall ideas</p>
+        <a href="#lifetime" class="btn btn-hero">Download</a>
+      </div>
+    </section>
+
+    <!-- App Window -->
+    <section class="container app-showcase" aria-label="Turtlemind workspace preview">
+      <div class="app-window-wrap" id="appWindow">
+        <!-- Toolbar -->
+        <div class="app-toolbar">
+          <div class="app-toolbar-left">
+            <div class="window-dots" aria-hidden="true">
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+            </div>
+            <div class="toolbar-arrows" aria-hidden="true">
+              <span class="app-circle-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </span>
+              <span class="app-circle-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="app-toolbar-title">Acme Inc.</div>
+          <div class="app-toolbar-right" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            <span class="toolbar-glyph-text">···</span>
+            <span class="toolbar-glyph-text">⊕</span>
+          </div>
+        </div>
+
+        <!-- App Columns -->
+        <div class="app-body">
+          <!-- Navigation Column -->
+          <div class="app-col-nav">
+            <div class="app-row">Welcome to Turtlemind</div>
+            <div class="app-row app-row-muted">Projects</div>
+            <div class="app-row app-row-selected">Acme Inc.</div>
+            <div class="app-row">Onboarding</div>
+            <div class="app-row">Engineering</div>
+            <div class="app-row">Design</div>
+            <div class="app-row">Marketing</div>
+            <div class="app-row">Finance</div>
+            <div class="app-row">HR</div>
+            <div class="app-row">Legal</div>
+            <div class="app-row">Operations</div>
+            <div class="app-row">Sales</div>
+            <div class="app-row">Support</div>
+            <div class="app-row">Customer Success</div>
+          </div>
+
+          <!-- Center Note Column -->
+          <div class="app-col-note">
+            <div class="note-share-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </div>
+            <div class="note-title">Employee Handbook</div>
+            <div class="note-rule"></div>
+            <div class="note-editor">
+              <p>Welcome to Acme Inc. This handbook contains all the information you need to know about our company, policies, and procedures.</p>
+              <p>If you have any questions, please don't hesitate to reach out to your manager or the HR team.</p>
+            </div>
+            <div class="note-quick-links">
+              <div class="quick-links-heading">Quick Links</div>
+              <div class="quick-link-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                <span>Company Policies</span>
+              </div>
+              <div class="quick-link-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>Code of Conduct</span>
+              </div>
+              <div class="quick-link-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+                <span>Benefits and Perks</span>
+              </div>
+              <div class="quick-link-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/></svg>
+                <span>Communication Guidelines</span>
+              </div>
+              <div class="quick-link-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span>Workplace Etiquette</span>
+              </div>
+              <div class="quick-link-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18z"/></svg>
+                <span>Time Off Policy</span>
+              </div>
+              <div class="quick-link-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="7.1" y2="16.9"/><line x1="16.9" y1="7.1" x2="19.1" y2="4.9"/></svg>
+                <span>Remote Work Policy</span>
+              </div>
+            </div>
+            <div class="note-bottom-bar">
+              <span>128 words</span>
+              <span>Saved</span>
+            </div>
+          </div>
+
+          <!-- Linked Items Column -->
+          <div class="app-col-linked">
+            <div class="app-row app-row-muted">Linked Items</div>
+            <div class="app-row">Pricing Strategy</div>
+            <div class="app-row">Q4 Roadmap</div>
+            <div class="app-row">Product Vision</div>
+            <div class="app-row">Design System</div>
+            <div class="app-row">Brand Guidelines</div>
+            <div class="app-row">Marketing Plan</div>
+            <div class="app-row">Sales Deck</div>
+            <div class="app-row">Customer Feedback</div>
+            <div class="app-row">Bug Report</div>
+            <div class="app-row">Feature Request</div>
+          </div>
+        </div>
+
+        <!-- Popover 1: Insert Link -->
+        <div class="app-popover popover-insert" data-popover="1">
+          <div class="popover-header">Insert Link</div>
+          <div class="popover-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Link</span>
+          </div>
+          <div class="popover-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Attach File</span>
+          </div>
+          <div class="popover-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Embed</span>
+          </div>
+          <div class="popover-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/></svg>
+            <span>Divider</span>
+          </div>
+          <div class="popover-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="8" rx="2"/></svg>
+            <span>Spacer</span>
+          </div>
+          <div class="popover-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Code</span>
+          </div>
+          <div class="popover-row popover-row-more">
+            <span>More Blocks</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+
+        <!-- Popover 2: Search Blocks -->
+        <div class="app-popover popover-search" data-popover="2">
+          <div class="popover-header">Search Blocks</div>
+          <div class="popover-search-input">Type to search...</div>
+          <div class="popover-row"><span>Link</span></div>
+          <div class="popover-row"><span>Attach File</span></div>
+          <div class="popover-row"><span>Embed</span></div>
+          <div class="popover-row"><span>Divider</span></div>
+          <div class="popover-row"><span>Spacer</span></div>
+          <div class="popover-row"><span>Code</span></div>
+        </div>
+
+        <!-- Popover 3: Quick Links Editor -->
+        <div class="app-popover popover-quick" data-popover="3">
+          <div class="popover-header">Quick Links</div>
+          <div class="popover-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>Edit</span>
+          </div>
+          <div class="popover-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Duplicate</span>
+          </div>
+          <div class="popover-row popover-row-delete">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            <span>Delete</span>
+          </div>
+        </div>
+
+        <!-- Round Edge Arrows -->
+        <div class="app-edge-arrow app-edge-arrow-left" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </div>
+        <div class="app-edge-arrow app-edge-arrow-right" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+
+        <!-- Bottom-right Share Button -->
+        <div class="app-share-fab" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction Statement -->
+    <section class="container intro-section">
+      <p class="intro-statement">Turtlemind is a note-taking app that helps you take better notes, think more clearly, and learn faster</p>
+    </section>
+
+    <!-- Benefit Strip -->
+    <section class="container benefit-section">
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <h2 class="benefit-title">Fast and fluid</h2>
+          <p class="benefit-copy">Turtlemind is designed to be fast and fluid. No lag, no friction, no distractions. Just you and your thoughts.</p>
+        </article>
+        <article class="benefit-card">
+          <h2 class="benefit-title">Own your data</h2>
+          <p class="benefit-copy">Your data is yours. Turtlemind is built on local-first principles, so you have complete control over your data.</p>
+        </article>
+        <article class="benefit-card">
+          <h2 class="benefit-title">Advanced AI features</h2>
+          <p class="benefit-copy">Turtlemind has advanced AI features that help you learn and remember more. From intelligent search to personalized recommendations.</p>
+        </article>
+        <article class="benefit-card">
+          <h2 class="benefit-title">Beautifully designed</h2>
+          <p class="benefit-copy">Turtlemind is beautifully designed. Every detail is crafted to help you focus on what matters most: your ideas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works Panel -->
+    <section class="container" id="how-it-works">
+      <div class="how-panel">
+        <h2 class="section-heading">HOW IT WORKS</h2>
+
+        <div class="how-rows">
+          <!-- Row 1: Connect -->
+          <div class="how-row">
+            <div class="how-copy-col">
+              <h3 class="how-row-heading">Connect</h3>
+              <p class="how-row-body">Capture ideas quickly with links, files, and web clips. Turtlemind connects to the tools you use every day, so nothing valuable slips through the cracks.</p>
+              <a href="#features" class="arrow-link">Learn more about connecting <span class="link-arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <div class="how-demo-col">
+              <div class="demo-frame demo-fade" data-reveal>
+                <div class="connect-stack">
+                  <div class="connect-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 19 3 19"/></svg>
+                    <span>Drive</span>
+                  </div>
+                  <div class="connect-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg>
+                    <span>Dropbox</span>
+                  </div>
+                  <div class="connect-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+                    <span>Google Docs</span>
+                  </div>
+                  <div class="connect-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18z"/></svg>
+                    <span>Web Clip</span>
+                  </div>
+                  <div class="connect-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="6" height="6" rx="3"/><rect x="12" y="3" width="6" height="6" rx="3"/><rect x="6" y="9" width="6" height="6" rx="3"/><circle cx="15" cy="12" r="3"/><rect x="6" y="15" width="6" height="6" rx="3"/></svg>
+                    <span>Figma</span>
+                  </div>
+                  <div class="connect-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 16V8l6 8V8"/></svg>
+                    <span>Notion</span>
+                  </div>
+                  <div class="connect-pill-add" aria-hidden="true">
+                    <span class="connect-plus-circle">+</span>
+                  </div>
+                </div>
+              </div>
+              <p class="demo-caption">Connect with your favorite tools</p>
+            </div>
+          </div>
+
+          <!-- Row 2: Structure -->
+          <div class="how-row how-row-structure">
+            <div class="how-demo-col">
+              <div class="demo-frame demo-frame-structure">
+                <div class="structure-stack" data-reveal>
+                  <div class="structure-pill">Meeting Notes</div>
+                  <div class="structure-pill">Research</div>
+                  <div class="structure-pill">Ideas</div>
+                  <div class="structure-pill">Projects</div>
+                  <div class="structure-pill">Archive</div>
+                </div>
+              </div>
+              <p class="demo-caption">Organize your notes your way</p>
+            </div>
+            <div class="how-copy-col">
+              <h3 class="how-row-heading">Structure</h3>
+              <p class="how-row-body">Organize your notes with flexible blocks, tags, and backlinks. Turtlemind adapts to how you think, not the other way around.</p>
+              <a href="#features" class="arrow-link">Learn more about structure <span class="link-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <!-- Row 3: Recall -->
+          <div class="how-row">
+            <div class="how-copy-col">
+              <h3 class="how-row-heading">Recall</h3>
+              <p class="how-row-body">Find anything instantly with AI-powered search and smart suggestions. Turtlemind surfaces relevant notes exactly when you need them, so you can focus on creating.</p>
+              <a href="#features" class="arrow-link">Learn more about recall <span class="link-arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <div class="how-demo-col">
+              <div class="demo-frame demo-fade" data-reveal>
+                <div class="recall-panel">
+                  <div class="recall-search">Search</div>
+                  <div class="recall-row">Meeting Notes</div>
+                  <div class="recall-row">Research</div>
+                  <div class="recall-row">Ideas</div>
+                  <div class="recall-row">Projects</div>
+                  <div class="recall-row">Archive</div>
+                  <div class="recall-row recall-more">More...</div>
+                </div>
+              </div>
+              <p class="demo-caption">Recall information effortlessly</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lifetime Offer -->
+        <div class="lifetime-offer" id="lifetime">
+          <div class="offer-circle" aria-hidden="true">€</div>
+          <div class="offer-content">
+            <h3 class="offer-heading">Get Turtlemind for Life</h3>
+            <p class="offer-copy">Pay once, own forever. No subscriptions, no hidden fees.</p>
+            <a href="#download" class="btn-offer">Get Lifetime Access <span class="offer-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="container features-section" id="features">
+      <h2 class="section-heading">FEATURES</h2>
+      <div class="features-grid" data-reveal>
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="14" y2="17"/>
+          </svg>
+          <h3 class="feature-title">Notes that think</h3>
+          <p class="feature-copy">Turtlemind understands your notes and helps you make connections you might have missed.</p>
+          <a href="#use-cases" class="arrow-link">Learn more about notes <span class="link-arrow" aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+          <h3 class="feature-title">Private by default</h3>
+          <p class="feature-copy">Your notes are encrypted and stored locally. Only you can read them.</p>
+          <a href="#use-cases" class="arrow-link">Learn more about privacy <span class="link-arrow" aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <h3 class="feature-title">Instant capture</h3>
+          <p class="feature-copy">Capture ideas in seconds with keyboard shortcuts, web clips, and mobile widgets.</p>
+          <a href="#use-cases" class="arrow-link">Learn more about capture <span class="link-arrow" aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            <line x1="12" y1="8.5" x2="12" y2="14.5"/>
+            <line x1="9" y1="11.5" x2="15" y2="11.5"/>
+          </svg>
+          <h3 class="feature-title">Smart organization</h3>
+          <p class="feature-copy">Turtlemind automatically tags and categorizes your notes, so you can find them easily.</p>
+          <a href="#use-cases" class="arrow-link">Learn more about organization <span class="link-arrow" aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+            <polyline points="12 16 12 10"/>
+            <polyline points="9 13 12 10 15 13"/>
+          </svg>
+          <h3 class="feature-title">Sync everywhere</h3>
+          <p class="feature-copy">Your notes are available on all your devices, online and offline.</p>
+          <a href="#use-cases" class="arrow-link">Learn more about sync <span class="link-arrow" aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 4h7a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 4h-7a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h8z"/>
+          </svg>
+          <h3 class="feature-title">Beautiful themes</h3>
+          <p class="feature-copy">Customize Turtlemind with beautiful themes that are easy on the eyes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="container use-cases-section" id="use-cases">
+      <h2 class="section-heading">USE CASES</h2>
+      <div class="use-cases-grid">
+        <article class="use-case-card">
+          <div class="use-case-thumb-frame">
+            <div class="use-case-thumb-inner">
+              <div class="use-for-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>Use for note taking</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="use-case-title">Note taking</h3>
+          <p class="use-case-copy">Capture ideas, meeting notes, and to-do lists with ease.</p>
+        </article>
+
+        <article class="use-case-card">
+          <div class="use-case-thumb-frame">
+            <div class="use-case-thumb-inner">
+              <div class="use-for-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+                <span>Use for journaling</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="use-case-title">Journaling</h3>
+          <p class="use-case-copy">Reflect on your day and track your thoughts over time.</p>
+        </article>
+
+        <article class="use-case-card">
+          <div class="use-case-thumb-frame">
+            <div class="use-case-thumb-inner">
+              <div class="use-for-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Use for brainstorming</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="use-case-title">Brainstorming</h3>
+          <p class="use-case-copy">Generate ideas and explore new possibilities.</p>
+        </article>
+
+        <article class="use-case-card">
+          <div class="use-case-thumb-frame">
+            <div class="use-case-thumb-inner">
+              <div class="use-for-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+                <span>Use for research</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="use-case-title">Research</h3>
+          <p class="use-case-copy">Organize your research and keep track of sources.</p>
+        </article>
+
+        <article class="use-case-card">
+          <div class="use-case-thumb-frame">
+            <div class="use-case-thumb-inner">
+              <div class="use-for-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Use for planning</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="use-case-title">Planning</h3>
+          <p class="use-case-copy">Plan your day, week, or month with ease.</p>
+        </article>
+
+        <article class="use-case-card">
+          <div class="use-case-thumb-frame">
+            <div class="use-case-thumb-inner">
+              <div class="use-for-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-7a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h8z"/></svg>
+                <span>Use for learning</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="use-case-title">Learning</h3>
+          <p class="use-case-copy">Take notes and review your learning over time.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Closing Statement & Orb -->
+    <section class="container closing-section" id="closingSection">
+      <div class="closing-orb" id="closingOrb" aria-hidden="true"></div>
+      <p class="closing-statement">Turtlemind is the note-taking app for people who care about their ideas. Fast, private, and beautifully designed</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="container site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a href="#" class="brand" aria-label="Turtlemind home">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="12.5" stroke="#efefef" stroke-width="2"/>
+            <rect x="7" y="7" width="14" height="14" rx="4" fill="#efefef"/>
+            <circle cx="14" cy="9.2" r="1.4" fill="#000000"/>
+            <ellipse cx="14" cy="14.5" rx="3.4" ry="4" fill="#000000"/>
+            <line x1="10.2" y1="12" x2="8.6" y2="10.8" stroke="#000000" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="17.8" y1="12" x2="19.4" y2="10.8" stroke="#000000" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="10.2" y1="17" x2="8.8" y2="18.4" stroke="#000000" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="17.8" y1="17" x2="19.2" y2="18.4" stroke="#000000" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">turtlemind</span>
+        </a>
+        <p class="footer-tagline">A second brain for every human</p>
+      </div>
+
+      <div>
+        <h3 class="footer-col-heading">Product</h3>
+        <ul class="footer-links">
+          <li><a href="#download">Download</a></li>
+          <li><a href="#lifetime">Pricing</a></li>
+          <li><a href="#how-it-works">Changelog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-heading">Resources</h3>
+        <ul class="footer-links">
+          <li><a href="#use-cases">Blog</a></li>
+          <li><a href="#features">Help Center</a></li>
+          <li><a href="#how-it-works">Documentation</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-heading">Company</h3>
+        <ul class="footer-links">
+          <li><a href="#closingSection">About</a></li>
+          <li><a href="#download">Contact</a></li>
+          <li><a href="#download">Careers</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-heading">Legal</h3>
+        <ul class="footer-links">
+          <li><a href="#download">Privacy Policy</a></li>
+          <li><a href="#download">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>© 2025 Turtlemind. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var popovers = document.querySelectorAll('.app-popover');
+
+        if (prefersReduced) {
+          popovers.forEach(function (el) { el.classList.add('is-open'); });
+          document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-visible'); });
+          return;
+        }
+
+        // Open the three app popovers one after another once the app window settles (~1400ms)
+        popovers.forEach(function (el, idx) {
+          setTimeout(function () {
+            el.classList.add('is-open');
+          }, 1450 + idx * 150);
+        });
+
+        // Scroll reveals for How It Works demos and Features grid
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.2 });
+
+          document.querySelectorAll('[data-reveal]').forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          document.querySelectorAll('[data-reveal]').forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
+
+        // Closing orb scroll-linked scale from 0.94 to 1.00
+        var closingSection = document.getElementById('closingSection');
+        var closingOrb = document.getElementById('closingOrb');
+        if (closingSection && closingOrb) {
+          var ticking = false;
+          var updateOrb = function () {
+            ticking = false;
+            var rect = closingSection.getBoundingClientRect();
+            var vh = window.innerHeight || 800;
+            // Progress 0 when section enters bottom, 1 when center reaches middle of viewport
+            var center = rect.top + rect.height / 2;
+            var progress = 1 - (center - vh * 0.5) / (vh * 0.6);
+            if (progress < 0) progress = 0;
+            if (progress > 1) progress = 1;
+            var scale = 0.94 + progress * 0.06;
+            closingOrb.style.transform = 'translateX(-50%) scale(' + scale.toFixed(4) + ')';
+          };
+
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateOrb);
+            }
+          }, { passive: true });
+          updateOrb();
+        }
+      } catch (e) {
+        // Ensure all elements remain visible if anything fails
+        document.querySelectorAll('.app-popover').forEach(function (el) { el.classList.add('is-open'); });
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+</body>
+</html>

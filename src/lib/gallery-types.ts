@@ -63,11 +63,12 @@ export type ModelSlug =
   | "swe-2"
   | "swe-2-flash"
   | "swe-2.1"
-  | "ergo-1.0";
+  | "ergo-1.0"
+  | "juice-1";
 /** `"{group}/{model}"`, for per-entry data such as added dates and run costs. */
 export type GalleryEntryKey = `${GalleryGroupSlug}/${ModelSlug}`;
 export type IterationId = "1" | "2" | "3" | "4" | "5";
-export type SourceAppType = "next" | "vite";
+export type SourceAppType = "next" | "vite" | "html";
 
 export interface GalleryIteration {
   id: IterationId;

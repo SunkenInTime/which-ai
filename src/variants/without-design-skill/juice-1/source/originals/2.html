@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain — Infinitely Scalable Second Brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #000000;
+    --bg-panel: #f3f3f3;
+    --bg-tile: #141414;
+    --bg-badge: #151515;
+    --ink-white: #ffffff;
+    --ink-panel: #111111;
+    --ink-body: #888888;
+    --ink-muted: #aaaaaa;
+    --ink-legal: #999999;
+
+    --app-body: #171717;
+    --app-title: #202020;
+    --app-toolbar: #292929;
+    --app-rail: #242424;
+    --app-tab: #333333;
+    --app-active-row: #1c1c1c;
+    --app-search: #303030;
+    --app-tag: #252525;
+    --app-dim: #555555;
+    --app-placeholder: #666666;
+    --app-rail-icon: #777777;
+    --app-cal: #8a8a8a;
+    --app-sidebar-text: #cccccc;
+    --app-toolbar-text: #dddddd;
+
+    --dot-red: #ff5f57;
+    --dot-yellow: #febc2e;
+    --dot-green: #28c840;
+
+    --accent-blue: #3584f7;
+    --accent-avatar: #5b9bf0;
+    --accent-cal: #3d87d8;
+    --accent-line: #58a6d6;
+    --accent-node-bg: #d9ead8;
+    --accent-node-ink: #607c60;
+    --accent-bullet: #8cc5a2;
+    --accent-app-blue: #4a90e2;
+    --accent-app-gold: #f0c419;
+    --accent-badge-blue: #4d90fe;
+    --accent-pdf: #f5cd36;
+    --phone-frame: #181818;
+    --hero-glow: #b9a0e6;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    background: var(--bg-page);
+    color: var(--ink-white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--ink-white);
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    position: relative;
+    height: 1080px;
+    background: var(--bg-page);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-glow {
+    position: absolute;
+    left: 50%;
+    top: 460px;
+    width: 960px;
+    height: 760px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle at 50% 45%, rgba(185, 160, 230, 0.34) 0%, rgba(185, 160, 230, 0.14) 35%, rgba(0, 0, 0, 0) 65%);
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 1400ms ease-out;
+  }
+
+  .page-loaded .hero-glow {
+    opacity: 1;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 920px;
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Navigation Pill */
+  .nav-pill {
+    align-self: center;
+    width: 100%;
+    height: 40px;
+    padding: 0 22px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+  }
+
+  .page-loaded .nav-pill {
+    opacity: 1;
+  }
+
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-wordmark {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink-white);
+    letter-spacing: -0.4px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-link {
+    position: relative;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink-white);
+    padding: 6px 0;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 1px;
+    background: var(--ink-white);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms ease-out;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Hero Headline */
+  .hero-headline-row {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .reveal-mask {
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: bottom;
+  }
+
+  .hero-h1 {
+    font-size: 36px;
+    line-height: 44px;
+    font-weight: 500;
+    letter-spacing: -1.4px;
+    color: var(--ink-white);
+    transform: translateY(16px);
+    opacity: 0;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease-out;
+  }
+
+  .page-loaded .hero-h1 {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .hero-download-link {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 8px 6px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    opacity: 0;
+    transition: color 150ms ease, opacity 400ms ease-out 150ms;
+  }
+
+  .page-loaded .hero-download-link {
+    opacity: 1;
+  }
+
+  .hero-download-link:hover,
+  .hero-download-link:focus-visible {
+    color: var(--ink-white);
+  }
+
+  .hero-note {
+    margin-top: 15px;
+    max-width: 460px;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+    color: var(--ink-body);
+    opacity: 0;
+    transition: opacity 400ms ease-out 150ms;
+  }
+
+  .page-loaded .hero-note {
+    opacity: 1;
+  }
+
+  /* Hero App Window */
+  .hero-window-wrap {
+    margin-top: 48px;
+    width: 100%;
+    transform: translateY(40px) scale(1.03);
+    opacity: 0;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 350ms, opacity 900ms ease-out 350ms;
+  }
+
+  .page-loaded .hero-window-wrap {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  /* ==================== APP WINDOW SHARED CHROME ==================== */
+  .app-win {
+    background: var(--app-body);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+
+  .app-titlebar {
+    height: 22px;
+    background: var(--app-title);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 10px;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .win-dots {
+    position: absolute;
+    left: 9px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .win-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .win-dot.red { background: var(--dot-red); }
+  .win-dot.yellow { background: var(--dot-yellow); }
+  .win-dot.green { background: var(--dot-green); }
+
+  .win-title {
+    font-size: 6.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: 0.1px;
+  }
+
+  .app-toolbar {
+    height: 23px;
+    background: var(--app-toolbar);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 5.5px;
+    color: var(--app-toolbar-text);
+    flex-shrink: 0;
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .toolbar-avatar {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-avatar);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .toolbar-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .toolbar-tab {
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--ink-muted);
+  }
+
+  .toolbar-tab.active {
+    background: var(--app-tab);
+    color: var(--ink-white);
+  }
+
+  .toolbar-share {
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--app-toolbar-text);
+  }
+
+  .app-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  .app-rail {
+    width: 35px;
+    background: var(--app-rail);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .rail-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--app-rail-icon);
+  }
+
+  .rail-btn.active {
+    background: var(--accent-blue);
+    color: var(--ink-white);
+  }
+
+  /* Hero App Window Specifics */
+  .hero-app-win {
+    width: 920px;
+    height: 620px;
+    max-width: 100%;
+  }
+
+  .hero-split-left {
+    width: 46%;
+    background: #1a1a1a;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    position: relative;
+    padding: 18px 20px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .pdf-paper {
+    width: 170px;
+    height: 465px;
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 18px 14px;
+    color: var(--ink-panel);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pdf-paper h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--ink-panel);
+  }
+
+  .pdf-paper h5 {
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--ink-panel);
+    margin-bottom: 3px;
+  }
+
+  .pdf-paper p {
+    font-size: 7.5px;
+    line-height: 1.5;
+    color: #333333;
+  }
+
+  .chat-pdf-card {
+    position: absolute;
+    right: 16px;
+    bottom: 24px;
+    width: 155px;
+    height: 180px;
+    background: var(--app-title);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .chat-pdf-head {
+    font-size: 7px;
+    font-weight: 600;
+    color: var(--ink-white);
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chat-pdf-msg {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding-top: 10px;
+  }
+
+  .chat-pdf-avatar {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chat-pdf-bubble {
+    font-size: 6.5px;
+    line-height: 1.45;
+    color: var(--app-sidebar-text);
+    background: #2a2a2a;
+    padding: 6px 7px;
+    border-radius: 6px;
+  }
+
+  .chat-pdf-footer {
+    height: 22px;
+    background: var(--app-search);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    gap: 5px;
+    color: var(--app-placeholder);
+    font-size: 6px;
+  }
+
+  .chat-pdf-footer span {
+    flex: 1;
+  }
+
+  .hero-split-right {
+    flex: 1;
+    background: #0a0a0a;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .canvas-title {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-white);
+    z-index: 2;
+  }
+
+  .canvas-ai-badge {
+    position: absolute;
+    top: 190px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+  }
+
+  .canvas-ai-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas-ai-label {
+    font-size: 7px;
+    color: var(--ink-body);
+  }
+
+  .mindmap-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .mm-node {
+    position: absolute;
+    background: var(--accent-node-bg);
+    color: var(--accent-node-ink);
+    font-size: 6px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ==================== CHAPTER PANELS ==================== */
+  .chapter-panel {
+    margin: 0 32px;
+    background: var(--bg-panel);
+    color: var(--ink-panel);
+    border-radius: 32px;
+    min-height: 1160px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .panel-heading-row {
+    width: 100%;
+    max-width: 1060px;
+    min-height: 100px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    padding-top: 24px;
+  }
+
+  .panel-heading-row.tall {
+    min-height: 170px;
+  }
+
+  .panel-h2 {
+    font-size: 36px;
+    line-height: 44px;
+    font-weight: 500;
+    letter-spacing: -1px;
+    color: var(--ink-panel);
+  }
+
+  .panel-desc {
+    width: 420px;
+    max-width: 100%;
+    font-size: 17px;
+    line-height: 26px;
+    font-weight: 400;
+    color: var(--ink-body);
+  }
+
+  /* ==================== SECOND BRAIN WINDOW STACK ==================== */
+  .stack-stage {
+    margin-top: 45px;
+    width: 100%;
+    max-width: 1030px;
+    height: 720px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .stack-win {
+    position: absolute;
+    left: 50%;
+    will-change: transform;
+  }
+
+  .stack-win-back {
+    width: 540px;
+    height: 420px;
+    z-index: 1;
+    top: 200px;
+    transform: translateX(-50%) translateY(0px);
+  }
+
+  .stack-win-mid {
+    width: 680px;
+    height: 460px;
+    z-index: 2;
+    top: 200px;
+    transform: translateX(-50%) translateY(0px);
+  }
+
+  .stack-win-front {
+    width: 820px;
+    height: 520px;
+    z-index: 3;
+    top: 200px;
+    transform: translateX(-50%);
+  }
+
+  /* Back Window Table Sheet */
+  .table-sheet-wrap {
+    flex: 1;
+    background: #1a1a1a;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .table-sheet {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 12px 14px;
+    color: var(--ink-panel);
+  }
+
+  .table-sheet-title {
+    font-size: 9px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.5px;
+  }
+
+  .mini-table th {
+    text-align: left;
+    color: var(--ink-body);
+    font-weight: 500;
+    padding: 4px 6px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .mini-table td {
+    padding: 5px 6px;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--ink-panel);
+  }
+
+  /* Middle Window PDF preview */
+  .mid-pdf-wrap {
+    flex: 1;
+    background: #1a1a1a;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Front Window: Ideas Outline + Search with AI + Mind Map card */
+  .front-left {
+    width: 40%;
+    background: #1a1a1a;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .outline-paper {
+    width: 185px;
+    height: 440px;
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 14px 12px;
+    color: var(--ink-panel);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .outline-paper h4 {
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .outline-group {
+    margin-bottom: 9px;
+  }
+
+  .outline-group-title {
+    font-size: 7px;
+    font-weight: 700;
+    color: var(--ink-panel);
+    margin-bottom: 3px;
+  }
+
+  .outline-list {
+    list-style: none;
+    padding-left: 8px;
+  }
+
+  .outline-list li {
+    font-size: 6.5px;
+    line-height: 1.6;
+    color: #444444;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .outline-bullet {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-bullet);
+    flex-shrink: 0;
+  }
+
+  .front-right {
+    width: 60%;
+    background: #0a0a0a;
+    position: relative;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .search-ai-bar {
+    width: 240px;
+    height: 30px;
+    background: #000000;
+    border: 1px solid var(--app-dim);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 7px;
+    margin-top: 28px;
+    align-self: flex-start;
+  }
+
+  .search-ai-bar span {
+    font-size: 13px;
+    color: var(--app-dim);
+    font-weight: 400;
+  }
+
+  .mm-settings-card {
+    position: absolute;
+    right: 18px;
+    top: 90px;
+    width: 125px;
+    height: 210px;
+    background: var(--app-title);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .mm-card-title {
+    font-size: 7px;
+    font-weight: 600;
+    color: var(--ink-white);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 4px;
+  }
+
+  .mm-sec-label {
+    font-size: 5.5px;
+    color: var(--ink-body);
+    margin-bottom: 3px;
+  }
+
+  .mm-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .mm-pill {
+    font-size: 5px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    background: var(--app-tag);
+    color: var(--app-sidebar-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .mm-pill.active {
+    background: var(--app-tab);
+    color: var(--ink-white);
+  }
+
+  .mm-active-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+  }
+
+  /* ==================== CLOSING CALL TO ACTION ==================== */
+  .closing-cta {
+    padding: 180px 32px 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .closing-h2 {
+    font-size: 52px;
+    line-height: 62px;
+    font-weight: 500;
+    letter-spacing: -1.2px;
+    color: var(--ink-white);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease-out;
+  }
+
+  .closing-cta.in-view .closing-h2 {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .btn-white {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 28px;
+    background: var(--ink-white);
+    color: var(--bg-page);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    opacity: 0;
+    transition: transform 120ms ease, opacity 450ms ease-out 200ms, background-color 150ms ease;
+  }
+
+  .closing-cta.in-view .btn-white {
+    opacity: 1;
+  }
+
+  .btn-white:active {
+    transform: scale(0.98);
+  }
+
+  .btn-white .dl-arrow {
+    transition: transform 160ms ease;
+  }
+
+  .btn-white:hover .dl-arrow {
+    transform: translateY(2px);
+  }
+
+  .device-symbols-row {
+    margin-top: 65px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 23px;
+  }
+
+  .device-symbol {
+    width: 24px;
+    height: 24px;
+    color: var(--ink-white);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 400ms ease-out, transform 400ms ease-out;
+  }
+
+  .closing-cta.in-view .device-symbol {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .closing-cta.in-view .device-symbol:nth-child(1) { transition-delay: 260ms; }
+  .closing-cta.in-view .device-symbol:nth-child(2) { transition-delay: 320ms; }
+  .closing-cta.in-view .device-symbol:nth-child(3) { transition-delay: 380ms; }
+  .closing-cta.in-view .device-symbol:nth-child(4) { transition-delay: 440ms; }
+  .closing-cta.in-view .device-symbol:nth-child(5) { transition-delay: 500ms; }
+
+  /* ==================== CROSS-PLATFORM GRID ==================== */
+  .device-grid {
+    margin-top: 65px;
+    width: 100%;
+    max-width: 1024px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .device-tile {
+    background: var(--bg-tile);
+    border-radius: 24px;
+    height: 250px;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms ease-out, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .device-grid.in-view .device-tile {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .device-grid.in-view .device-tile:nth-child(1) { transition-delay: 0ms; }
+  .device-grid.in-view .device-tile:nth-child(2) { transition-delay: 70ms; }
+  .device-grid.in-view .device-tile:nth-child(3) { transition-delay: 140ms; }
+  .device-grid.in-view .device-tile:nth-child(4) { transition-delay: 210ms; }
+  .device-grid.in-view .device-tile:nth-child(5) { transition-delay: 280ms; }
+  .device-grid.in-view .device-tile:nth-child(6) { transition-delay: 350ms; }
+  .device-grid.in-view .device-tile:nth-child(7) { transition-delay: 420ms; }
+  .device-grid.in-view .device-tile:nth-child(8) { transition-delay: 490ms; }
+
+  .tile-title {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    color: var(--ink-white);
+  }
+
+  .tile-copy {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 23px;
+    font-weight: 400;
+    color: var(--ink-body);
+    position: relative;
+    z-index: 2;
+  }
+
+  .tile-art {
+    margin-top: auto;
+    height: 118px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    transform: translateY(12px);
+    opacity: 0;
+    transition: transform 220ms ease-out, opacity 400ms ease-out;
+  }
+
+  .device-grid.in-view .tile-art {
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 150ms, opacity 450ms ease-out 150ms;
+  }
+
+  .device-tile:hover .tile-art {
+    transform: translateY(-6px);
+    transition: transform 220ms ease-out;
+  }
+
+  /* Coded Device Compositions */
+  /* 1. iOS Phone */
+  .dev-ios {
+    width: 106px;
+    aspect-ratio: 390 / 844;
+    background: var(--phone-frame);
+    border: 4px solid #2b2b2b;
+    border-radius: 20px;
+    padding: 8px 8px 6px;
+    margin-bottom: -110px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .ios-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 6px;
+    font-weight: 600;
+    color: var(--ink-white);
+  }
+
+  .ios-back {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2b2b2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-white);
+  }
+
+  .ios-heading {
+    font-size: 7.5px;
+    font-weight: 600;
+    color: var(--ink-white);
+  }
+
+  .ios-lines {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ios-lines li {
+    font-size: 5.5px;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ios-lines li::before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent-bullet);
+  }
+
+  /* 2. iPad */
+  .dev-ipad {
+    width: 200px;
+    height: 132px;
+    margin-bottom: -24px;
+    background: #0e0e0e;
+    border: 4px solid #2c2c2c;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ipad-ruler-top {
+    height: 9px;
+    background: #e8e8e8;
+    border-bottom: 1px solid #ccc;
+    background-image: repeating-linear-gradient(90deg, #999 0, #999 1px, transparent 1px, transparent 8px);
+  }
+
+  .ipad-body {
+    flex: 1;
+    display: flex;
+    position: relative;
+  }
+
+  .ipad-ruler-left {
+    width: 9px;
+    background: #e8e8e8;
+    border-right: 1px solid #ccc;
+    background-image: repeating-linear-gradient(0deg, #999 0, #999 1px, transparent 1px, transparent 8px);
+  }
+
+  .ipad-canvas {
+    flex: 1;
+    position: relative;
+    padding: 8px;
+  }
+
+  /* 3. Mac */
+  .dev-mac {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: -16px;
+  }
+
+  .mac-screen {
+    width: 196px;
+    height: 112px;
+    background: var(--app-body);
+    border: 4px solid #2d2d2d;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mac-stand {
+    width: 48px;
+    height: 14px;
+    background: linear-gradient(180deg, #c8c8c8 0%, #8f8f8f 100%);
+    clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+  }
+
+  /* 4. Android */
+  .dev-android {
+    width: 74px;
+    height: 150px;
+    margin-bottom: -36px;
+    background: var(--phone-frame);
+    border: 3px solid #2c2c2c;
+    border-radius: 14px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .android-save {
+    background: var(--ink-white);
+    color: var(--bg-page);
+    font-size: 6px;
+    font-weight: 600;
+    text-align: center;
+    padding: 3px 0;
+    border-radius: 4px;
+  }
+
+  /* 5. Windows */
+  .dev-windows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: -18px;
+  }
+
+  .win-monitor {
+    width: 204px;
+    height: 118px;
+    background: #0f0f0f;
+    border: 6px solid #1e1e1e;
+    border-bottom: 14px solid #d4d4d4;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .win-stand {
+    width: 44px;
+    height: 12px;
+    background: linear-gradient(180deg, #bdbdbd 0%, #808080 100%);
+  }
+
+  /* 6. Web */
+  .dev-web {
+    width: 212px;
+    height: 122px;
+    margin-bottom: -18px;
+    background: #ffffff;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  .web-chrome {
+    height: 16px;
+    background: #e6e6e6;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    gap: 6px;
+  }
+
+  .web-url {
+    flex: 1;
+    height: 9px;
+    background: #ffffff;
+    border-radius: 5px;
+  }
+
+  .web-body {
+    flex: 1;
+    display: flex;
+    position: relative;
+  }
+
+  .web-side {
+    width: 34px;
+    background: var(--app-rail);
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .web-side-line {
+    height: 3px;
+    background: #444;
+    border-radius: 2px;
+  }
+
+  .web-page {
+    flex: 1;
+    padding: 8px;
+    color: var(--ink-panel);
+    font-size: 6px;
+    font-weight: 700;
+  }
+
+  .web-chat {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    width: 72px;
+    height: 52px;
+    background: var(--app-title);
+    border-radius: 5px;
+    padding: 5px;
+    color: var(--ink-white);
+    font-size: 5px;
+  }
+
+  /* ==================== FOOTER ==================== */
+  .site-footer {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 32px 90px;
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+  }
+
+  .site-footer.in-view {
+    opacity: 1;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+  }
+
+  .footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-badge-row {
+    margin-top: 55px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 4px;
+    background: var(--bg-badge);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-badge-caption {
+    font-size: 11px;
+    line-height: 13px;
+    font-weight: 700;
+    color: var(--ink-white);
+  }
+
+  .footer-col-heading {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-white);
+    margin-bottom: 25px;
+  }
+
+  .footer-link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-link {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 150ms ease;
+  }
+
+  .footer-link:hover,
+  .footer-link:focus-visible {
+    color: var(--ink-white);
+  }
+
+  .footer-legal {
+    margin-top: 65px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-legal);
+  }
+
+  .footer-legal-links {
+    display: flex;
+    gap: 25px;
+  }
+
+  .footer-legal-links a {
+    transition: color 150ms ease;
+  }
+
+  .footer-legal-links a:hover {
+    color: var(--ink-white);
+  }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1100px) {
+    .hero-inner {
+      padding: 0 32px;
+    }
+
+    .stack-stage {
+      transform: scale(0.84);
+      transform-origin: top center;
+      height: 620px;
+    }
+
+    .chapter-panel {
+      min-height: auto;
+      padding-bottom: 64px;
+    }
+  }
+
+  @media (max-width: 750px) {
+    .hero {
+      height: 780px;
+    }
+
+    .hero-inner {
+      padding: 0 20px;
+      margin-top: 20px;
+    }
+
+    .nav-pill {
+      padding: 0 14px;
+    }
+
+    .nav-links {
+      gap: 14px;
+    }
+
+    .nav-link {
+      font-size: 12px;
+    }
+
+    .hero-headline-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .hero-h1 {
+      font-size: 31px;
+      line-height: 38px;
+    }
+
+    .hero-app-win {
+      height: 400px;
+    }
+
+    .app-rail {
+      width: 22px;
+    }
+
+    .pdf-paper {
+      width: 120px;
+      height: 290px;
+      padding: 10px 8px;
+    }
+
+    .chat-pdf-card {
+      width: 115px;
+      height: 130px;
+      right: 8px;
+      bottom: 12px;
+    }
+
+    .chapter-panel {
+      margin: 0 15px;
+      border-radius: 25px;
+      padding: 22px;
+    }
+
+    .panel-heading-row,
+    .panel-heading-row.tall {
+      flex-direction: column;
+      min-height: auto;
+      gap: 14px;
+      padding-top: 10px;
+    }
+
+    .panel-h2 {
+      font-size: 28px;
+      line-height: 34px;
+    }
+
+    .panel-desc {
+      width: 100%;
+    }
+
+    .stack-stage {
+      height: 350px;
+      transform: scale(0.46);
+      margin-top: 24px;
+    }
+
+    .device-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .device-tile {
+      height: 240px;
+    }
+
+    .closing-cta {
+      padding: 110px 20px 120px;
+    }
+
+    .closing-h2 {
+      font-size: 36px;
+      line-height: 44px;
+    }
+
+    .footer-cols {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .footer-brand-col {
+      grid-column: 1 / -1;
+    }
+
+    .footer-legal {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+
+  /* ==================== REDUCED MOTION ==================== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 150ms !important;
+      transition-delay: 0ms !important;
+    }
+    .hero-glow,
+    .nav-pill,
+    .hero-h1,
+    .hero-download-link,
+    .hero-note,
+    .hero-window-wrap,
+    .closing-h2,
+    .btn-white,
+    .device-symbol,
+    .device-tile,
+    .tile-art,
+    .site-footer {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .stack-win-back {
+      transform: translateX(-50%) translateY(-160px) !important;
+    }
+    .stack-win-mid {
+      transform: translateX(-50%) translateY(-80px) !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ==================== HERO ==================== -->
+  <header class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <nav class="nav-pill" aria-label="Primary">
+        <a href="#" class="nav-brand" aria-label="Brain Home">
+          <!-- 20px isometric brain-cube logo -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+            <line x1="12" y1="22" x2="12" y2="12"/>
+            <line x1="21" y1="7" x2="12" y2="12"/>
+            <line x1="3" y1="7" x2="12" y2="12"/>
+            <path d="M8 9.5c1-1.2 2.5-1.2 3.5 0"/>
+            <path d="M12.5 9.5c1-1.2 2.5-1.2 3.5 0"/>
+          </svg>
+          <span class="nav-wordmark">Brain</span>
+        </a>
+        <div class="nav-links">
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="#download" class="nav-link">Download</a>
+          <a href="#account" class="nav-link">Account</a>
+        </div>
+      </nav>
+
+      <div class="hero-headline-row">
+        <span class="reveal-mask">
+          <h1 class="hero-h1">Infinitely Scalable Second Brain</h1>
+        </span>
+        <a href="#download" class="hero-download-link">Download now</a>
+      </div>
+
+      <p class="hero-note">Create beautiful notes, organize your thoughts, and brainstorm mind maps on a canvas.</p>
+
+      <!-- Hero App Window (920x620) -->
+      <div class="hero-window-wrap">
+        <div class="app-win hero-app-win" role="img" aria-label="Brain app workspace showing Product Roadmap PDF, Chat with PDF card, and Vision 2025 mind map">
+          <div class="app-titlebar">
+            <div class="win-dots">
+              <span class="win-dot red"></span>
+              <span class="win-dot yellow"></span>
+              <span class="win-dot green"></span>
+            </div>
+            <span class="win-title">Product Roadmap</span>
+          </div>
+          <div class="app-toolbar">
+            <div class="toolbar-left">
+              <span class="toolbar-avatar">
+                <svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg>
+              </span>
+              <span>Vision 2025</span>
+            </div>
+            <div class="toolbar-tabs">
+              <span class="toolbar-tab active">Outline</span>
+              <span class="toolbar-tab">Whiteboard</span>
+              <span class="toolbar-tab">Table</span>
+              <span class="toolbar-tab">Timeline</span>
+            </div>
+            <div class="toolbar-share">Share</div>
+          </div>
+
+          <div class="app-body">
+            <!-- 35px Document Rail -->
+            <div class="app-rail">
+              <div class="rail-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+              </div>
+              <div class="rail-btn active">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f5cd36" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="rail-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="rail-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="rail-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              </div>
+            </div>
+
+            <!-- Left Half: PDF Paper + Chat Card -->
+            <div class="hero-split-left">
+              <div class="pdf-paper">
+                <h4>VISION 2025</h4>
+                <div>
+                  <h5>Mission</h5>
+                  <p>Empower creators with intuitive tools to design, collaborate, and bring ideas to life seamlessly.</p>
+                </div>
+                <div>
+                  <h5>Values</h5>
+                  <p>Craftsmanship, clarity, and meaningful digital experiences for every user.</p>
+                </div>
+              </div>
+
+              <div class="chat-pdf-card">
+                <div class="chat-pdf-head">Chat with PDF</div>
+                <div class="chat-pdf-msg">
+                  <div class="chat-pdf-avatar">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg>
+                  </div>
+                  <div class="chat-pdf-bubble">Let’s dive into the document together!</div>
+                </div>
+                <div class="chat-pdf-footer">
+                  <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>Ask about this PDF...</span>
+                  <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Half: Mind Map Canvas -->
+            <div class="hero-split-right">
+              <div class="canvas-title">Vision 2025</div>
+              <div class="canvas-ai-badge">
+                <div class="canvas-ai-dot">
+                  <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg>
+                </div>
+                <span class="canvas-ai-label">Chat with AI</span>
+              </div>
+
+              <svg class="mindmap-svg" viewBox="0 0 460 570" preserveAspectRatio="none">
+                <path d="M 110 210 C 160 210, 170 110, 220 110" fill="none" stroke="#58a6d6" stroke-width="1"/>
+                <path d="M 110 210 C 160 210, 170 165, 220 165" fill="none" stroke="#58a6d6" stroke-width="1"/>
+                <path d="M 110 210 C 160 210, 170 225, 220 225" fill="none" stroke="#58a6d6" stroke-width="1"/>
+                <path d="M 110 210 C 160 210, 170 285, 220 285" fill="none" stroke="#58a6d6" stroke-width="1"/>
+                <path d="M 315 165 C 345 165, 350 140, 375 140" fill="none" stroke="#58a6d6" stroke-width="1"/>
+                <path d="M 315 225 C 345 225, 350 250, 375 250" fill="none" stroke="#58a6d6" stroke-width="1"/>
+                <path d="M 315 285 C 345 285, 350 320, 375 320" fill="none" stroke="#58a6d6" stroke-width="1"/>
+              </svg>
+
+              <div class="mm-node" style="left: 36px; top: 198px;">Empower creators</div>
+              <div class="mm-node" style="left: 215px; top: 98px;">Intuitive design tools</div>
+              <div class="mm-node" style="left: 215px; top: 153px;">Seamless collaboration</div>
+              <div class="mm-node" style="left: 215px; top: 213px;">Real-time editing</div>
+              <div class="mm-node" style="left: 215px; top: 273px;">Cross-platform sync</div>
+              <div class="mm-node" style="left: 350px; top: 128px;">Accessibility</div>
+              <div class="mm-node" style="left: 340px; top: 308px;">User-centric workflows</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== CHAPTER 1: A SECOND BRAIN ==================== -->
+    <section class="chapter-panel" id="second-brain">
+      <div class="panel-heading-row">
+        <h2 class="panel-h2">A Second Brain</h2>
+        <p class="panel-desc">Capture ideas from anywhere and let AI organize them effortlessly — search across notes, PDFs, and whiteboards in one unified workspace.</p>
+      </div>
+
+      <div class="stack-stage" id="window-stack">
+        <!-- Back Window: Table (540px) -->
+        <div class="app-win stack-win stack-win-back" id="stack-back">
+          <div class="app-titlebar">
+            <div class="win-dots">
+              <span class="win-dot red"></span>
+              <span class="win-dot yellow"></span>
+              <span class="win-dot green"></span>
+            </div>
+            <span class="win-title">Table</span>
+          </div>
+          <div class="app-toolbar">
+            <div class="toolbar-left">
+              <span class="toolbar-avatar"></span>
+              <span>Vision 2025</span>
+            </div>
+            <div class="toolbar-tabs">
+              <span class="toolbar-tab">Outline</span>
+              <span class="toolbar-tab">Whiteboard</span>
+              <span class="toolbar-tab active">Table</span>
+            </div>
+            <div class="toolbar-share">Share</div>
+          </div>
+          <div class="app-body">
+            <div class="app-rail">
+              <div class="rail-btn"></div>
+              <div class="rail-btn active"></div>
+            </div>
+            <div class="table-sheet-wrap">
+              <div class="table-sheet">
+                <div class="table-sheet-title">Table</div>
+                <table class="mini-table">
+                  <thead>
+                    <tr><th>Title</th><th>Status</th><th>Owner</th><th>Due Date</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Editor performance</td><td>In Progress</td><td>Alex</td><td>May 24</td></tr>
+                    <tr><td>Dark mode</td><td>Review</td><td>Sam</td><td>May 30</td></tr>
+                    <tr><td>Keyboard shortcuts</td><td>Planned</td><td>Jordan</td><td>Jun 12</td></tr>
+                    <tr><td>Cloud sync</td><td>Done</td><td>Riley</td><td>May 08</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Window: Product Roadmap (680px) -->
+        <div class="app-win stack-win stack-win-mid" id="stack-mid">
+          <div class="app-titlebar">
+            <div class="win-dots">
+              <span class="win-dot red"></span>
+              <span class="win-dot yellow"></span>
+              <span class="win-dot green"></span>
+            </div>
+            <span class="win-title">Product Roadmap</span>
+          </div>
+          <div class="app-toolbar">
+            <div class="toolbar-left">
+              <span class="toolbar-avatar"></span>
+              <span>Vision 2025</span>
+            </div>
+            <div class="toolbar-tabs">
+              <span class="toolbar-tab">Outline</span>
+              <span class="toolbar-tab active">Whiteboard</span>
+              <span class="toolbar-tab">Table</span>
+              <span class="toolbar-tab">Timeline</span>
+            </div>
+            <div class="toolbar-share">Share</div>
+          </div>
+          <div class="app-body">
+            <div class="app-rail">
+              <div class="rail-btn"></div>
+              <div class="rail-btn active"></div>
+            </div>
+            <div class="mid-pdf-wrap">
+              <div class="pdf-paper" style="height: 360px; width: 220px;">
+                <h4>VISION 2025</h4>
+                <div>
+                  <h5>Mission</h5>
+                  <p>Empower creators with intuitive tools to design, collaborate, and bring ideas to life seamlessly.</p>
+                </div>
+                <div>
+                  <h5>Values</h5>
+                  <p>Craftsmanship, clarity, and meaningful digital experiences for every user.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Front Window: Ideas Outline (820x520) -->
+        <div class="app-win stack-win stack-win-front" id="stack-front">
+          <div class="app-titlebar">
+            <div class="win-dots">
+              <span class="win-dot red"></span>
+              <span class="win-dot yellow"></span>
+              <span class="win-dot green"></span>
+            </div>
+            <span class="win-title">Ideas Outline</span>
+          </div>
+          <div class="app-toolbar">
+            <div class="toolbar-left">
+              <span class="toolbar-avatar">
+                <svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg>
+              </span>
+              <span>Vision 2025</span>
+            </div>
+            <div class="toolbar-tabs">
+              <span class="toolbar-tab active">Outline</span>
+              <span class="toolbar-tab">Whiteboard</span>
+              <span class="toolbar-tab">Table</span>
+              <span class="toolbar-tab">Timeline</span>
+            </div>
+            <div class="toolbar-share">Share</div>
+          </div>
+          <div class="app-body">
+            <div class="app-rail">
+              <div class="rail-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+              </div>
+              <div class="rail-btn active">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f5cd36" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="rail-btn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+            </div>
+
+            <div class="front-left">
+              <div class="outline-paper">
+                <h4>Ideas Outline</h4>
+                <div class="outline-group">
+                  <div class="outline-group-title">01 Capture</div>
+                  <ul class="outline-list">
+                    <li><span class="outline-bullet"></span>Quick thoughts</li>
+                    <li><span class="outline-bullet"></span>Voice notes</li>
+                    <li><span class="outline-bullet"></span>Web clips</li>
+                  </ul>
+                </div>
+                <div class="outline-group">
+                  <div class="outline-group-title">02 Organize</div>
+                  <ul class="outline-list">
+                    <li><span class="outline-bullet"></span>Smart tags</li>
+                    <li><span class="outline-bullet"></span>Auto-categorize</li>
+                  </ul>
+                </div>
+                <div class="outline-group">
+                  <div class="outline-group-title">03 Connect</div>
+                  <ul class="outline-list">
+                    <li><span class="outline-bullet"></span>Linked notes</li>
+                    <li><span class="outline-bullet"></span>Mind maps</li>
+                  </ul>
+                </div>
+                <div class="outline-group">
+                  <div class="outline-group-title">04 Recall</div>
+                  <ul class="outline-list">
+                    <li><span class="outline-bullet"></span>Instant search</li>
+                    <li><span class="outline-bullet"></span>AI summaries</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="front-right">
+              <div class="search-ai-bar">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3584f7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>Search with AI</span>
+              </div>
+
+              <div class="mm-settings-card">
+                <div class="mm-card-title">Mind Map</div>
+                <div>
+                  <div class="mm-sec-label">Layout</div>
+                  <div class="mm-pills">
+                    <span class="mm-pill active"><span class="mm-active-dot"></span>Organic</span>
+                    <span class="mm-pill">Tree</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="mm-sec-label">Node Fill</div>
+                  <div class="mm-pills">
+                    <span class="mm-pill">Auto</span>
+                    <span class="mm-pill">White</span>
+                    <span class="mm-pill">Green</span>
+                    <span class="mm-pill">Blue</span>
+                    <span class="mm-pill">Pink</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="mm-sec-label">Text Color</div>
+                  <div class="mm-pills">
+                    <span class="mm-pill">Dark</span>
+                    <span class="mm-pill">Light</span>
+                    <span class="mm-pill">Accent</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="mm-sec-label">Label</div>
+                  <div class="mm-pills">
+                    <span class="mm-pill">Title</span>
+                    <span class="mm-pill">Summary</span>
+                    <span class="mm-pill">Status</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="mm-sec-label">Icon</div>
+                  <div class="mm-pills">
+                    <span class="mm-pill">Task</span>
+                    <span class="mm-pill">Idea</span>
+                    <span class="mm-pill">Star</span>
+                    <span class="mm-pill">Flag</span>
+                    <span class="mm-pill">Custom</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSING CTA #1 (BETWEEN PANELS) ==================== -->
+    <section class="closing-cta reveal-cta" id="download">
+      <span class="reveal-mask">
+        <h2 class="closing-h2">Unlock Your Second Brain</h2>
+      </span>
+      <a href="#download" class="btn-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <g class="dl-arrow">
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </g>
+        </svg>
+        <span>Download now</span>
+      </a>
+      <div class="device-symbols-row" aria-label="Supported platforms">
+        <!-- Phone -->
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <!-- Landscape Tablet -->
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg>
+        <!-- Laptop -->
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+        <!-- Apple silhouette -->
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.3 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3.4zM14.4 6.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/></svg>
+        <!-- Circular emblem with diagonal stroke -->
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 2: CROSS-PLATFORM ==================== -->
+    <section class="chapter-panel" id="cross-platform">
+      <div class="panel-heading-row tall">
+        <h2 class="panel-h2">Cross-Platform</h2>
+        <p class="panel-desc">Your second brain goes with you — seamless synchronization across iPhone, iPad, Mac, Windows, Android, and the web.</p>
+      </div>
+
+      <div class="device-grid" id="device-grid">
+        <!-- 1. iOS -->
+        <article class="device-tile">
+          <h3 class="tile-title">iOS</h3>
+          <p class="tile-copy">Capture ideas instantly on the go with lightning-fast note-taking.</p>
+          <div class="tile-art">
+            <div class="dev-ios" aria-hidden="true">
+              <div class="ios-status">
+                <span>9:41</span>
+                <span>5G</span>
+              </div>
+              <div class="ios-back">
+                <svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              </div>
+              <div class="ios-heading">Meeting Notes</div>
+              <ul class="ios-lines">
+                <li>Q3 roadmap review</li>
+                <li>Sync architecture</li>
+                <li>Design tokens</li>
+                <li>Launch checklist</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. iPad -->
+        <article class="device-tile">
+          <h3 class="tile-title">iPad</h3>
+          <p class="tile-copy">Spread out your thoughts on a spacious canvas built for deep thinking.</p>
+          <div class="tile-art">
+            <div class="dev-ipad" aria-hidden="true">
+              <div class="ipad-ruler-top"></div>
+              <div class="ipad-body">
+                <div class="ipad-ruler-left"></div>
+                <div class="ipad-canvas">
+                  <div style="font-size:6px;font-weight:600;color:#fff;margin-bottom:8px;">Vision 2025</div>
+                  <div class="mm-node" style="left:12px;top:34px;font-size:5px;padding:2px 5px;">Mission</div>
+                  <div class="mm-node" style="left:82px;top:20px;font-size:5px;padding:2px 5px;">Creators</div>
+                  <div class="mm-node" style="left:82px;top:48px;font-size:5px;padding:2px 5px;">Clarity</div>
+                  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 180 100">
+                    <path d="M 48 41 C 64 41, 66 26, 82 26" fill="none" stroke="#58a6d6" stroke-width="1"/>
+                    <path d="M 48 41 C 64 41, 66 54, 82 54" fill="none" stroke="#58a6d6" stroke-width="1"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Mac -->
+        <article class="device-tile">
+          <h3 class="tile-title">Mac</h3>
+          <p class="tile-copy">Your complete knowledge workspace designed for focused productivity.</p>
+          <div class="tile-art">
+            <div class="dev-mac" aria-hidden="true">
+              <div class="mac-screen">
+                <div class="app-titlebar" style="height:12px;">
+                  <div class="win-dots" style="left:5px;gap:3px;">
+                    <span class="win-dot red" style="width:4px;height:4px;"></span>
+                    <span class="win-dot yellow" style="width:4px;height:4px;"></span>
+                    <span class="win-dot green" style="width:4px;height:4px;"></span>
+                  </div>
+                  <span class="win-title" style="font-size:4.5px;">Product Roadmap</span>
+                </div>
+                <div style="flex:1;display:flex;background:#111;">
+                  <div style="width:16px;background:#242424;"></div>
+                  <div style="flex:1;padding:6px;display:flex;gap:6px;">
+                    <div style="width:52px;background:#fff;border-radius:2px;padding:4px;color:#111;font-size:4px;font-weight:700;">VISION 2025</div>
+                    <div style="flex:1;background:#0a0a0a;border-radius:2px;position:relative;">
+                      <div class="mm-node" style="left:8px;top:16px;font-size:4px;padding:2px 4px;">Roadmap</div>
+                      <div class="mm-node" style="left:48px;top:36px;font-size:4px;padding:2px 4px;">Sync</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mac-stand"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Android -->
+        <article class="device-tile">
+          <h3 class="tile-title">Android</h3>
+          <p class="tile-copy">Lightweight, fast, and always ready when inspiration strikes.</p>
+          <div class="tile-art">
+            <div class="dev-android" aria-hidden="true">
+              <div>
+                <div style="font-size:5.5px;color:#fff;font-weight:600;margin-bottom:6px;">8:54</div>
+                <div style="font-size:6px;color:#fff;font-weight:600;margin-bottom:8px;">Vision 2025</div>
+                <div style="background:#d9ead8;color:#607c60;font-size:4.5px;padding:2px 4px;border-radius:2px;margin-bottom:4px;">Quick capture</div>
+                <div style="background:#d9ead8;color:#607c60;font-size:4.5px;padding:2px 4px;border-radius:2px;">Mind map</div>
+              </div>
+              <div class="android-save">Save</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Windows -->
+        <article class="device-tile">
+          <h3 class="tile-title">Windows</h3>
+          <p class="tile-copy">A native experience that feels right at home on your desktop.</p>
+          <div class="tile-art">
+            <div class="dev-windows" aria-hidden="true">
+              <div class="win-monitor">
+                <div class="app-titlebar" style="height:12px;">
+                  <span class="win-title" style="font-size:4.5px;">Product Roadmap</span>
+                </div>
+                <div style="flex:1;display:flex;background:#141414;padding:6px;gap:6px;">
+                  <div style="width:54px;background:#fff;border-radius:2px;padding:4px;color:#111;font-size:4px;font-weight:700;">VISION 2025</div>
+                  <div style="flex:1;background:#0a0a0a;border-radius:2px;position:relative;">
+                    <div class="mm-node" style="left:10px;top:14px;font-size:4px;padding:2px 4px;">Ideas</div>
+                    <div class="mm-node" style="left:46px;top:34px;font-size:4px;padding:2px 4px;">Workflow</div>
+                  </div>
+                </div>
+              </div>
+              <div class="win-stand"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Web -->
+        <article class="device-tile">
+          <h3 class="tile-title">Web</h3>
+          <p class="tile-copy">Access your second brain from anywhere with full browser support.</p>
+          <div class="tile-art">
+            <div class="dev-web" aria-hidden="true">
+              <div class="web-chrome">
+                <div style="display:flex;gap:3px;">
+                  <span class="win-dot red" style="width:4px;height:4px;"></span>
+                  <span class="win-dot yellow" style="width:4px;height:4px;"></span>
+                  <span class="win-dot green" style="width:4px;height:4px;"></span>
+                </div>
+                <div class="web-url"></div>
+              </div>
+              <div class="web-body">
+                <div class="web-side">
+                  <div class="web-side-line"></div>
+                  <div class="web-side-line" style="width:70%;"></div>
+                  <div class="web-side-line" style="width:85%;"></div>
+                </div>
+                <div class="web-page">Product Roadmap</div>
+                <div class="web-chat">Chat with AI</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 & 8: Two empty dark cells -->
+        <div class="device-tile" aria-hidden="true"></div>
+        <div class="device-tile" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSING CTA #2 (AFTER SECOND PANEL) ==================== -->
+    <section class="closing-cta reveal-cta">
+      <span class="reveal-mask">
+        <h2 class="closing-h2">Unlock Your Second Brain</h2>
+      </span>
+      <a href="#download" class="btn-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <g class="dl-arrow">
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </g>
+        </svg>
+        <span>Download now</span>
+      </a>
+      <div class="device-symbols-row" aria-label="Supported platforms">
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="18" y1="12" x2="18.01" y2="12"/></svg>
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.3 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3.4zM14.4 6.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/></svg>
+        <svg class="device-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-cols">
+      <div class="footer-brand-col">
+        <!-- 40px white brain-cube mark -->
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Brain logo">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+          <line x1="12" y1="22" x2="12" y2="12"/>
+          <line x1="21" y1="7" x2="12" y2="12"/>
+          <line x1="3" y1="7" x2="12" y2="12"/>
+          <path d="M8 9.5c1-1.2 2.5-1.2 3.5 0"/>
+          <path d="M12.5 9.5c1-1.2 2.5-1.2 3.5 0"/>
+        </svg>
+
+        <a href="#download" class="footer-badge-row">
+          <div class="footer-badge">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+              <line x1="12" y1="22" x2="12" y2="12"/>
+              <line x1="21" y1="7" x2="12" y2="12"/>
+              <line x1="3" y1="7" x2="12" y2="12"/>
+              <path d="M8 9.5c1-1.2 2.5-1.2 3.5 0"/>
+              <path d="M12.5 9.5c1-1.2 2.5-1.2 3.5 0"/>
+            </svg>
+          </div>
+          <div class="footer-badge-caption">Download<br>Brain Now</div>
+        </a>
+      </div>
+
+      <div>
+        <h3 class="footer-col-heading">Resources</h3>
+        <ul class="footer-link-list">
+          <li><a href="#pricing" class="footer-link">Pricing</a></li>
+          <li><a href="#contact" class="footer-link">Contact</a></li>
+          <li><a href="#about" class="footer-link">About</a></li>
+          <li><a href="#blog" class="footer-link">Blog</a></li>
+          <li><a href="#changelog" class="footer-link">Changelog</a></li>
+          <li><a href="#docs" class="footer-link">Docs</a></li>
+          <li><a href="#guide" class="footer-link">Guide</a></li>
+          <li><a href="#store" class="footer-link">Brain Store</a></li>
+          <li><a href="#vs-logseq" class="footer-link">Brain vs Logseq</a></li>
+          <li><a href="#vs-notion" class="footer-link">Brain vs Notion</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-heading">Socials</h3>
+        <ul class="footer-link-list">
+          <li><a href="#instagram" class="footer-link">Instagram</a></li>
+          <li><a href="#twitter" class="footer-link">Twitter</a></li>
+          <li><a href="#youtube" class="footer-link">Youtube</a></li>
+          <li><a href="#tiktok" class="footer-link">Tiktok</a></li>
+          <li><a href="#threads" class="footer-link">Threads</a></li>
+          <li><a href="#medium" class="footer-link">Medium</a></li>
+          <li><a href="#discord" class="footer-link">Discord</a></li>
+          <li><a href="#reddit" class="footer-link">Reddit</a></li>
+          <li><a href="#product-hunt" class="footer-link">Product Hunt</a></li>
+          <li>
+            <a href="#github" class="footer-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#3584f7" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+              </svg>
+              <span>Star on GitHub</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>Copyright © 2024. All rights reserved</span>
+      <div class="footer-legal-links">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  (function () {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Hero on-load sequence
+    requestAnimationFrame(() => {
+      document.documentElement.classList.add('page-loaded');
+    });
+
+    if (prefersReduced) return;
+
+    // 2. Signature scroll-tied window stack fan-out over first 400px of "A Second Brain" panel
+    const panel = document.getElementById('second-brain');
+    const stackBack = document.getElementById('stack-back');
+    const stackMid = document.getElementById('stack-mid');
+
+    function updateStack() {
+      if (!panel || !stackBack || !stackMid) return;
+      const rect = panel.getBoundingClientRect();
+      // Start fanning as panel enters viewport, linear over 400px of scroll
+      const start = window.innerHeight * 0.75;
+      const progress = Math.max(0, Math.min(1, (start - rect.top) / 400));
+      const backY = -160 * progress;
+      const midY = -80 * progress;
+      stackBack.style.transform = `translateX(-50%) translateY(${backY.toFixed(1)}px)`;
+      stackMid.style.transform = `translateX(-50%) translateY(${midY.toFixed(1)}px)`;
+    }
+
+    window.addEventListener('scroll', updateStack, { passive: true });
+    window.addEventListener('resize', updateStack, { passive: true });
+    updateStack();
+
+    // 3. IntersectionObserver for Device Grid, Closing CTAs, and Footer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    const targets = document.querySelectorAll('#device-grid, .reveal-cta, #site-footer');
+    targets.forEach((el) => observer.observe(el));
+  })();
+</script>
+</body>
+</html>
