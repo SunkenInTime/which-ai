@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synapse — A note-taking app that thinks with you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #fdfcfa;
+      --bg-white: #ffffff;
+      --bg-band: #e9e8e5;
+      --ink-primary: #0c0b0d;
+      --ink-ui: #111111;
+      --ink-sub: #5c5b55;
+      --ink-feature: #62615c;
+      --ctrl-header-btn: #f0efed;
+      --ctrl-pill: #f0eeee;
+      --ctrl-pill-link: #666666;
+      --ctrl-light-btn: #eaeae8;
+      --ctrl-black-btn: #050505;
+      --ui-muted: #888888;
+      --ui-label: #999999;
+      --ui-glyph: #bbbbbb;
+      --ui-hairline: #eeeeee;
+      --ui-border: #e8e8e8;
+      --ui-chip: #e3e3e3;
+      --graph-node-a: #f5f5f4;
+      --graph-node-b: #f8f8f8;
+      --graph-text: #dcdcdc;
+      --graph-line: #dddddd;
+      --search-query: #807c77;
+      --chip-bg: #f7f7f5;
+      --chip-label: #aaaaaa;
+      --circle-bg: #f6f6f5;
+      --tag-bg: #e8e8e7;
+      --tag-label: #777777;
+      --pill-shadow: #cccccc;
+      --photo-fallback: #c5c3bf;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      background: none;
+    }
+
+    .col-1060 {
+      max-width: 1060px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .col-920 {
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* Header */
+    .site-header {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink-primary);
+    }
+
+    .nav-pill {
+      background-color: var(--ctrl-pill);
+      border-radius: 25px;
+      padding: 10px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      height: 34px;
+    }
+
+    .nav-pill a {
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 400;
+      color: var(--ctrl-pill-link);
+      transition: color 150ms ease;
+    }
+
+    .nav-pill a:hover {
+      color: var(--ink-primary);
+    }
+
+    .btn-header {
+      background-color: var(--ctrl-header-btn);
+      color: var(--ink-feature);
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 400;
+      border-radius: 12px;
+      padding: 14px 20px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms ease, transform 100ms ease;
+    }
+
+    .btn-header:hover {
+      background-color: #e8e8e8;
+    }
+
+    .btn-header:active {
+      transform: translateY(1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 64px;
+      padding-bottom: 137px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 66px;
+      line-height: 69px;
+      font-weight: 700;
+      letter-spacing: -3px;
+      color: var(--ink-primary);
+    }
+
+    .hero-title .line-wrap {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title .line-inner {
+      display: block;
+      transform: translateY(105%);
+      animation: lineReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-title .line-wrap:nth-child(2) .line-inner {
+      animation-delay: 120ms;
+    }
+
+    @keyframes lineReveal {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .hero-subline {
+      margin-top: 24px;
+      font-size: 23px;
+      line-height: 25px;
+      font-weight: 400;
+      letter-spacing: -0.7px;
+      color: var(--ink-sub);
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+    }
+
+    .btn-hero {
+      margin-top: 23px;
+      background-color: var(--ctrl-light-btn);
+      color: var(--ink-ui);
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 400;
+      border-radius: 12px;
+      padding: 14px 20px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+      transition: background-color 150ms ease, transform 100ms ease;
+    }
+
+    .btn-hero:hover {
+      background-color: #e8e8e8;
+    }
+
+    .btn-hero:active {
+      transform: translateY(1px);
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Product Window */
+    .product-window {
+      margin-top: 66px;
+      width: 790px;
+      height: 476px;
+      background-color: var(--bg-white);
+      border-radius: 12px;
+      border: 3px solid var(--ui-hairline);
+      box-shadow: 0 10px 25px var(--ui-hairline);
+      display: flex;
+      overflow: hidden;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(24px) scale(1.02);
+      animation: windowSettle 900ms cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
+    }
+
+    @keyframes windowSettle {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .pw-sidebar {
+      width: 19%;
+      padding: 14px 10px;
+      border-right: 1px solid var(--ui-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pw-sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 8px;
+      line-height: 11px;
+      font-weight: 400;
+      color: var(--ui-muted);
+    }
+
+    .pw-sidebar-item svg {
+      width: 12px;
+      height: 12px;
+      color: var(--ui-glyph);
+      flex-shrink: 0;
+    }
+
+    .pw-note-pane {
+      width: 81%;
+      padding: 30px 25px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .pw-thought {
+      font-size: 8px;
+      line-height: 11px;
+      font-weight: 400;
+      color: var(--ui-label);
+    }
+
+    .pw-note-title {
+      margin-top: 6px;
+      font-size: 10px;
+      line-height: 13px;
+      font-weight: 700;
+      color: var(--ink-ui);
+    }
+
+    .pw-note-body {
+      margin-top: 10px;
+      font-size: 8px;
+      line-height: 11px;
+      font-weight: 400;
+      color: var(--ui-muted);
+      max-width: 340px;
+    }
+
+    .pw-graph-chip {
+      position: absolute;
+      top: 65px;
+      right: 28px;
+      width: 105px;
+      height: 70px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--ui-chip);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 1550ms forwards;
+    }
+
+    /* Feature Sections */
+    .feature-section {
+      padding-top: 20px;
+      padding-bottom: 80px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .feature-capture {
+      min-height: 500px;
+    }
+
+    .feature-search {
+      min-height: 610px;
+    }
+
+    .feature-insights {
+      min-height: 650px;
+    }
+
+    .feature-sync {
+      min-height: 645px;
+      justify-content: flex-start;
+    }
+
+    .section-headline {
+      font-size: 44px;
+      line-height: 46px;
+      font-weight: 700;
+      letter-spacing: -1.9px;
+      color: var(--ink-primary);
+    }
+
+    .section-sentence {
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      color: var(--ink-feature);
+    }
+
+    .feature-sync .section-sentence {
+      max-width: 620px;
+    }
+
+    /* Smart Capture Panel */
+    .panel-capture {
+      margin-top: 60px;
+      width: 790px;
+      height: 525px;
+      background-color: var(--bg-white);
+      border-radius: 10px;
+      border: 2px solid var(--bg-band);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kg-stage {
+      width: 75%;
+      height: 320px;
+      position: relative;
+    }
+
+    .kg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .kg-line {
+      stroke: var(--graph-line);
+      stroke-width: 1;
+      fill: none;
+      stroke-dasharray: 300;
+      stroke-dashoffset: 300;
+      transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .panel-capture.is-visible .kg-line {
+      stroke-dashoffset: 0;
+    }
+
+    .panel-capture.is-visible .kg-line:nth-child(1) { transition-delay: 100ms; }
+    .panel-capture.is-visible .kg-line:nth-child(2) { transition-delay: 180ms; }
+    .panel-capture.is-visible .kg-line:nth-child(3) { transition-delay: 260ms; }
+    .panel-capture.is-visible .kg-line:nth-child(4) { transition-delay: 340ms; }
+    .panel-capture.is-visible .kg-line:nth-child(5) { transition-delay: 420ms; }
+
+    .kg-node {
+      position: absolute;
+      border: 1px solid var(--ui-border);
+      border-radius: 5px;
+      padding: 9px 12px;
+      font-size: 8px;
+      line-height: 11px;
+      font-weight: 400;
+      color: var(--graph-text);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 450ms ease, transform 450ms ease;
+    }
+
+    .panel-capture.is-visible .kg-node {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .kg-node-a { background-color: var(--graph-node-a); }
+    .kg-node-b { background-color: var(--graph-node-b); }
+
+    .node-ml { top: 24px; left: 20px; }
+    .node-ai { top: 24px; right: 60px; }
+    .node-dl { top: 136px; left: 215px; }
+    .node-sl { bottom: 28px; left: 32px; }
+    .node-nlp { top: 136px; right: 0; }
+    .node-nn { bottom: 28px; right: 72px; }
+
+    /* Smart Search Panel */
+    .panel-search {
+      margin-top: 60px;
+      width: 790px;
+      height: 360px;
+      background-color: var(--bg-white);
+      border-radius: 10px;
+      border: 2px solid var(--bg-band);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .search-wrap {
+      position: relative;
+      transform: translateY(-10px);
+    }
+
+    .search-field {
+      width: 490px;
+      height: 32px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--ui-hairline);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px var(--ui-border);
+      padding-left: 12px;
+      padding-right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .panel-search.is-visible .search-field {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .search-field svg {
+      width: 12px;
+      height: 12px;
+      color: var(--ui-muted);
+      flex-shrink: 0;
+    }
+
+    .search-query {
+      font-size: 12px;
+      line-height: 14px;
+      font-weight: 400;
+      color: var(--search-query);
+    }
+
+    .insights-pill {
+      position: absolute;
+      right: 10px;
+      top: 35px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--ui-hairline);
+      border-radius: 15px;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 8px;
+      line-height: 11px;
+      font-weight: 400;
+      color: var(--ink-ui);
+      box-shadow: 0 3px 10px var(--pill-shadow);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 450ms ease 150ms, transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+    }
+
+    .panel-search.is-visible .insights-pill {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .insights-pill svg {
+      width: 10px;
+      height: 10px;
+      color: var(--ink-ui);
+    }
+
+    /* AI Insights Cards */
+    .insights-row {
+      margin-top: 60px;
+      width: 790px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .insight-card {
+      width: 21%;
+      background-color: var(--bg-white);
+      border: 1px solid var(--ui-hairline);
+      border-radius: 12px;
+      box-shadow: 0 5px 40px rgba(0, 0, 0, 0.04);
+      padding: 10px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .insights-row.is-visible .insight-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .insights-row.is-visible .insight-card:nth-child(1) { transition-delay: 0ms; }
+    .insights-row.is-visible .insight-card:nth-child(2) { transition-delay: 110ms; }
+    .insights-row.is-visible .insight-card:nth-child(3) { transition-delay: 220ms; }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .rank-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--ui-hairline);
+      background-color: var(--circle-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6px;
+      line-height: 8px;
+      color: var(--ui-muted);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--ink-ui);
+    }
+
+    .card-art {
+      margin-top: 12px;
+      width: 100%;
+      height: 90px;
+      border-radius: 8px;
+      background-color: var(--graph-node-b);
+      border: 1px solid var(--ui-hairline);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-desc {
+      margin-top: 10px;
+      font-size: 7px;
+      line-height: 9px;
+      font-weight: 400;
+      color: var(--ink-ui);
+    }
+
+    .card-tags {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag-chip {
+      background-color: var(--tag-bg);
+      color: var(--tag-label);
+      font-size: 5px;
+      line-height: 7px;
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+
+    /* Slider art inside Card 2 */
+    .slider-art {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-white);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-label {
+      font-size: 6px;
+      line-height: 8px;
+      color: var(--ui-muted);
+    }
+
+    .slider-track {
+      height: 3px;
+      width: 100%;
+      background-color: var(--ui-hairline);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .slider-track.overflow-track {
+      width: 118%;
+    }
+
+    .slider-fill {
+      height: 100%;
+      background-color: var(--ink-ui);
+      border-radius: 3px;
+    }
+
+    /* Headshots art inside Card 3 */
+    .headshots-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--bg-white);
+      margin-left: -6px;
+    }
+
+    .avatar-dot:first-child {
+      margin-left: 0;
+    }
+
+    /* Photograph Band */
+    .photo-band {
+      width: 100%;
+      background-color: var(--bg-band);
+      padding: 65px 60px 64px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .photo-band .section-headline {
+      max-width: 450px;
+    }
+
+    .photo-band .section-sentence {
+      margin-top: 27px;
+    }
+
+    .photo-frame {
+      margin-top: 53px;
+      width: 100%;
+      height: 605px;
+      border-radius: 6px;
+      background-color: var(--photo-fallback);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 115%;
+      object-fit: cover;
+      display: block;
+      will-change: transform;
+    }
+
+    /* Waitlist Close */
+    .waitlist-close {
+      padding-top: 234px;
+      padding-bottom: 92px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .close-headline {
+      font-size: 44px;
+      line-height: 46px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      color: var(--ink-primary);
+    }
+
+    .btn-black {
+      margin-top: 28px;
+      background-color: var(--ctrl-black-btn);
+      color: var(--ink-feature);
+      font-size: 12px;
+      line-height: 14px;
+      font-weight: 400;
+      border-radius: 12px;
+      padding: 12px 20px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 180ms ease;
+    }
+
+    .btn-black:hover {
+      color: var(--bg-paper);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-top: 20px;
+      padding-bottom: 6px;
+      overflow: hidden;
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .copyright {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--ink-sub);
+    }
+
+    .footer-about {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-about::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-primary);
+      transform-origin: left;
+      transition: transform 250ms ease;
+    }
+
+    .footer-about:hover::after {
+      transform-origin: right;
+      transform: scaleX(0);
+    }
+
+    .footer-wordmark-wrap {
+      margin-top: 17px;
+      overflow: hidden;
+    }
+
+    .footer-wordmark {
+      font-size: 245px;
+      line-height: 0.78;
+      font-weight: 400;
+      letter-spacing: -13px;
+      color: var(--ink-primary);
+      text-align: center;
+      user-select: none;
+      transform: translateY(20%);
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-footer.is-visible .footer-wordmark {
+      transform: translateY(0);
+    }
+
+    /* Responsive <= 1000px */
+    @media (max-width: 1000px) {
+      .col-1060,
+      .col-920 {
+        width: 90%;
+      }
+
+      .hero-title {
+        font-size: 58px;
+        line-height: 61px;
+      }
+
+      .hero-subline {
+        font-size: 20px;
+        line-height: 23px;
+      }
+
+      .product-window,
+      .panel-capture,
+      .panel-search,
+      .insights-row {
+        width: 92%;
+      }
+
+      .product-window {
+        height: 430px;
+      }
+
+      .insights-row {
+        gap: 25px;
+      }
+
+      .insight-card {
+        width: 30%;
+      }
+
+      .photo-band {
+        padding: 55px 36px 54px;
+      }
+
+      .photo-frame {
+        height: 530px;
+      }
+
+      .footer-wordmark {
+        font-size: 20vw;
+        letter-spacing: -0.05em;
+      }
+    }
+
+    /* Responsive <= 600px */
+    @media (max-width: 600px) {
+      .col-1060,
+      .col-920 {
+        width: 100%;
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .site-header {
+        height: 70px;
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .nav-pill {
+        display: none;
+      }
+
+      .logo {
+        font-size: 13px;
+      }
+
+      .btn-header {
+        font-size: 10px;
+        padding: 10px 16px;
+        height: 36px;
+      }
+
+      .hero-title {
+        font-size: 39px;
+        line-height: 42px;
+        letter-spacing: -1.8px;
+      }
+
+      .hero-subline {
+        font-size: 17px;
+        line-height: 21px;
+      }
+
+      .product-window {
+        height: 330px;
+      }
+
+      .pw-sidebar-item,
+      .pw-thought,
+      .pw-note-body {
+        font-size: 6px;
+        line-height: 8px;
+      }
+
+      .section-headline,
+      .close-headline {
+        font-size: 33px;
+        line-height: 36px;
+      }
+
+      .section-sentence {
+        font-size: 15px;
+        line-height: 20px;
+      }
+
+      .insights-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .insight-card {
+        width: 100%;
+        max-width: 350px;
+        min-height: 130px;
+      }
+
+      .card-art {
+        height: 100px;
+      }
+
+      .photo-frame {
+        height: 430px;
+      }
+
+      .waitlist-close {
+        padding-top: 150px;
+      }
+
+      .copyright {
+        font-size: 10px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-title .line-inner,
+      .hero-subline,
+      .btn-hero,
+      .product-window,
+      .pw-graph-chip {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .kg-line {
+        stroke-dashoffset: 0 !important;
+        transition: none !important;
+      }
+
+      .kg-node,
+      .search-field,
+      .insights-pill,
+      .insight-card,
+      .footer-wordmark {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .photo-frame img {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header col-1060">
+    <a href="#" class="logo" aria-label="Synapse Home">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <circle cx="9" cy="9" r="9" fill="#0c0b0d" />
+        <circle cx="9" cy="9" r="1.5" fill="#fdfcfa" />
+        <line x1="9" y1="2" x2="9" y2="5" stroke="#fdfcfa" stroke-width="2" stroke-linecap="round" />
+        <line x1="9" y1="13" x2="9" y2="16" stroke="#fdfcfa" stroke-width="2" stroke-linecap="round" />
+        <line x1="2" y1="9" x2="5" y2="9" stroke="#fdfcfa" stroke-width="2" stroke-linecap="round" />
+        <line x1="13" y1="9" x2="16" y2="9" stroke="#fdfcfa" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <span>Synapse</span>
+    </a>
+
+    <nav class="nav-pill" aria-label="Primary">
+      <a href="#top">Home</a>
+      <a href="#capture">How it works</a>
+      <a href="#search">Features</a>
+      <a href="#sync">Pricing</a>
+      <a href="#waitlist">FAQ</a>
+    </nav>
+
+    <a href="#waitlist" class="btn-header">Join waitlist</a>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero col-1060">
+      <h1 class="hero-title">
+        <span class="line-wrap"><span class="line-inner">A note-taking app</span></span>
+        <span class="line-wrap"><span class="line-inner">that thinks with you</span></span>
+      </h1>
+      <p class="hero-subline">Smart capture, instant search, and insights that surface what matters.</p>
+      <a href="#waitlist" class="btn-hero">Join the waitlist</a>
+
+      <!-- Product Window -->
+      <div class="product-window" role="region" aria-label="Synapse workspace preview">
+        <aside class="pw-sidebar" aria-label="Workspace navigation">
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Search</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            <span>Inbox</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>
+            <span>Pinned</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Today</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+            <span>Published</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+            <span>Team</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/></svg>
+            <span>Archive</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41Z"/><circle cx="7" cy="7" r="1.5"/></svg>
+            <span>Tags</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Starred</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <span>Templates</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Assets</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Snippets</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Tasks</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Recurring</span>
+          </div>
+          <div class="pw-sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>Trashed</span>
+          </div>
+        </aside>
+
+        <div class="pw-note-pane">
+          <div class="pw-thought">Thought</div>
+          <h2 class="pw-note-title">Knowledge Graph Structure</h2>
+          <p class="pw-note-body">A knowledge graph is a semantic network that models knowledge as a set of entities (nodes) and the relationships between them (edges). Entities can be people, places, concepts, or events. Relationships are typed connections with direction and meaning.</p>
+
+          <div class="pw-graph-chip" aria-hidden="true">
+            <svg width="89" height="54" viewBox="0 0 89 54" fill="none">
+              <line x1="18" y1="14" x2="44" y2="27" stroke="#dddddd" stroke-width="1" />
+              <line x1="44" y1="27" x2="72" y2="14" stroke="#dddddd" stroke-width="1" />
+              <line x1="44" y1="27" x2="24" y2="42" stroke="#dddddd" stroke-width="1" />
+              <line x1="44" y1="27" x2="68" y2="41" stroke="#dddddd" stroke-width="1" />
+              <rect x="6" y="8" width="22" height="10" rx="3" fill="#f5f5f4" stroke="#eeeeee" />
+              <rect x="60" y="8" width="22" height="10" rx="3" fill="#f8f8f8" stroke="#eeeeee" />
+              <rect x="33" y="22" width="22" height="10" rx="3" fill="#f5f5f4" stroke="#eeeeee" />
+              <rect x="12" y="36" width="22" height="10" rx="3" fill="#f8f8f8" stroke="#eeeeee" />
+              <rect x="57" y="36" width="22" height="10" rx="3" fill="#f8f8f8" stroke="#eeeeee" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Capture -->
+    <section id="capture" class="feature-section feature-capture col-920">
+      <h2 class="section-headline">Smart Capture</h2>
+      <p class="section-sentence">Capture at lightning speed. Smart formatting, instant tagging, background processing.</p>
+
+      <div class="panel-capture reveal-on-scroll" aria-label="Knowledge graph linking demonstration">
+        <div class="kg-stage">
+          <svg class="kg-lines" viewBox="0 0 592 320" preserveAspectRatio="none" aria-hidden="true">
+            <line class="kg-line" x1="72" y1="53" x2="78" y2="266" />
+            <line class="kg-line" x1="120" y1="40" x2="215" y2="150" />
+            <line class="kg-line" x1="275" y1="145" x2="430" y2="45" />
+            <line class="kg-line" x1="295" y1="150" x2="450" y2="150" />
+            <line class="kg-line" x1="275" y1="160" x2="430" y2="268" />
+          </svg>
+          <div class="kg-node kg-node-a node-ml">Machine Learning</div>
+          <div class="kg-node kg-node-b node-ai">Artificial Intelligence</div>
+          <div class="kg-node kg-node-a node-dl">Deep Learning</div>
+          <div class="kg-node kg-node-b node-sl">Supervised Learning</div>
+          <div class="kg-node kg-node-a node-nlp">Natural Language Processing</div>
+          <div class="kg-node kg-node-b node-nn">Neural Networks</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Search -->
+    <section id="search" class="feature-section feature-search col-920">
+      <h2 class="section-headline">Smart Search</h2>
+      <p class="section-sentence">Find anything instantly. Fuzzy matching, semantic search, keyboard-first, instant results.</p>
+
+      <div class="panel-search reveal-on-scroll" aria-label="Semantic search demonstration">
+        <div class="search-wrap">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="search-query">knowledge graph structure</span>
+          </div>
+          <div class="insights-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9Z"/></svg>
+            <span>Insights</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Insights -->
+    <section id="insights" class="feature-section feature-insights col-920">
+      <h2 class="section-headline">AI Insights</h2>
+      <p class="section-sentence">Your notes get smarter over time. Pattern detection, connection suggestions, knowledge gaps.</p>
+
+      <div class="insights-row reveal-on-scroll">
+        <!-- Card 1 -->
+        <article class="insight-card">
+          <div class="card-header">
+            <span class="rank-circle">1</span>
+            <h3 class="card-title">Expand Deep Learning Connections</h3>
+          </div>
+          <div class="card-art" aria-hidden="true">
+            <svg width="110" height="78" viewBox="0 0 110 78" fill="none">
+              <line x1="24" y1="20" x2="55" y2="39" stroke="#dddddd" stroke-width="1" />
+              <line x1="55" y1="39" x2="86" y2="20" stroke="#dddddd" stroke-width="1" />
+              <line x1="55" y1="39" x2="28" y2="60" stroke="#dddddd" stroke-width="1" />
+              <line x1="55" y1="39" x2="82" y2="60" stroke="#dddddd" stroke-width="1" />
+              <rect x="10" y="14" width="28" height="12" rx="3" fill="#f5f5f4" stroke="#e8e8e8" />
+              <rect x="72" y="14" width="28" height="12" rx="3" fill="#f8f8f8" stroke="#e8e8e8" />
+              <rect x="41" y="33" width="28" height="12" rx="3" fill="#f5f5f4" stroke="#e8e8e8" />
+              <rect x="14" y="54" width="28" height="12" rx="3" fill="#f8f8f8" stroke="#e8e8e8" />
+              <rect x="68" y="54" width="28" height="12" rx="3" fill="#f8f8f8" stroke="#e8e8e8" />
+            </svg>
+          </div>
+          <p class="card-desc">Deep Learning has 3 connections. Related concepts found: Reinforcement Learning, Computer Vision.</p>
+          <div class="card-tags">
+            <span class="tag-chip">3 related notes</span>
+            <span class="tag-chip">2 missing</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="insight-card">
+          <div class="card-header">
+            <span class="rank-circle">2</span>
+            <h3 class="card-title">Review Stale Notes</h3>
+          </div>
+          <div class="card-art" aria-hidden="true">
+            <div class="slider-art">
+              <div class="slider-row">
+                <span class="slider-label">Neural Nets</span>
+                <div class="slider-track"><div class="slider-fill" style="width: 68%;"></div></div>
+              </div>
+              <div class="slider-row">
+                <span class="slider-label">Graph Theory</span>
+                <div class="slider-track"><div class="slider-fill" style="width: 42%;"></div></div>
+              </div>
+              <div class="slider-row">
+                <span class="slider-label">Embeddings</span>
+                <div class="slider-track overflow-track"><div class="slider-fill" style="width: 85%;"></div></div>
+              </div>
+            </div>
+          </div>
+          <p class="card-desc">3 notes haven't been reviewed in 30+ days. Consider updating or archiving.</p>
+          <div class="card-tags">
+            <span class="tag-chip">3 notes</span>
+            <span class="tag-chip">30 days</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="insight-card">
+          <div class="card-header">
+            <span class="rank-circle">3</span>
+            <h3 class="card-title">Connect Collaborators</h3>
+          </div>
+          <div class="card-art headshots-art" aria-hidden="true">
+            <span class="avatar-dot" style="background-color: #7c826d;"></span>
+            <span class="avatar-dot" style="background-color: #6b7682;"></span>
+            <span class="avatar-dot" style="background-color: #b5a996;"></span>
+          </div>
+          <p class="card-desc">You frequently mention Sarah Chen but haven't connected her profile yet.</p>
+          <div class="card-tags">
+            <span class="tag-chip">5 mentions</span>
+            <span class="tag-chip">1 person</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Smart Sync -->
+    <section id="sync" class="feature-section feature-sync col-920">
+      <h2 class="section-headline">Smart Sync</h2>
+      <p class="section-sentence">Seamless everywhere. Real-time sync, offline mode, end-to-end encryption, version history.</p>
+    </section>
+
+    <!-- Photograph Band -->
+    <section class="photo-band">
+      <h2 class="section-headline">Your second brain,<br />always with you</h2>
+      <p class="section-sentence">Start organizing your thoughts today. Free during early access.</p>
+      <div class="photo-frame">
+        <img
+          src="https://images.tryjuice.ai/assets/gen_CeEOz20177J25wFlBMNy2qPO/0.jpg"
+          data-img="0"
+          alt="A dark-haired person with glasses sitting at a wooden desk in warm shadow, leaning over a glowing laptop surrounded by tall bookshelves"
+        />
+      </div>
+    </section>
+
+    <!-- Waitlist Close -->
+    <section id="waitlist" class="waitlist-close col-1060">
+      <h2 class="close-headline">Join the waitlist</h2>
+      <a href="#top" class="btn-black">Join the waitlist</a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer col-1060 reveal-on-scroll">
+    <div class="footer-meta">
+      <span class="copyright">© 2025 Synapse. All rights reserved.</span>
+      <a href="#top" class="footer-about">About</a>
+    </div>
+    <div class="footer-wordmark-wrap">
+      <div class="footer-wordmark" aria-hidden="true">Synapse</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reveals = document.querySelectorAll('.reveal-on-scroll');
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      reveals.forEach(function (el) {
+        observer.observe(el);
+      });
+
+      // Subtle parallax on photograph band
+      var photoFrame = document.querySelector('.photo-frame');
+      var photoImg = photoFrame ? photoFrame.querySelector('img') : null;
+      if (photoFrame && photoImg) {
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            window.requestAnimationFrame(function () {
+              var rect = photoFrame.getBoundingClientRect();
+              var vh = window.innerHeight;
+              if (rect.bottom > 0 && rect.top < vh) {
+                var progress = (vh - rect.top) / (vh + rect.height);
+                var offset = (progress - 0.5) * -45;
+                photoImg.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+              }
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>

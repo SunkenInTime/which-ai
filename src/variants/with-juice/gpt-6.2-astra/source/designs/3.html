@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>notes.ai — The AI Enhanced Note Taking App</title>
+
+
+<link href="/designs/fonts/3.css" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-panel: #f7f7f9;
+      --bg-start: #f8f8fa;
+      --bg-testimonial: #f7f7f8;
+      --bg-eyebrow: #f8f8f8;
+      --ink-dark: #111111;
+      --ink-active: #151515;
+      --ink-body: #656565;
+      --ink-muted: #777777;
+      --ink-caption: #333333;
+      --ink-subtle: #999999;
+      --ink-faint: #aaaaaa;
+      --line-main: #dddddd;
+      --line-arrow: #cccccc;
+      --line-eyebrow: #e8e8e8;
+      --bg-avatar: #eeeeee;
+      --violet-btn: #6442ff;
+      --violet-card: #6851b5;
+      --violet-panel: #6d55bc;
+      --violet-tab: #7256b8;
+      --violet-ai: #9f8dd6;
+      --note-bg: #f8f8fa;
+      --note-border: #e6e6e6;
+      --chat-border: #e1e1e1;
+      --app-canvas: #fafafa;
+      --app-sidebar: #e5e2e8;
+      --app-chip: #e1deea;
+      --app-row: #f1eef5;
+      --app-row-border: #ddd8e6;
+      --app-row-text: #8b7ca6;
+      --app-bubble: #f5f4f7;
+      --app-bubble-border: #e3e1e8;
+      --app-composer: #f1f1f1;
+      --data-email: #4f46e5;
+      --data-msg: #6351cb;
+      --data-reply: #f4f3f6;
+      --glow-1: #c4bce9;
+      --glow-2: #c7c0eb;
+      --glow-beta: #d1c9ee;
+      --glow-start-l: #dfd9f0;
+      --glow-start-r: #d5cce9;
+      --font-serif: 'Libre Baskerville', Georgia, serif;
+      --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-page);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg-page);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Navigation */
+    .nav {
+      height: 100px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: fadeIn 400ms ease-out forwards;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-mark {
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--ink-body);
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-dark);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 1px;
+      background: var(--ink-dark);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link.active {
+      color: var(--ink-active);
+    }
+
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink-dark);
+      color: #ffffff;
+      border-radius: 36px;
+      padding: 13px 25px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      transition: transform 180ms ease;
+    }
+
+    .btn-dark:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-dark:active {
+      transform: scale(0.98);
+      transition-duration: 120ms;
+    }
+
+    /* Main Column */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 90px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-eyebrow);
+      border: 1px solid var(--line-eyebrow);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--ink-dark);
+      opacity: 0;
+      animation: fadeIn 400ms ease-out forwards;
+    }
+
+    .hero-title {
+      margin-top: 20px;
+      font-family: var(--font-serif);
+      font-size: 80px;
+      line-height: 88px;
+      font-weight: 400;
+      letter-spacing: -3px;
+      color: var(--ink-dark);
+    }
+
+    .hero-line-wrap {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      animation: uncoverLine 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-line.line-2 {
+      animation-delay: 150ms;
+    }
+
+    .hero-desc {
+      margin-top: 25px;
+      max-width: 510px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 300;
+      color: var(--ink-body);
+      opacity: 0;
+      animation: fadeIn 500ms ease-out 300ms forwards;
+    }
+
+    .btn-pill-outline {
+      margin-top: 25px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid var(--line-main);
+      border-radius: 999px;
+      padding: 14px 25px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1;
+      opacity: 0;
+      animation: fadeIn 500ms ease-out 300ms forwards;
+      transition: transform 180ms ease;
+    }
+
+    .btn-pill-outline:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-outline:active {
+      transform: scale(0.98);
+      transition-duration: 120ms;
+    }
+
+    /* Hero Diamond */
+    .diamond-scene {
+      position: relative;
+      width: 100%;
+      height: 750px;
+      margin-top: 20px;
+    }
+
+    .note-card {
+      position: absolute;
+      width: 230px;
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+      opacity: 0;
+      transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 900ms ease-out;
+    }
+
+    .note-card h3 {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    .note-card p {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 300;
+      color: var(--ink-body);
+    }
+
+    .chat-card {
+      position: absolute;
+      width: 240px;
+      background: #ffffff;
+      border: 1px solid var(--chat-border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      text-align: left;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.03);
+      opacity: 0;
+      transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 900ms ease-out;
+    }
+
+    .chat-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .chat-card-header h3 {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .chat-card-header span {
+      font-size: 10px;
+      color: var(--ink-subtle);
+    }
+
+    .chat-msg {
+      font-size: 12px;
+      line-height: 20px;
+      font-weight: 300;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .chat-reply-box {
+      margin-top: 10px;
+      border: 1px solid var(--line-main);
+      border-radius: 15px;
+      padding: 6px 12px;
+      font-size: 10px;
+      color: var(--ink-faint);
+    }
+
+    .avatars-cluster {
+      position: absolute;
+      top: 75px;
+      right: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      opacity: 0;
+      transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), opacity 900ms ease-out;
+    }
+
+    .avatars-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .avatars-row img {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-avatar);
+    }
+
+    .hey-bubble {
+      background: #ffffff;
+      border: 1px solid var(--chat-border);
+      border-radius: 15px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--ink-dark);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Diamond Positions */
+    .card-meeting { top: 255px; left: 190px; transform: translate(-24px, -12px); }
+    .card-research { top: 170px; right: 200px; transform: translate(24px, -12px); }
+    .card-ideas { top: 280px; right: 40px; width: 250px; transform: translate(24px, 0); }
+    .card-tasks { top: 340px; left: 40px; transform: translate(-24px, 0); }
+    .card-design { top: 200px; left: 50%; margin-left: -120px; z-index: 2; }
+    .card-quick { top: 590px; left: 50%; margin-left: -115px; transform: translate(0, 24px); }
+    .card-work { top: 530px; left: 150px; transform: translate(-24px, 16px); }
+    .card-goals { top: 520px; right: 140px; transform: translate(24px, 16px); }
+
+    .diamond-scene.assembled .note-card,
+    .diamond-scene.assembled .chat-card,
+    .diamond-scene.assembled .avatars-cluster {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* Chapters */
+    .chapter {
+      margin-top: 150px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      line-height: 56px;
+      font-weight: 400;
+      letter-spacing: -1.8px;
+      color: var(--ink-dark);
+    }
+
+    .chapter-desc {
+      margin-top: 20px;
+      max-width: 400px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 300;
+      color: var(--ink-body);
+    }
+
+    .panel {
+      position: relative;
+      margin-top: 55px;
+      width: 100%;
+      min-height: 650px;
+      background: var(--bg-panel);
+      border-radius: 50px;
+      padding: 60px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .panel-glow {
+      position: absolute;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      width: 720px;
+      height: 360px;
+      background: radial-gradient(ellipse at center, var(--glow-1) 0%, rgba(247, 247, 249, 0) 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 900ms ease-out, transform 900ms ease-out;
+    }
+
+    .panel.automate-panel .panel-glow {
+      background: radial-gradient(ellipse at center, var(--glow-2) 0%, rgba(247, 247, 249, 0) 70%);
+    }
+
+    .panel.in-view .panel-glow {
+      opacity: 0.85;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .panel-title {
+      position: relative;
+      z-index: 1;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--violet-panel);
+    }
+
+    /* App Window (Organize & Connect) */
+    .app-window {
+      position: relative;
+      z-index: 1;
+      margin-top: 75px;
+      width: 780px;
+      height: 370px;
+      background: var(--app-canvas);
+      border: 1px solid var(--line-main);
+      border-radius: 12px;
+      display: flex;
+      overflow: hidden;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 700ms ease-out 200ms, transform 700ms ease-out 200ms;
+    }
+
+    .panel.in-view .app-window {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .app-sidebar {
+      width: 175px;
+      flex-shrink: 0;
+      background: var(--app-sidebar);
+      padding: 18px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .new-note-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--app-chip);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      align-self: flex-start;
+    }
+
+    .sidebar-recent {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-dark);
+      margin-top: 4px;
+    }
+
+    .sidebar-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sidebar-row {
+      background: var(--app-row);
+      border: 1px solid var(--app-row-border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 10px;
+      color: var(--app-row-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-canvas {
+      flex: 1;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .canvas-top-label {
+      font-size: 12px;
+      color: var(--ink-dark);
+    }
+
+    .ai-hub-center {
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .ai-hub-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .ai-hub-disc {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--violet-panel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .ai-hub-center h4 {
+      margin-top: 15px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .ai-hub-center p {
+      margin-top: 8px;
+      width: 180px;
+      font-size: 10px;
+      line-height: 15px;
+      color: var(--ink-body);
+    }
+
+    /* Automate Grid */
+    .automate-grid {
+      position: relative;
+      z-index: 1;
+      margin-top: 45px;
+      width: 100%;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .automate-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .data-card {
+      height: 115px;
+      border-radius: 14px;
+      padding: 20px 24px;
+      text-align: left;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 800ms ease-out;
+    }
+
+    .data-card.email {
+      background: var(--data-email);
+    }
+
+    .data-card.message {
+      background: var(--data-msg);
+    }
+
+    .data-card span {
+      font-size: 12px;
+      font-weight: 300;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    .data-card p {
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 600;
+    }
+
+    .automate-col.left .data-card { transform: translateX(-40px); }
+    .automate-col.right .data-card { transform: translateX(40px); }
+
+    .panel.in-view .automate-col .data-card {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Connect Window */
+    .connect-tabs {
+      display: flex;
+      gap: 30px;
+      padding: 0 22px;
+      border-bottom: 1px solid var(--line-main);
+    }
+
+    .connect-tab {
+      position: relative;
+      padding: 12px 0;
+      font-size: 10px;
+      color: var(--ink-subtle);
+    }
+
+    .connect-tab.active {
+      color: var(--ink-dark);
+    }
+
+    .connect-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      background: var(--violet-tab);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 500ms ease-out 200ms;
+    }
+
+    .panel.in-view .connect-tab.active::after {
+      transform: scaleX(1);
+    }
+
+    .connect-thread {
+      width: 410px;
+      margin: 0 auto;
+      padding: 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .thread-bubble {
+      background: var(--app-bubble);
+      border: 1px solid var(--app-bubble-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--ink-dark);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 400ms ease-out, transform 400ms ease-out;
+    }
+
+    .thread-bubble.right {
+      margin-left: 40px;
+      text-align: right;
+    }
+
+    .panel.in-view .thread-bubble {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .composer {
+      width: 410px;
+      margin: 18px auto 0;
+      border: 1px solid var(--app-composer);
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .composer span {
+      font-size: 10px;
+      color: var(--ink-faint);
+    }
+
+    .composer-icons {
+      display: flex;
+      gap: 10px;
+      color: var(--ink-muted);
+    }
+
+    /* AI Assistant Card */
+    .assistant-card {
+      position: relative;
+      z-index: 1;
+      margin-top: 75px;
+      width: 670px;
+      min-height: 340px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 30px 36px;
+      text-align: left;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .assistant-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .assistant-header h3 {
+      font-size: 30px;
+      line-height: 38px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink-dark);
+    }
+
+    .assistant-header span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--violet-ai);
+    }
+
+    .assistant-exchange {
+      margin-top: 35px;
+      max-width: 470px;
+    }
+
+    .assistant-q {
+      font-size: 12px;
+      color: var(--ink-dark);
+      opacity: 0;
+      transition: opacity 400ms ease-out;
+    }
+
+    .assistant-a {
+      margin-top: 16px;
+      background: var(--data-reply);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--ink-dark);
+      opacity: 0;
+      transition: opacity 500ms ease-out 400ms;
+    }
+
+    .assistant-a ol {
+      margin-top: 10px;
+      padding-left: 16px;
+    }
+
+    .panel.in-view .assistant-q,
+    .panel.in-view .assistant-a {
+      opacity: 1;
+    }
+
+    .assistant-card .composer {
+      width: 100%;
+      margin-top: 22px;
+    }
+
+    /* Features */
+    .features-section {
+      margin-top: 120px;
+      border-top: 1px solid var(--line-main);
+      padding-top: 65px;
+    }
+
+    .features-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      min-height: 205px;
+      background: #ffffff;
+      border: 1px solid var(--line-main);
+      border-radius: 32px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 400ms ease-out;
+    }
+
+    .features-grid.in-view .feature-card {
+      opacity: 1;
+    }
+
+    .feature-card.full {
+      grid-column: 1 / -1;
+      min-height: 140px;
+    }
+
+    .feature-card h3 {
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 600;
+      color: var(--violet-card);
+      margin-bottom: 18px;
+    }
+
+    .feature-card p {
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 300;
+      color: var(--ink-caption);
+    }
+
+    /* Beta Testing */
+    .beta-card {
+      position: relative;
+      margin-top: 16px;
+      background: var(--bg-panel);
+      border-radius: 30px;
+      padding: 80px 25px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .beta-halo {
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 220px;
+      background: radial-gradient(ellipse at center, var(--glow-beta) 0%, rgba(247, 247, 249, 0) 70%);
+      pointer-events: none;
+    }
+
+    .beta-card h3 {
+      position: relative;
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .beta-card p {
+      position: relative;
+      margin-top: 10px;
+      max-width: 350px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 300;
+      color: var(--ink-muted);
+    }
+
+    .beta-card .btn-dark {
+      position: relative;
+      margin-top: 25px;
+      font-weight: 700;
+    }
+
+    /* Testimonials */
+    .testimonials-section {
+      margin-top: 120px;
+    }
+
+    .testimonials-section .section-heading {
+      text-align: center;
+    }
+
+    .testimonials-viewport {
+      margin-top: 60px;
+      margin-left: calc((100% - 1200px) / 2);
+      overflow: hidden;
+    }
+
+    .testimonials-track {
+      display: flex;
+      gap: 16px;
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .testimonial-card {
+      flex: 0 0 360px;
+      min-height: 190px;
+      background: var(--bg-testimonial);
+      border-radius: 30px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testimonial-quote {
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 300;
+      color: var(--ink-dark);
+    }
+
+    .testimonial-author {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .testimonial-author img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-avatar);
+    }
+
+    .testimonial-name {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .testimonial-role {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--ink-body);
+    }
+
+    .testimonial-controls {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .arrow-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--line-arrow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-dark);
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .arrow-btn.muted {
+      opacity: 0.35;
+    }
+
+    .arrow-btn:hover {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: #ffffff;
+      opacity: 1;
+    }
+
+    /* Get Started */
+    .start-card {
+      position: relative;
+      margin-top: 120px;
+      background: var(--bg-start);
+      border-radius: 60px;
+      padding: 65px 35px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .start-bloom-left,
+    .start-bloom-right {
+      position: absolute;
+      bottom: -80px;
+      width: 420px;
+      height: 260px;
+      pointer-events: none;
+    }
+
+    .start-bloom-left {
+      left: -60px;
+      background: radial-gradient(ellipse at center, var(--glow-start-l) 0%, rgba(248, 248, 250, 0) 70%);
+    }
+
+    .start-bloom-right {
+      right: -60px;
+      background: radial-gradient(ellipse at center, var(--glow-start-r) 0%, rgba(248, 248, 250, 0) 70%);
+    }
+
+    .start-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 470px;
+    }
+
+    .start-inner p {
+      margin-top: 20px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 300;
+      color: var(--ink-body);
+    }
+
+    .start-inner .btn-dark {
+      margin-top: 25px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 130px 36px 70px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .newsletter-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 16px;
+    }
+
+    .newsletter-form {
+      width: 380px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line-main);
+      padding-bottom: 10px;
+    }
+
+    .newsletter-form input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink-dark);
+      width: 260px;
+    }
+
+    .newsletter-form input::placeholder {
+      color: var(--ink-subtle);
+    }
+
+    .newsletter-form button {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--ink-dark);
+      color: var(--ink-dark);
+    }
+
+    .footer-divider {
+      margin-top: 80px;
+      border-top: 1px solid var(--line-main);
+      padding-top: 50px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 35px 20px;
+    }
+
+    .footer-copy {
+      margin-top: 20px;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--ink-body);
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      line-height: 28px;
+      font-weight: 300;
+      color: var(--ink-body);
+      transition: color 150ms ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink-dark);
+    }
+
+    .footer-legal {
+      margin-top: 45px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--ink-body);
+    }
+
+    .footer-legal a {
+      text-decoration: underline;
+    }
+
+    /* Iteration Switcher */
+    .iteration-switcher {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--line-main);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .iteration-switcher a {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-body);
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .iteration-switcher a:hover {
+      background: var(--bg-panel);
+      color: var(--ink-dark);
+    }
+
+    .iteration-switcher a.active {
+      background: var(--ink-dark);
+      color: #ffffff;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes uncoverLine {
+      from { transform: translateY(105%); }
+      to { transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1240px) {
+      .container {
+        padding: 0 24px;
+      }
+      .testimonials-viewport {
+        margin-left: 24px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .nav {
+        height: 80px;
+        padding: 0 22px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .container {
+        padding: 0 22px;
+      }
+      .hero-title {
+        font-size: 48px;
+        line-height: 54px;
+        letter-spacing: -1.8px;
+      }
+      .section-heading {
+        font-size: 34px;
+        line-height: 40px;
+        letter-spacing: -1.2px;
+      }
+      .chapter {
+        margin-top: 90px;
+      }
+      .diamond-scene {
+        height: 490px;
+        transform: scale(0.65);
+        transform-origin: top center;
+        margin-bottom: -170px;
+      }
+      .panel {
+        min-height: 480px;
+        border-radius: 30px;
+        padding: 40px 20px;
+      }
+      .app-window {
+        width: 100%;
+        height: 300px;
+      }
+      .app-sidebar {
+        width: 100px;
+        padding: 12px 8px;
+      }
+      .connect-thread,
+      .composer {
+        width: 100%;
+      }
+      .assistant-card {
+        width: 100%;
+        padding: 24px 20px;
+      }
+      .automate-grid {
+        padding: 0;
+      }
+      .data-card {
+        height: 85px;
+        padding: 12px 14px;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .testimonial-card {
+        flex: 0 0 280px;
+      }
+      .testimonials-viewport {
+        margin-left: 22px;
+      }
+      .start-card {
+        border-radius: 35px;
+      }
+      .footer {
+        padding: 90px 22px 50px;
+      }
+      .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .footer-top > div {
+        max-width: 100%;
+      }
+      .newsletter-form input {
+        min-width: 0;
+        flex: 1;
+      }
+      .newsletter-form {
+        width: 100%;
+      }
+      .footer-divider {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero { overflow-x: clip; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 150ms !important;
+      }
+      .nav, .eyebrow, .hero-desc, .btn-pill-outline,
+      .note-card, .chat-card, .avatars-cluster,
+      .panel-glow, .app-window, .data-card,
+      .thread-bubble, .assistant-q, .assistant-a,
+      .feature-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-line {
+        transform: none !important;
+      }
+      .connect-tab.active::after {
+        transform: scaleX(1) !important;
+      }
+    }
+  </style>
+<link href="/designs/quick-note.css" rel="stylesheet"/><link href="data:," rel="icon"/></head>
+<body>
+<header class="nav">
+<a class="logo" href="#top">
+<svg aria-hidden="true" class="logo-mark" viewbox="0 0 24 24">
+<circle cx="12" cy="12" fill="#111111" r="10"></circle>
+<circle cx="12" cy="12" fill="#ffffff" r="3"></circle>
+</svg>
+      notes.ai
+    </a>
+<nav aria-label="Primary" class="nav-links">
+<a class="nav-link active" href="#top">Home</a>
+<a class="nav-link" href="#features">Features</a>
+<a class="nav-link" href="#assistant">Assistant</a>
+</nav>
+<a class="btn-dark" href="#quick-note">Try a note</a>
+</header>
+<main id="top">
+<div class="container">
+<section class="hero">
+<h1 class="hero-title">
+<span class="hero-line-wrap"><span class="hero-line">The AI Enhanced</span></span>
+<span class="hero-line-wrap"><span class="hero-line line-2">Note Taking App</span></span>
+</h1>
+<p class="hero-desc">Organize and connect your data, automate workflows, and get AI-powered insights that help you work smarter, not harder.</p>
+<a class="btn-pill-outline" href="#organize">Start Organizing</a>
+<div class="diamond-scene" id="diamond-scene">
+<div class="avatars-cluster" data-delay="4">
+<div class="avatars-row">
+<img alt="Portrait of a dark-haired man" data-img="0" src="/designs/images/3/0.jpg"/>
+<img alt="Portrait of a light-haired woman" data-img="0" src="/designs/images/3/1.jpg"/>
+<img alt="Portrait of a man in profile" data-img="0" src="/designs/images/3/2.jpg"/>
+</div>
+<div class="hey-bubble">Hey there! 👋</div>
+</div>
+<div class="chat-card card-design" data-delay="0">
+<div class="chat-card-header">
+<h3>Design Team</h3>
+<span>10:15 AM</span>
+</div>
+<p class="chat-msg">Hey everyone! Have you seen the new design mockups for the website? They look amazing!</p>
+<p class="chat-msg">Absolutely! The colors and layout are perfect.</p>
+<p class="chat-msg">Let’s finalize the details and launch it soon!</p>
+<div class="chat-reply-box">Reply...</div>
+</div>
+<div class="note-card card-meeting" data-delay="1">
+<h3>Meeting Notes</h3>
+<p>Decide to go with option B for the Q4 project. Assign tasks and deadlines to team members.</p>
+</div>
+<div class="note-card card-research" data-delay="1">
+<h3>Research</h3>
+<p>The market is expected to grow by 15% in the next year. Key players include Company X and Company Y.</p>
+</div>
+<div class="note-card card-tasks" data-delay="2">
+<h3>Task List</h3>
+<p>Remember to buy groceries, pay bills, and schedule a meeting with the team.</p>
+</div>
+<div class="note-card card-ideas" data-delay="2">
+<h3>Ideas</h3>
+<p>What if we could create a personalized learning experience for each student?</p>
+</div>
+<div class="chat-card card-work" data-delay="3">
+<div class="chat-card-header">
+<h3>Work Chat</h3>
+<span>10:15 AM</span>
+</div>
+<p class="chat-msg">Hey team, let’s discuss the new project ideas we have for next quarter.</p>
+<p class="chat-msg">Sure, I’ll bring some concepts for a mobile app targeting local businesses.</p>
+<p class="chat-msg">Sounds great! Let’s also talk about possible features and the target audience.</p>
+<div class="chat-reply-box">Reply...</div>
+</div>
+<div class="note-card card-goals" data-delay="3">
+<h3>Personal Goals</h3>
+<p>Learn a new language, read more books, and save money for a vacation.</p>
+</div>
+<div class="note-card card-quick" data-delay="4">
+<h3>Quick Notes</h3>
+<p>Remember to buy milk, eggs, and bread from the store. Also, don’t forget to call mom.</p>
+</div>
+</div>
+</section>
+<!-- Organize -->
+<section class="chapter" id="organize">
+<h2 class="section-heading">Organize Your Data in One Place</h2>
+<p class="chapter-desc">Effortlessly manage all your information with a centralized system that keeps your data organized, accessible, and secure.</p>
+<div class="panel observe-panel">
+<div class="panel-glow"></div>
+<div class="panel-title">Organize Your Data</div>
+<div class="app-window">
+<div class="app-sidebar">
+<div class="new-note-chip">＋ New Note</div>
+<div class="sidebar-recent">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<rect height="18" rx="2" width="16" x="4" y="3"></rect>
+<line x1="8" x2="16" y1="8" y2="8"></line>
+<line x1="8" x2="16" y1="12" y2="12"></line>
+<line x1="8" x2="12" y1="16" y2="16"></line>
+</svg>
+                Recent
+              </div>
+<div class="sidebar-rows">
+<div class="sidebar-row">Meeting Notes</div>
+<div class="sidebar-row">Research</div>
+<div class="sidebar-row">Ideas</div>
+<div class="sidebar-row">Task List</div>
+<div class="sidebar-row">Quick Notes</div>
+<div class="sidebar-row">Personal Goals</div>
+<div class="sidebar-row">Design Team</div>
+<div class="sidebar-row">Work Chat</div>
+</div>
+</div>
+<div class="app-canvas">
+<div class="canvas-top-label">Recent</div>
+<div class="ai-hub-center">
+<div class="ai-hub-badge">
+<div class="ai-hub-disc">
+<svg aria-hidden="true" fill="currentColor" height="14" viewbox="0 0 24 24" width="14">
+<path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+</svg>
+</div>
+                  AI Hub
+                </div>
+<h4>All your data in one place</h4>
+<p>Upload files, take notes, and organize your thoughts</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Automate -->
+<section class="chapter" id="automate">
+<h2 class="section-heading">Automate Your Workflows</h2>
+<p class="chapter-desc">Save time and effort by automating repetitive tasks with our intelligent workflow system that adapts to your needs.</p>
+<div class="panel automate-panel observe-panel">
+<div class="panel-glow"></div>
+<div class="panel-title">Automate Your Workflows</div>
+<div class="automate-grid">
+<div class="automate-col left">
+<div class="data-card email" style="transition-delay: 0ms;"><span>Email</span><p>Important Meeting Tomorrow</p></div>
+<div class="data-card message" style="transition-delay: 80ms;"><span>Message</span><p>Hey, have you reviewed the latest design mockups?</p></div>
+<div class="data-card message" style="transition-delay: 160ms;"><span>Message</span><p>Please send me the updated project timeline.</p></div>
+<div class="data-card message" style="transition-delay: 240ms;"><span>Message</span><p>Can you share your thoughts on the new feature?</p></div>
+<div class="data-card message" style="transition-delay: 320ms;"><span>Message</span><p>Let’s schedule a meeting to discuss the next steps.</p></div>
+<div class="data-card message" style="transition-delay: 400ms;"><span>Message</span><p>I’ve attached the latest version of the report.</p></div>
+</div>
+<div class="automate-col right">
+<div class="data-card message" style="transition-delay: 0ms;"><span>Message</span><p>Could you please review the attached document?</p></div>
+<div class="data-card message" style="transition-delay: 80ms;"><span>Message</span><p>Let me know if you need any further information.</p></div>
+<div class="data-card message" style="transition-delay: 160ms;"><span>Message</span><p>Thanks for your help with the project!</p></div>
+<div class="data-card message" style="transition-delay: 240ms;"><span>Message</span><p>I’ll get back to you with an update soon.</p></div>
+<div class="data-card message" style="transition-delay: 320ms;"><span>Message</span><p>Looking forward to our collaboration!</p></div>
+<div class="data-card email" style="transition-delay: 400ms;"><span>Email</span><p>Project Update: New Features</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Connect -->
+<section class="chapter" id="connect">
+<h2 class="section-heading">Connect Your Data Seamlessly</h2>
+<p class="chapter-desc">Integrate your existing tools and platforms with ease, creating a unified ecosystem that streamlines your workflow.</p>
+<div class="panel observe-panel">
+<div class="panel-glow"></div>
+<div class="panel-title">Connect Your Data</div>
+<div class="app-window">
+<div class="app-sidebar">
+<div class="new-note-chip">＋ New Note</div>
+<div class="sidebar-recent">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<rect height="18" rx="2" width="16" x="4" y="3"></rect>
+<line x1="8" x2="16" y1="8" y2="8"></line>
+<line x1="8" x2="16" y1="12" y2="12"></line>
+<line x1="8" x2="12" y1="16" y2="16"></line>
+</svg>
+                Recent
+              </div>
+<div class="sidebar-rows">
+<div class="sidebar-row">Meeting Notes</div>
+<div class="sidebar-row">Research</div>
+<div class="sidebar-row">Ideas</div>
+<div class="sidebar-row">Task List</div>
+<div class="sidebar-row">Quick Notes</div>
+<div class="sidebar-row">Personal Goals</div>
+<div class="sidebar-row">Design Team</div>
+<div class="sidebar-row">Work Chat</div>
+</div>
+</div>
+<div class="app-canvas" style="padding: 10px 0 18px;">
+<div class="connect-tabs">
+<div class="connect-tab active">Chat</div>
+<div class="connect-tab">Emails</div>
+<div class="connect-tab">Files</div>
+<div class="connect-tab">Web Clipper</div>
+</div>
+<div class="connect-thread">
+<div class="thread-bubble" style="transition-delay: 250ms;">Hey team, let’s discuss the new project ideas we have for next quarter.</div>
+<div class="thread-bubble right" style="transition-delay: 370ms;">Sure, I’ll bring some concepts for a mobile app targeting local businesses.</div>
+<div class="thread-bubble" style="transition-delay: 490ms;">Sounds great! Let’s also talk about possible features and the target audience.</div>
+<div class="thread-bubble" style="transition-delay: 610ms;">That’s a good point. We should consider integration with local business databases as well.</div>
+<div class="thread-bubble" style="transition-delay: 730ms;">Agreed. Let’s prepare a detailed plan and present it in our next meeting.</div>
+</div>
+<div class="composer">
+<span>Add a message...</span>
+<div class="composer-icons">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<rect height="11" rx="3" width="6" x="9" y="2"></rect>
+<path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+<line x1="12" x2="12" y1="18" y2="22"></line>
+</svg>
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<circle cx="12" cy="12" r="9"></circle>
+<line x1="9" x2="9.01" y1="10" y2="10"></line>
+<line x1="15" x2="15.01" y1="10" y2="10"></line>
+<path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+</svg>
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<path d="M21.44 11.05l-8.49 8.49a5 5 0 0 1-7.07-7.07l8.49-8.49a3 3 0 0 1 4.24 4.24l-8.49 8.49a1 1 0 0 1-1.41-1.41l7.78-7.78"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Assistant -->
+<section class="chapter" id="assistant">
+<h2 class="section-heading">Your Personal AI Assistant</h2>
+<p class="chapter-desc">Unlock the power of AI with instant answers, smart suggestions, and automated tasks that enhance your productivity.</p>
+<div class="panel observe-panel">
+<div class="panel-glow"></div>
+<div class="panel-title">AI Assistant</div>
+<div class="assistant-card">
+<div class="assistant-header">
+<h3>AI Assistant</h3>
+<span>AI</span>
+</div>
+<div class="assistant-exchange">
+<div class="assistant-q">How can I improve my team’s productivity?</div>
+<div class="assistant-a">
+                Here are some steps to improve your team’s productivity:
+                <ol>
+<li>Set clear goals and expectations</li>
+<li>Encourage open communication</li>
+<li>Provide regular feedback</li>
+<li>Offer training and development opportunities</li>
+<li>Recognize and reward achievements</li>
+</ol>
+</div>
+</div>
+<div class="composer">
+<span>Ask a question...</span>
+<div class="composer-icons">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<rect height="11" rx="3" width="6" x="9" y="2"></rect>
+<path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+<line x1="12" x2="12" y1="18" y2="22"></line>
+</svg>
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<circle cx="12" cy="12" r="9"></circle>
+<line x1="9" x2="9.01" y1="10" y2="10"></line>
+<line x1="15" x2="15.01" y1="10" y2="10"></line>
+<path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+</svg>
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<path d="M21.44 11.05l-8.49 8.49a5 5 0 0 1-7.07-7.07l8.49-8.49a3 3 0 0 1 4.24 4.24l-8.49 8.49a1 1 0 0 1-1.41-1.41l7.78-7.78"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features -->
+<section class="features-section" id="features">
+<h2 class="section-heading">Features</h2>
+<div class="features-grid" id="features-grid">
+<div class="feature-card" style="transition-delay: 0ms;">
+<h3>Easy Note Taking</h3>
+<p>Take notes quickly and effortlessly with our intuitive interface and powerful features.</p>
+</div>
+<div class="feature-card" style="transition-delay: 60ms;">
+<h3>AI-Powered Enhancements</h3>
+<p>Enhance your notes with AI-powered suggestions, summaries, and more.</p>
+</div>
+<div class="feature-card" style="transition-delay: 120ms;">
+<h3>Seamless Sync</h3>
+<p>Access your notes across all your devices with real-time syncing and offline access.</p>
+</div>
+<div class="feature-card" style="transition-delay: 180ms;">
+<h3>Secure Collaboration</h3>
+<p>Collaborate with team members securely, with granular permission controls and real-time editing.</p>
+</div>
+<div class="feature-card" style="transition-delay: 240ms;">
+<h3>Smart Search</h3>
+<p>Find what you need instantly with our advanced search and filtering capabilities.</p>
+</div>
+<div class="feature-card" style="transition-delay: 300ms;">
+<h3>Customizable Templates</h3>
+<p>Create and use customizable templates for different note-taking scenarios and workflows.</p>
+</div>
+<div class="feature-card full" style="transition-delay: 360ms;">
+<h3>and many more</h3>
+<p>Discover even more powerful features designed to enhance your note-taking experience and boost your productivity.</p>
+</div>
+</div>
+<div class="beta-card">
+<div class="beta-halo"></div>
+<h3>Try a note</h3>
+<p>Capture an idea in your personal scratchpad.</p>
+<a class="btn-dark" href="#quick-note">Try a note</a>
+</div>
+</section>
+</div>
+<!-- Testimonials -->
+<!-- Get Started -->
+<div class="container">
+<section class="start-card" id="get-started">
+<div class="start-bloom-left"></div>
+<div class="start-bloom-right"></div>
+<div class="start-inner">
+<h2 class="section-heading">Get started</h2>
+<p>Take control of your data, automate your workflows, and unlock the power of AI with our comprehensive solution.</p>
+<a class="btn-dark" href="#quick-note">Try a note</a>
+</div>
+</section>
+</div>
+</main>
+<footer class="footer">
+<div class="footer-top">
+<div>
+<div class="newsletter-title">Quick capture</div>
+<form class="newsletter-form" data-capture="">
+<input aria-label="A thought to keep" placeholder="A thought to keep" required="" type="text"/>
+<button type="submit">Capture</button>
+</form>
+</div>
+<div class="social-row">
+<a aria-label="Back to top" class="social-btn" href="#top">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<line x1="7" x2="17" y1="17" y2="7"></line>
+<polyline points="7 7 17 7 17 17"></polyline>
+</svg>
+</a>
+</div>
+</div>
+<div class="footer-divider">
+<div>
+<a class="logo" href="#top">
+<svg aria-hidden="true" class="logo-mark" viewbox="0 0 24 24">
+<circle cx="12" cy="12" fill="#111111" r="10"></circle>
+<circle cx="12" cy="12" fill="#ffffff" r="3"></circle>
+</svg>
+          notes.ai
+        </a>
+</div>
+<div class="footer-col">
+<h4>Product</h4>
+<a href="#top">Home</a>
+<a href="#features">Features</a>
+<a href="#assistant">Assistant</a>
+<a href="#quick-note">Try a note</a>
+</div>
+</div>
+</footer>
+<!-- Iteration Switcher -->
+<nav aria-label="Design iterations" class="iteration-switcher">
+<a aria-label="Design 1 — Chat notes" class="" href="/1" title="Design 1 — Chat notes">1</a>
+<a aria-label="Design 2 — Connected workspace" class="" href="/2" title="Design 2 — Connected workspace">2</a>
+<a aria-current="page" aria-label="Design 3 — AI notebook" class="active" href="/3" title="Design 3 — AI notebook">3</a>
+<a aria-label="Design 4 — Knowledge graph" class="" href="/4" title="Design 4 — Knowledge graph">4</a>
+<a aria-label="Design 5 — Personal notebook" class="" href="/5" title="Design 5 — Personal notebook">5</a>
+</nav>
+<script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Hero diamond assembly
+      const diamond = document.getElementById('diamond-scene');
+      if (diamond) {
+        if (reducedMotion) {
+          diamond.classList.add('assembled');
+        } else {
+          const cards = diamond.querySelectorAll('[data-delay]');
+          cards.forEach((el) => {
+            const delay = parseInt(el.getAttribute('data-delay') || '0', 10) * 90;
+            el.style.transitionDelay = delay + 'ms';
+          });
+          setTimeout(() => {
+            diamond.classList.add('assembled');
+          }, 200);
+        }
+      }
+
+      // Scroll reveals
+      const observeTargets = document.querySelectorAll('.observe-panel, #features-grid');
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        observeTargets.forEach((el) => io.observe(el));
+      } else {
+        observeTargets.forEach((el) => el.classList.add('in-view'));
+      }
+
+    })();
+  </script>
+<dialog aria-labelledby="note-label" id="quick-note"><form method="dialog"><label for="note-text" id="note-label">Quick note</label><textarea id="note-text" placeholder="What’s on your mind?"></textarea><div class="note-actions"><span role="status">Your scratchpad in this browser.</span><button type="submit">Done</button></div></form></dialog><script src="/designs/quick-note.js"></script></body>
+</html>
+

@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoize — Your new second brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg-page: #ffffff;
+    --bg-sky: #9bc5f3;
+    --bg-faq: #f5f7fa;
+    --bg-newsletter: #f7f8fc;
+    --ink: #111111;
+    --ink-white: #ffffff;
+    --ink-muted: #888888;
+    --ink-hint: #999999;
+    --ink-glyph: #aaaaaa;
+    --ink-placeholder: #bbbbbb;
+    --ink-filter: #dddddd;
+    --ink-keycap: #444444;
+    --line-nav: #f4f4f4;
+    --line-window: #eeeeee;
+    --line-plugin: #e5e5e5;
+    --line-mini: #f1f1f3;
+    --line-popover: #e8e8e8;
+    --app-chrome: #fafafa;
+    --app-editor: #fcfcfc;
+    --app-rule: #e9edf1;
+    --app-active: #f5f5f5;
+    --app-chip-selected: #f1f1f1;
+    --app-chip: #f2f2f2;
+    --accent-ai: #2583ef;
+    --accent-capture: #2686ef;
+    --accent-hl-bg: #e8f1ff;
+    --accent-hl-ink: #2875ac;
+    --accent-check: #1683d6;
+    --accent-orb: #508ba8;
+    --mm-ray: #89b8ef;
+    --mm-orbit: #92b8e8;
+    --mm-node-border: #92b9e9;
+    --mm-node-bg: #fbfdff;
+    --compare-done-bg: #f3f8fc;
+    --compare-done-rule: #d8e5eb;
+    --shadow-window: 0 15px 30px rgba(187, 187, 187, 0.13);
+    --shadow-mini: 0 10px 20px rgba(187, 187, 187, 0.07);
+    --shadow-disc: 0 8px 20px rgba(187, 187, 187, 0.20);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg-page);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Logo M */
+  .logo-m {
+    display: inline-flex;
+    align-items: center;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -1px;
+    position: relative;
+  }
+  .logo-m svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Pill Buttons */
+  .btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    white-space: nowrap;
+  }
+
+  .btn-pill:active {
+    transform: scale(0.98);
+  }
+
+  .btn-dark {
+    background: var(--ink);
+    color: var(--ink-white);
+  }
+
+  .btn-dark:hover {
+    background: #2b2b2b;
+  }
+
+  .btn-light {
+    background: var(--bg-page);
+    color: var(--ink);
+    border: 1px solid var(--line-plugin);
+  }
+
+  .btn-light:hover {
+    border-color: var(--ink);
+  }
+
+  /* AI Chip */
+  .ai-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-ai);
+    color: var(--ink-white);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1;
+    padding: 5px 10px;
+    border-radius: 0;
+    vertical-align: middle;
+    letter-spacing: 0;
+  }
+
+  .ai-chip--sm {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
+  /* Hero & Navigation */
+  .hero-wrap {
+    position: relative;
+    width: 100%;
+    height: 1050px;
+    background: var(--bg-sky);
+    overflow: visible;
+  }
+
+  .hero-sky-viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-sky-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transform: scale(1.05);
+    will-change: transform;
+    animation: skySettle 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes skySettle {
+    from { transform: scale(1.05); }
+    to { transform: scale(1); }
+  }
+
+  .hero-mist {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 250px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 55%, #ffffff 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Navigation */
+  .nav {
+    position: relative;
+    z-index: 10;
+    height: 80px;
+    border-bottom: 1px solid var(--line-nav);
+  }
+
+  .nav-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 8px;
+    width: 100%;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .get-started-disc {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--ink-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-disc);
+    transform: translateY(-5px);
+    transition: background-color 150ms ease;
+  }
+
+  .get-started-disc svg {
+    width: 28px;
+    height: 28px;
+    transition: transform 180ms ease;
+  }
+
+  .get-started-disc:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* Hero Content */
+  .hero-content {
+    position: relative;
+    z-index: 5;
+    padding-top: 100px; /* 180px from hero top minus 80px nav */
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 80px;
+    line-height: 78px;
+    font-weight: 300;
+    letter-spacing: -3px;
+    color: var(--ink);
+  }
+
+  .hero-line-wrap {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 4px;
+  }
+
+  .hero-line {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: lineUncover 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-line--2 {
+    animation-delay: 120ms;
+  }
+
+  @keyframes lineUncover {
+    from { transform: translateY(105%); }
+    to { transform: translateY(0); }
+  }
+
+  .hero-ai-chip {
+    margin-left: 12px;
+    opacity: 0;
+    animation: fadeIn 400ms ease 320ms forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .hero-lead {
+    margin: 35px auto 0;
+    max-width: 600px;
+    font-size: 20px;
+    line-height: 30px;
+    font-weight: 300;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 400ms forwards;
+  }
+
+  .hero-buttons {
+    margin-top: 30px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 400ms forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero App Window */
+  .hero-window-wrap {
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    max-width: 1400px;
+    margin: 72px auto 0;
+    padding: 0 20px;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: windowRise 900ms cubic-bezier(0.22, 1, 0.36, 1) 500ms forwards;
+  }
+
+  @keyframes windowRise {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* App Window Component */
+  .app-window {
+    background: var(--bg-page);
+    border: 1px solid var(--line-window);
+    border-radius: 12px;
+    box-shadow: var(--shadow-window);
+    overflow: hidden;
+    text-align: left;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-window--large {
+    min-height: 690px;
+  }
+
+  .app-toolbar {
+    height: 44px;
+    background: var(--app-chrome);
+    border-bottom: 1px solid var(--line-window);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .app-toolbar-left,
+  .app-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .app-toolbar-center {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .glyph {
+    width: 16px;
+    height: 16px;
+    color: var(--ink-glyph);
+    flex-shrink: 0;
+  }
+
+  .avatar-disc {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .app-body {
+    display: flex;
+    flex: 1;
+  }
+
+  .app-sidebar {
+    width: 24%;
+    background: var(--app-chrome);
+    padding: 35px 15px;
+    border-right: 1px solid var(--line-window);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sidebar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .sidebar-row--active {
+    background: var(--app-active);
+    font-weight: 500;
+  }
+
+  .app-editor {
+    width: 52%;
+    background: var(--app-editor);
+    padding: 60px 40px;
+    border-right: 1px solid var(--app-rule);
+    font-size: 14px;
+    line-height: 27px;
+    color: var(--ink);
+  }
+
+  .editor-heading {
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .editor-heading--spaced {
+    margin-top: 28px;
+  }
+
+  .editor-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .editor-check {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1.5px solid #cccccc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .editor-check--done {
+    background: var(--accent-check);
+    border-color: var(--accent-check);
+    color: #ffffff;
+  }
+
+  .editor-time {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .app-right {
+    width: 24%;
+    background: var(--app-chrome);
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .right-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .right-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+
+  .right-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .day-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .day-chip {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: var(--app-chip);
+    color: var(--ink);
+  }
+
+  .day-chip--selected {
+    background: var(--app-chip-selected);
+    font-weight: 500;
+  }
+
+  .right-row {
+    font-size: 13px;
+    padding: 8px 0;
+    color: var(--ink);
+  }
+
+  .right-row--bold {
+    font-weight: 700;
+  }
+
+  /* Everything in one place */
+  .section-everything {
+    margin-top: 390px; /* clears straddling hero window + 180px rhythm */
+    text-align: center;
+  }
+
+  .section-heading {
+    font-size: 60px;
+    line-height: 66px;
+    font-weight: 300;
+    letter-spacing: -3px;
+    color: var(--ink);
+  }
+
+  .section-lead {
+    margin: 30px auto 0;
+    max-width: 560px;
+    font-size: 20px;
+    line-height: 30px;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .section-buttons {
+    margin-top: 30px;
+  }
+
+  .everything-window {
+    margin-top: 80px;
+  }
+
+  /* Feature Windows */
+  .feature-windows {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+  }
+
+  .feature-window-slot {
+    position: relative;
+    width: 575px;
+    height: 390px;
+  }
+
+  .app-window--mini {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+  }
+
+  .app-window--mini .app-sidebar {
+    padding: 18px 10px;
+  }
+
+  .app-window--mini .sidebar-row {
+    font-size: 10px;
+    padding: 4px 6px;
+    gap: 6px;
+  }
+
+  .app-window--mini .app-editor {
+    padding: 24px 20px;
+    font-size: 11px;
+    line-height: 20px;
+  }
+
+  .app-window--mini .app-right {
+    padding: 16px 12px;
+  }
+
+  .app-window--mini .day-chip {
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+
+  /* Floating Capture */
+  .floating-capture {
+    position: absolute;
+    top: 180px;
+    right: -110px;
+    width: 285px;
+    height: 48px;
+    background: var(--accent-capture);
+    border-radius: 8px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow-window);
+    z-index: 4;
+    opacity: 0;
+    transform: translateX(16px);
+    transition: opacity 450ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .floating-capture.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .floating-capture-text {
+    font-size: 14px;
+    color: var(--ink-white);
+    font-weight: 300;
+  }
+
+  .capture-keycap {
+    position: absolute;
+    right: 0;
+    bottom: -45px;
+    background: var(--bg-page);
+    border: 1px solid var(--line-window);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-keycap);
+    box-shadow: var(--shadow-mini);
+    transition: transform 150ms ease;
+  }
+
+  .floating-capture.is-visible .capture-keycap {
+    animation: keycapDip 300ms ease 150ms;
+  }
+
+  @keyframes keycapDip {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(2px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Reminders Popover */
+  .reminders-popover {
+    position: absolute;
+    top: 115px;
+    left: -80px;
+    width: 230px;
+    height: 210px;
+    background: var(--bg-page);
+    border: 1px solid var(--line-popover);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow-window);
+    z-index: 4;
+    font-size: 13px;
+    line-height: 26px;
+    text-align: left;
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reminders-popover.is-visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .reminders-popover-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  /* Plugins */
+  .section-plugins {
+    margin-top: 250px;
+    text-align: left;
+  }
+
+  .plugins-lead {
+    margin-top: 35px;
+    max-width: 460px;
+    font-size: 18px;
+    line-height: 27px;
+    font-weight: 300;
+  }
+
+  .plugins-cta {
+    margin-top: 30px;
+  }
+
+  .plugin-list {
+    margin-top: 150px;
+  }
+
+  .plugin-row {
+    position: relative;
+    min-height: 430px;
+    padding-top: 80px;
+    margin-bottom: 150px;
+  }
+
+  .plugin-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .plugin-rule {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--line-plugin);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .plugin-row.is-visible .plugin-rule {
+    transform: scaleX(1);
+  }
+
+  .plugin-title {
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 300;
+    letter-spacing: -1.5px;
+    margin-bottom: 50px;
+  }
+
+  .plugin-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 100px;
+  }
+
+  .plugin-desc-col {
+    width: 33%;
+    flex-shrink: 0;
+  }
+
+  .plugin-desc {
+    max-width: 310px;
+    font-size: 18px;
+    line-height: 27px;
+    font-weight: 300;
+  }
+
+  .plugin-card-col {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .mini-card {
+    width: 575px;
+    height: 317px;
+    background: var(--bg-page);
+    border: 1px solid var(--line-mini);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: var(--shadow-mini);
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms ease 150ms, transform 500ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+  }
+
+  .plugin-row.is-visible .mini-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mini-tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--line-window);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+  }
+
+  .mini-tab {
+    font-weight: 500;
+    color: var(--ink-muted);
+    position: relative;
+  }
+
+  .mini-tab--active {
+    color: var(--ink);
+  }
+
+  .mini-tab--active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -11px;
+    height: 2px;
+    background: #e9ecef;
+  }
+
+  .plugin-tile-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .plugin-tile {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .mini-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-window);
+  }
+
+  .mini-row:last-child {
+    border-bottom: none;
+  }
+
+  .mini-muted {
+    color: var(--ink-muted);
+  }
+
+  .mini-filter-val {
+    color: var(--ink-filter);
+  }
+
+  .mini-toggle {
+    width: 32px;
+    height: 18px;
+    border-radius: 20px;
+    background: #e5e5e5;
+    position: relative;
+  }
+
+  .mini-toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+
+  /* Splits: Mind Maps & Search */
+  .section-split {
+    margin-top: 150px;
+    display: flex;
+    align-items: center;
+    gap: 100px;
+  }
+
+  .split-left-45 {
+    width: 45%;
+    flex-shrink: 0;
+  }
+
+  .split-right-55 {
+    flex: 1;
+  }
+
+  .split-heading {
+    font-size: 44px;
+    line-height: 1.15;
+    font-weight: 300;
+    letter-spacing: -2px;
+  }
+
+  .split-body {
+    margin-top: 30px;
+    max-width: 360px;
+    font-size: 18px;
+    line-height: 27px;
+    font-weight: 300;
+  }
+
+  .split-buttons {
+    margin-top: 30px;
+  }
+
+  /* Mind Map Diagram */
+  .mindmap-box {
+    position: relative;
+    height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mindmap-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .mm-orbit {
+    stroke-dasharray: 950;
+    stroke-dashoffset: 950;
+    transition: stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mindmap-box.is-visible .mm-orbit {
+    stroke-dashoffset: 0;
+  }
+
+  .mm-node {
+    position: absolute;
+    background: var(--mm-node-bg);
+    border: 1px solid var(--mm-node-border);
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 12px;
+    color: var(--accent-orb);
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 400ms ease, transform 400ms ease;
+  }
+
+  .mindmap-box.is-visible .mm-node--1 { opacity: 1; transform: scale(1); transition-delay: 400ms; }
+  .mindmap-box.is-visible .mm-node--2 { opacity: 1; transform: scale(1); transition-delay: 500ms; }
+  .mindmap-box.is-visible .mm-node--3 { opacity: 1; transform: scale(1); transition-delay: 600ms; }
+
+  .mm-node--1 { top: 90px; right: 55px; }
+  .mm-node--2 { bottom: 95px; left: 45px; }
+  .mm-node--3 { top: 230px; right: 20px; }
+
+  /* Search Panel */
+  .search-panel {
+    width: 350px;
+    height: 345px;
+    background: var(--bg-page);
+    border: 1px solid var(--line-window);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow-window);
+    margin-left: auto;
+  }
+
+  .search-field {
+    background: var(--bg-faq);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .search-results {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .search-result-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .search-result-snippet {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .search-hl {
+    position: relative;
+    display: inline-block;
+    color: var(--accent-hl-ink);
+    padding: 0 3px;
+    border-radius: 3px;
+    z-index: 1;
+  }
+
+  .search-hl::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent-hl-bg);
+    border-radius: 3px;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+  }
+
+  .search-panel.is-visible .search-hl--1::before { transform: scaleX(1); transition-delay: 200ms; }
+  .search-panel.is-visible .search-hl--2::before { transform: scaleX(1); transition-delay: 320ms; }
+  .search-panel.is-visible .search-hl--3::before { transform: scaleX(1); transition-delay: 440ms; }
+
+  /* Compare */
+  .section-compare {
+    margin-top: 100px;
+    text-align: center;
+  }
+
+  .compare-note {
+    margin-top: 30px;
+    font-size: 20px;
+    font-weight: 300;
+  }
+
+  .compare-table {
+    width: 100%;
+    margin-top: 80px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 19px;
+    line-height: 28px;
+    font-weight: 300;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 18px 25px;
+    border-bottom: 1px solid var(--line-window);
+  }
+
+  .compare-table th {
+    font-weight: 400;
+    text-align: center;
+    padding-bottom: 28px;
+  }
+
+  .compare-table th:first-child {
+    text-align: left;
+  }
+
+  .compare-header-brand {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .compare-disc {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .compare-disc--memoize {
+    background: var(--ink);
+    color: var(--ink-white);
+  }
+
+  .compare-disc--notion {
+    background: #f1f1f1;
+    color: var(--ink);
+  }
+
+  .compare-row--done {
+    background: var(--compare-done-bg);
+  }
+
+  .compare-row--done td {
+    border-bottom-color: var(--compare-done-rule);
+  }
+
+  .compare-cell-center {
+    text-align: center;
+  }
+
+  .check-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
+
+  /* FAQ */
+  .section-faq {
+    margin-top: 140px;
+    background: var(--bg-faq);
+    border-radius: 10px;
+    padding: 100px 10%;
+  }
+
+  .faq-title {
+    font-size: 40px;
+    font-weight: 300;
+    letter-spacing: -2px;
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .faq-row {
+    border-top: 1px solid var(--line-window);
+  }
+
+  .faq-trigger {
+    width: 100%;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    color: var(--ink);
+  }
+
+  .faq-plus {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 200ms ease;
+  }
+
+  .faq-row.is-open .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 260ms ease;
+    padding: 0 40px;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--ink-muted);
+  }
+
+  .faq-row.is-open .faq-answer {
+    max-height: 140px;
+    padding-bottom: 28px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 130px;
+    padding-bottom: 30px;
+  }
+
+  .newsletter-card {
+    background: var(--bg-newsletter);
+    border-radius: 18px;
+    padding: 40px;
+  }
+
+  .newsletter-title {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -1px;
+  }
+
+  .newsletter-sub {
+    margin-top: 15px;
+    font-size: 18px;
+    color: var(--ink-muted);
+    font-weight: 300;
+  }
+
+  .newsletter-form {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--bg-page);
+    border-radius: 30px;
+    padding: 6px 6px 6px 24px;
+    max-width: 520px;
+  }
+
+  .newsletter-input {
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--ink);
+    flex: 1;
+    background: transparent;
+  }
+
+  .newsletter-input::placeholder {
+    color: var(--ink-placeholder);
+  }
+
+  .footer-grid {
+    margin-top: 200px;
+    display: grid;
+    grid-template-columns: 1.2fr repeat(5, 1fr);
+    gap: 35px;
+    align-items: start;
+  }
+
+  .footer-col-title {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 25px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--ink-muted);
+  }
+
+  .footer-links a:hover {
+    color: var(--ink);
+  }
+
+  .theme-discs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .theme-disc {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .theme-disc--light {
+    background: #f8f8f8;
+    color: #ffffff;
+  }
+
+  .theme-disc--dark {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .theme-disc--system {
+    background: linear-gradient(135deg, #2583ef, #7c3aed);
+    color: #ffffff;
+  }
+
+  .footer-wordmark {
+    margin-top: 180px;
+    font-size: 40px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    color: var(--ink);
+  }
+
+  .footer-bottom {
+    margin-top: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .footer-made {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .container {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+    .hero-window-wrap {
+      padding: 0 40px;
+    }
+    .mini-card {
+      width: 100%;
+    }
+    .floating-capture {
+      right: 16px;
+    }
+    .reminders-popover {
+      left: 16px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .container {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .nav-links {
+      display: none;
+    }
+    .get-started-disc {
+      width: 40px;
+      height: 40px;
+      transform: none;
+    }
+    .hero-wrap {
+      height: 850px;
+    }
+    .hero-title {
+      font-size: 55px;
+      line-height: 56px;
+      letter-spacing: -2px;
+    }
+    .hero-lead {
+      font-size: 17px;
+      line-height: 26px;
+    }
+    .section-heading {
+      font-size: 42px;
+      line-height: 48px;
+      letter-spacing: -2px;
+    }
+    .app-sidebar,
+    .app-right {
+      display: none;
+    }
+    .app-editor {
+      width: 100%;
+      border-right: none;
+    }
+    .feature-windows {
+      flex-direction: column;
+      align-items: center;
+    }
+    .feature-window-slot {
+      width: 100%;
+      height: 420px;
+    }
+    .plugin-grid,
+    .section-split {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .plugin-desc-col,
+    .split-left-45,
+    .split-right-55 {
+      width: 100%;
+    }
+    .search-panel {
+      margin-left: 0;
+      width: 100%;
+    }
+    .compare-table {
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 12px 10px;
+    }
+    .faq-trigger {
+      font-size: 20px;
+      padding: 24px 16px;
+    }
+    .footer-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .footer-wordmark {
+      font-size: 30px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition-duration: 150ms !important;
+    }
+    .hero-sky-img,
+    .hero-line,
+    .hero-ai-chip,
+    .hero-lead,
+    .hero-buttons,
+    .hero-window-wrap,
+    .floating-capture,
+    .reminders-popover,
+    .mini-card,
+    .mm-node {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .plugin-rule,
+    .search-hl::before {
+      transform: scaleX(1) !important;
+    }
+    .mm-orbit {
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero-wrap">
+    <div class="hero-sky-viewport">
+      <img
+        class="hero-sky-img"
+        id="heroSky"
+        data-img="0"
+        src="https://images.tryjuice.ai/assets/gen_BcZek4ayvPd4T06rxa3HeQCK/0.jpg"
+        alt="illustration: wide dreamy soft blue sky with blurred sunlit cloud banks dissolving into white mist"
+      >
+    </div>
+    <div class="hero-mist"></div>
+
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a href="#" class="logo-m" aria-label="Memoize home">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <text x="2" y="23" font-family="Inter, sans-serif" font-size="27" font-weight="700" fill="#111111">m</text>
+            <circle cx="22" cy="5" r="2.2" fill="#111111" />
+          </svg>
+        </a>
+
+        <div class="nav-links">
+          <a href="#compare" class="nav-link">Pricing</a>
+          <a href="#plugins" class="nav-link">Plugins</a>
+          <a href="#faq" class="nav-link">About</a>
+          <a href="#footer" class="nav-link">Twitter</a>
+        </div>
+
+        <div class="nav-right">
+          <a href="#" class="nav-link">Login</a>
+          <a href="#" class="nav-link">Download</a>
+          <a href="#everything" class="get-started-disc" aria-label="Get started">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container hero-content">
+      <h1 class="hero-title">
+        <span class="hero-line-wrap"><span class="hero-line">Your new</span></span>
+        <span class="hero-line-wrap">
+          <span class="hero-line hero-line--2">second brain</span><span class="ai-chip hero-ai-chip">AI</span>
+        </span>
+      </h1>
+      <p class="hero-lead">Meet Memoize — a note-taking app that gives you peace of mind.</p>
+      <div class="btn-group hero-buttons">
+        <a href="#" class="btn-pill btn-dark">Try for free</a>
+        <a href="#" class="btn-pill btn-light">Download</a>
+      </div>
+    </div>
+
+    <!-- HERO APP WINDOW -->
+    <div class="hero-window-wrap">
+      <div class="app-window">
+        <div class="app-toolbar">
+          <div class="app-toolbar-left">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="ai-chip ai-chip--sm">AI</span>
+          </div>
+          <div class="app-toolbar-center">
+            <span>Home</span>
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="app-toolbar-right">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span class="avatar-disc"></span>
+          </div>
+        </div>
+        <div class="app-body">
+          <aside class="app-sidebar">
+            <div class="sidebar-row sidebar-row--active">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/></svg>
+              Today
+            </div>
+            <div class="sidebar-row">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+              Inbox
+            </div>
+            <div class="sidebar-row">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Search
+            </div>
+            <div class="sidebar-row">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Favorites
+            </div>
+            <div class="sidebar-row">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Reminders
+            </div>
+            <div class="sidebar-row">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+              Templates
+            </div>
+            <div class="sidebar-row">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Calendar
+            </div>
+            <div class="sidebar-row">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+              Plugins
+            </div>
+          </aside>
+          <main class="app-editor">
+            <div class="editor-heading">Today</div>
+            <div class="editor-line">
+              <span class="editor-check editor-check--done">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span><span class="editor-time">09:30</span> Standup Meeting</span>
+            </div>
+            <div class="editor-line"><span class="editor-check"></span><span><span class="editor-time">10:00</span> Review PRs</span></div>
+            <div class="editor-line"><span class="editor-check"></span><span>Remember to update the design system docs</span></div>
+            <div class="editor-line"><span class="editor-check"></span><span>Email Sarah about the launch timeline</span></div>
+            <div class="editor-line"><span class="editor-check"></span><span>Pickup dry cleaning</span></div>
+            <div class="editor-line"><span class="editor-check"></span><span>Groceries: eggs, milk, bread, coffee</span></div>
+          </main>
+          <aside class="app-right">
+            <div class="right-header">
+              <span>Today</span>
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <div class="right-controls">
+              <span class="right-control">
+                <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                Add Filter
+              </span>
+              <span class="right-control">
+                <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+                Sort
+              </span>
+            </div>
+            <div class="day-chips">
+              <span class="day-chip day-chip--selected">Today</span>
+              <span class="day-chip">Tomorrow</span>
+              <span class="day-chip">This Week</span>
+              <span class="day-chip">Monday</span>
+              <span class="day-chip">Tuesday</span>
+              <span class="day-chip">Wednesday</span>
+              <span class="day-chip">Thursday</span>
+              <span class="day-chip">Friday</span>
+              <span class="day-chip">Saturday</span>
+              <span class="day-chip">Sunday</span>
+            </div>
+            <div class="right-row right-row--bold">No time set</div>
+            <div class="right-row">Archive</div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- EVERYTHING IN ONE PLACE -->
+  <section id="everything" class="container section-everything">
+    <h2 class="section-heading">Everything in one place</h2>
+    <p class="section-lead">Memoize is a note-taking app that helps you keep track of tasks, ideas, and information.</p>
+    <div class="btn-group section-buttons">
+      <a href="#" class="btn-pill btn-dark">Try for free</a>
+      <a href="#" class="btn-pill btn-light">Download</a>
+    </div>
+
+    <div class="app-window app-window--large everything-window">
+      <div class="app-toolbar">
+        <div class="app-toolbar-left">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="ai-chip ai-chip--sm">AI</span>
+        </div>
+        <div class="app-toolbar-center">
+          <span>Home</span>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="app-toolbar-right">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/></svg>
+          <span class="avatar-disc"></span>
+        </div>
+      </div>
+      <div class="app-body">
+        <aside class="app-sidebar">
+          <div class="sidebar-row sidebar-row--active">Today</div>
+          <div class="sidebar-row">Inbox</div>
+          <div class="sidebar-row">Search</div>
+          <div class="sidebar-row">Favorites</div>
+          <div class="sidebar-row">Reminders</div>
+          <div class="sidebar-row">Templates</div>
+          <div class="sidebar-row">Calendar</div>
+          <div class="sidebar-row">Plugins</div>
+        </aside>
+        <main class="app-editor">
+          <div class="editor-heading">Today</div>
+          <div class="editor-line">
+            <span class="editor-check editor-check--done">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span><span class="editor-time">09:30</span> Standup Meeting</span>
+          </div>
+          <div class="editor-line"><span class="editor-check"></span><span><span class="editor-time">10:00</span> Review PRs</span></div>
+          <div class="editor-line"><span class="editor-check"></span><span>Remember to update the design system docs</span></div>
+          <div class="editor-line"><span class="editor-check"></span><span>Email Sarah about the launch timeline</span></div>
+          <div class="editor-line"><span class="editor-check"></span><span>Pickup dry cleaning</span></div>
+          <div class="editor-line"><span class="editor-check"></span><span>Groceries: eggs, milk, bread, coffee</span></div>
+
+          <div class="editor-heading editor-heading--spaced">Ideas</div>
+          <div class="editor-line">Prototype a command palette for quick navigation</div>
+          <div class="editor-line">Try out the new AI summaries feature</div>
+          <div class="editor-line">Update onboarding flow with fewer steps</div>
+          <div class="editor-line">Read about incremental sync architectures</div>
+          <div class="editor-line">Sketch out the plugins API</div>
+          <div class="editor-line">Look into local-first storage options</div>
+        </main>
+        <aside class="app-right">
+          <div class="right-header"><span>Today</span><span>+</span></div>
+          <div class="right-controls"><span>Add Filter</span><span>Sort</span></div>
+          <div class="day-chips">
+            <span class="day-chip day-chip--selected">Today</span>
+            <span class="day-chip">Tomorrow</span>
+            <span class="day-chip">This Week</span>
+            <span class="day-chip">Monday</span>
+            <span class="day-chip">Tuesday</span>
+            <span class="day-chip">Wednesday</span>
+            <span class="day-chip">Thursday</span>
+            <span class="day-chip">Friday</span>
+            <span class="day-chip">Saturday</span>
+            <span class="day-chip">Sunday</span>
+          </div>
+          <div class="right-row right-row--bold">No time set</div>
+          <div class="right-row">Archive</div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- FEATURE WINDOWS -->
+    <div class="feature-windows">
+      <div class="feature-window-slot">
+        <div class="app-window app-window--mini">
+          <div class="app-toolbar">
+            <div class="app-toolbar-left"><span class="ai-chip ai-chip--sm">AI</span></div>
+            <div class="app-toolbar-center">Home</div>
+            <div class="app-toolbar-right"><span class="avatar-disc"></span></div>
+          </div>
+          <div class="app-body">
+            <aside class="app-sidebar">
+              <div class="sidebar-row sidebar-row--active">Today</div>
+              <div class="sidebar-row">Inbox</div>
+              <div class="sidebar-row">Search</div>
+              <div class="sidebar-row">Favorites</div>
+            </aside>
+            <main class="app-editor">
+              <div class="editor-heading">Today</div>
+              <div class="editor-line">09:30 Standup Meeting</div>
+              <div class="editor-line">10:00 Review PRs</div>
+              <div class="editor-line">Remember to update the design system docs</div>
+              <div class="editor-line">Email Sarah about the launch timeline</div>
+              <div class="editor-line">Pickup dry cleaning</div>
+              <div class="editor-line">Groceries: eggs, milk, bread, coffee</div>
+            </main>
+            <aside class="app-right">
+              <div class="day-chips">
+                <span class="day-chip day-chip--selected">Today</span>
+                <span class="day-chip">Tomorrow</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <div class="floating-capture" data-reveal>
+          <span class="floating-capture-text">Capture a thought...</span>
+          <span class="capture-keycap">⌘ K</span>
+        </div>
+      </div>
+
+      <div class="feature-window-slot">
+        <div class="app-window app-window--mini">
+          <div class="app-toolbar">
+            <div class="app-toolbar-left"><span class="ai-chip ai-chip--sm">AI</span></div>
+            <div class="app-toolbar-center">Home</div>
+            <div class="app-toolbar-right"><span class="avatar-disc"></span></div>
+          </div>
+          <div class="app-body">
+            <aside class="app-sidebar">
+              <div class="sidebar-row sidebar-row--active">Today</div>
+              <div class="sidebar-row">Inbox</div>
+              <div class="sidebar-row">Search</div>
+              <div class="sidebar-row">Favorites</div>
+            </aside>
+            <main class="app-editor">
+              <div class="editor-heading">Today</div>
+              <div class="editor-line">09:30 Standup Meeting</div>
+              <div class="editor-line">10:00 Review PRs</div>
+              <div class="editor-line">Remember to update the design system docs</div>
+              <div class="editor-line">Email Sarah about the launch timeline</div>
+            </main>
+            <aside class="app-right">
+              <div class="day-chips">
+                <span class="day-chip day-chip--selected">Today</span>
+                <span class="day-chip">Tomorrow</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <div class="reminders-popover" data-reveal>
+          <div class="reminders-popover-title">Today</div>
+          <div>Standup Meeting</div>
+          <div>Review PRs</div>
+          <div>Email Sarah</div>
+          <div>Pickup dry cleaning</div>
+          <div>Groceries run</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLUGINS -->
+  <section id="plugins" class="container section-plugins">
+    <h2 class="section-heading">Plugins</h2>
+    <p class="plugins-lead">Memoize has plugins that connect your notes with your other favorite apps including Cal.com, Google Calendar, Todoist, and Notion.</p>
+    <div class="plugins-cta">
+      <a href="#" class="btn-pill btn-dark">Explore plugins</a>
+    </div>
+
+    <div class="plugin-list">
+      <!-- Cal.com -->
+      <article class="plugin-row" data-reveal>
+        <div class="plugin-rule"></div>
+        <h3 class="plugin-title">Cal.com</h3>
+        <div class="plugin-grid">
+          <div class="plugin-desc-col">
+            <p class="plugin-desc">Schedule meetings directly from Memoize, with no context switching.</p>
+          </div>
+          <div class="plugin-card-col">
+            <div class="mini-card">
+              <div class="mini-tabs">
+                <span class="mini-tab mini-tab--active">Calendar</span>
+                <span class="mini-tab">Meetings</span>
+              </div>
+              <div class="plugin-tile-row">
+                <span class="plugin-tile" style="background:#171717;">31</span>
+                <strong>Wednesday, January 31st, 2024</strong>
+              </div>
+              <div class="mini-row">
+                <div><strong>10:00 AM</strong> Design Review</div>
+                <span class="mini-muted">30 min · Meet</span>
+              </div>
+              <div class="mini-row">
+                <div><strong>2:00 PM</strong> Customer Call</div>
+                <span class="mini-muted">45 min · Meet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Clock.in -->
+      <article class="plugin-row" data-reveal>
+        <div class="plugin-rule"></div>
+        <h3 class="plugin-title">Clock.in</h3>
+        <div class="plugin-grid">
+          <div class="plugin-desc-col">
+            <p class="plugin-desc">Connect your notes to your time-tracking tool.</p>
+          </div>
+          <div class="plugin-card-col">
+            <div class="mini-card">
+              <div class="plugin-tile-row">
+                <span class="plugin-tile" style="background:#252525;font-size:11px;">12:30</span>
+                <span>Today 12:30 pm - 01:30 pm</span>
+              </div>
+              <div class="mini-row">
+                <span>Project</span>
+                <span class="mini-filter-val">Website Redesign</span>
+              </div>
+              <div class="mini-row">
+                <span>Task</span>
+                <span>Design components</span>
+              </div>
+              <div class="mini-row">
+                <span>Billable</span>
+                <span class="mini-toggle"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Google Calendar -->
+      <article class="plugin-row" data-reveal>
+        <div class="plugin-rule"></div>
+        <h3 class="plugin-title">Google Calendar</h3>
+        <div class="plugin-grid">
+          <div class="plugin-desc-col">
+            <p class="plugin-desc">Sync your notes with your Google Calendar.</p>
+          </div>
+          <div class="plugin-card-col">
+            <div class="mini-card">
+              <div class="plugin-tile-row">
+                <span class="plugin-tile" style="background:#4285f4;">G</span>
+                <strong>Google Calendar</strong>
+              </div>
+              <div class="mini-row">
+                <span class="mini-muted">Connected</span>
+              </div>
+              <div class="mini-row">
+                <span>All events</span>
+              </div>
+              <div class="mini-row">
+                <span>Calendar</span>
+                <span class="mini-filter-val">Location</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-muted">Remove</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Todoist -->
+      <article class="plugin-row" data-reveal>
+        <div class="plugin-rule"></div>
+        <h3 class="plugin-title">Todoist</h3>
+        <div class="plugin-grid">
+          <div class="plugin-desc-col">
+            <p class="plugin-desc">Connect your tasks with Todoist.</p>
+          </div>
+          <div class="plugin-card-col">
+            <div class="mini-card">
+              <div class="plugin-tile-row">
+                <span class="plugin-tile" style="background:#3b3a36;">✓</span>
+                <strong>Todoist</strong>
+              </div>
+              <div class="mini-row"><span class="mini-muted">Connected</span></div>
+              <div class="mini-row"><span>All tasks</span></div>
+              <div class="mini-row"><span>Workspace</span><span class="mini-filter-val">Personal</span></div>
+              <div class="mini-row"><span class="mini-muted">Remove</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Notion -->
+      <article class="plugin-row" data-reveal>
+        <div class="plugin-rule"></div>
+        <h3 class="plugin-title">Notion</h3>
+        <div class="plugin-grid">
+          <div class="plugin-desc-col">
+            <p class="plugin-desc">Two-way sync with Notion.</p>
+          </div>
+          <div class="plugin-card-col">
+            <div class="mini-card">
+              <div class="plugin-tile-row">
+                <span class="plugin-tile" style="background:#111111;">N</span>
+                <strong>Notion</strong>
+              </div>
+              <div class="mini-row"><span class="mini-muted">Connected</span></div>
+              <div class="mini-row"><span>All pages</span></div>
+              <div class="mini-row"><span>Workspace</span><span class="mini-filter-val">Acme Inc.</span></div>
+              <div class="mini-row"><span class="mini-muted">Remove</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Reminders -->
+      <article class="plugin-row" data-reveal>
+        <div class="plugin-rule"></div>
+        <h3 class="plugin-title">Reminders</h3>
+        <div class="plugin-grid">
+          <div class="plugin-desc-col">
+            <p class="plugin-desc">Set reminders for future self.</p>
+          </div>
+          <div class="plugin-card-col">
+            <div class="mini-card">
+              <div class="plugin-tile-row">
+                <span class="plugin-tile" style="background:#79b798;">✓</span>
+                <strong>Reminders</strong>
+              </div>
+              <div style="font-weight:700;margin-bottom:6px;">Today</div>
+              <div>Standup Meeting</div>
+              <div>Review PRs</div>
+              <div>Email Sarah</div>
+              <div>Pickup dry cleaning</div>
+              <div>Groceries run</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MIND MAPS -->
+  <section class="container section-split">
+    <div class="split-left-45">
+      <div class="mindmap-box" data-reveal>
+        <svg class="mindmap-svg" viewBox="0 0 460 460" fill="none" aria-hidden="true">
+          <!-- 10 rays -->
+          <g stroke="#89b8ef" stroke-width="1">
+            <line x1="230" y1="230" x2="230" y2="30" />
+            <line x1="230" y1="230" x2="360" y2="60" />
+            <line x1="230" y1="230" x2="420" y2="170" />
+            <line x1="230" y1="230" x2="420" y2="290" />
+            <line x1="230" y1="230" x2="340" y2="400" />
+            <line x1="230" y1="230" x2="230" y2="430" />
+            <line x1="230" y1="230" x2="110" y2="400" />
+            <line x1="230" y1="230" x2="40" y2="290" />
+            <line x1="230" y1="230" x2="40" y2="170" />
+            <line x1="230" y1="230" x2="110" y2="60" />
+          </g>
+          <!-- Dashed ellipses -->
+          <ellipse class="mm-orbit" cx="230" cy="230" rx="190" ry="120" transform="rotate(15 230 230)" stroke="#92b8e8" stroke-width="1" stroke-dasharray="6 6" />
+          <ellipse class="mm-orbit" cx="230" cy="230" rx="135" ry="85" transform="rotate(-10 230 230)" stroke="#92b8e8" stroke-width="1" stroke-dasharray="6 6" />
+          <!-- Center disc -->
+          <circle cx="230" cy="230" r="26" fill="#111111" />
+          <text x="220" y="238" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#ffffff">m</text>
+        </svg>
+        <span class="mm-node mm-node--1">Ideas</span>
+        <span class="mm-node mm-node--2">Planning</span>
+        <span class="mm-node mm-node--3">Tasks</span>
+      </div>
+    </div>
+    <div class="split-right-55">
+      <h2 class="split-heading">Mind Maps</h2>
+      <p class="split-body">Get the big picture with mind maps. Organize your thoughts, brainstorm ideas, and plan projects.</p>
+      <div class="btn-group split-buttons">
+        <a href="#" class="btn-pill btn-dark">Try for free</a>
+        <a href="#" class="btn-pill btn-light">Download</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="container section-split">
+    <div class="split-right-55">
+      <h2 class="split-heading">Search</h2>
+      <p class="split-body">Find what you're looking for with full-text search. Even if you don't remember the exact wording.</p>
+      <div class="btn-group split-buttons">
+        <a href="#" class="btn-pill btn-dark">Try for free</a>
+        <a href="#" class="btn-pill btn-light">Download</a>
+      </div>
+    </div>
+    <div class="split-left-45">
+      <div class="search-panel" data-reveal>
+        <div class="search-field">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>design system</span>
+        </div>
+        <div class="search-results">
+          <div>
+            <div class="search-result-title">Update the design system docs</div>
+            <div class="search-result-snippet">Remember to update the <span class="search-hl search-hl--1">design system</span> docs and share with the team</div>
+          </div>
+          <div>
+            <div class="search-result-title">Design system components</div>
+            <div class="search-result-snippet">Created a new set of buttons and inputs for the <span class="search-hl search-hl--2">design system</span></div>
+          </div>
+          <div>
+            <div class="search-result-title">Design review notes</div>
+            <div class="search-result-snippet">Discussed color palette and typography in the <span class="search-hl search-hl--3">design system</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare" class="container section-compare">
+    <h2 class="section-heading">Compare</h2>
+    <p class="compare-note">See how Memoize stacks up against other note-taking apps.</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>
+            <div class="compare-header-brand">
+              <span class="compare-disc compare-disc--memoize">m</span>
+              <span>Memoize</span>
+            </div>
+          </th>
+          <th>
+            <div class="compare-header-brand">
+              <span class="compare-disc compare-disc--notion">N</span>
+              <span>Notion</span>
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="compare-row--done"><td>Distraction-free writing</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>AI-powered features</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Markdown support</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Backlinks</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Beautiful UI</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Keyboard-first</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Fast and reliable</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Open-source</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Local-first</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Privacy-focused</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Cross-platform</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Mobile apps</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Web app</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr class="compare-row--done"><td>Offline mode</td><td class="compare-cell-center">✓</td><td class="compare-cell-center">✓</td></tr>
+        <tr><td>Calendar</td><td></td><td></td></tr>
+        <tr><td>Time-tracking</td><td></td><td></td></tr>
+        <tr><td>Notes-to-tasks</td><td></td><td></td></tr>
+        <tr><td>To-do list</td><td></td><td></td></tr>
+        <tr><td>Mind-maps</td><td></td><td></td></tr>
+        <tr><td>Templates</td><td></td><td></td></tr>
+        <tr><td>Reminders</td><td></td><td></td></tr>
+        <tr><td>Zettelkasten</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="container section-faq">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>What is Memoize?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">Memoize is a calm, local-first note-taking application designed to work as your second brain, combining daily notes, tasks, mind maps, and plugins.</div>
+    </div>
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>How does AI work in Memoize?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">AI assists with summarizing long notes, extracting action items, and surfacing related thoughts without interrupting your writing flow.</div>
+    </div>
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>Is my data secure?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">Yes. Your notes are stored locally first and encrypted in transit and at rest when synced across your devices.</div>
+    </div>
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>Can I use Memoize offline?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">Yes, Memoize works completely offline and syncs automatically once you reconnect.</div>
+    </div>
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>What platforms does Memoize support?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">Memoize is available on macOS, Windows, Linux, iOS, Android, and the web.</div>
+    </div>
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>Can I sync my notes across devices?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">Yes, incremental sync keeps your workspace up to date across all your devices.</div>
+    </div>
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>Does Memoize have a mobile app?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">Yes, mobile apps for iOS and Android let you capture thoughts on the go.</div>
+    </div>
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>Can I import notes from other apps?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">You can import Markdown files, Notion exports, and plain text notes in seconds.</div>
+    </div>
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>Do you offer team or enterprise plans?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">Yes, team workspaces with shared plugins and permissions are available on our team plan.</div>
+    </div>
+    <div class="faq-row">
+      <button class="faq-trigger" aria-expanded="false">
+        <span>How do I report a bug or request a feature?</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-answer">Reach out anytime via our Discord community or email support directly from the app.</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="container footer">
+    <div class="newsletter-card">
+      <h3 class="newsletter-title">Join our newsletter</h3>
+      <p class="newsletter-sub">Stay up to date with the latest features and improvements.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed';">
+        <input type="email" class="newsletter-input" placeholder="Email address" required aria-label="Email address">
+        <button type="submit" class="btn-pill btn-dark">Subscribe</button>
+      </form>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo-m" aria-label="Memoize">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <text x="2" y="23" font-family="Inter, sans-serif" font-size="27" font-weight="700" fill="#111111">m</text>
+            <circle cx="22" cy="5" r="2.2" fill="#111111" />
+          </svg>
+        </a>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Product</div>
+        <div class="footer-links">
+          <a href="#compare">Pricing</a>
+          <a href="#plugins">Plugins</a>
+          <a href="#compare">Compare</a>
+          <a href="#">Changelog</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <div class="footer-links">
+          <a href="#">Twitter</a>
+          <a href="#">Discord</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Theme</div>
+        <div class="theme-discs">
+          <button type="button" class="theme-disc theme-disc--light" aria-label="Light theme">☀</button>
+          <button type="button" class="theme-disc theme-disc--dark" aria-label="Dark theme">☾</button>
+          <button type="button" class="theme-disc theme-disc--system" aria-label="System theme">◐</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-wordmark">memoize.ai</div>
+
+    <div class="footer-bottom">
+      <span>© 2024 Memoize. All rights reserved.</span>
+      <span class="footer-made">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Made in Finder
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll-driven sky parallax (80% speed)
+      var sky = document.getElementById('heroSky');
+      if (sky && !prefersReduced) {
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            window.requestAnimationFrame(function () {
+              var y = window.scrollY;
+              if (y <= 1200) {
+                sky.style.transform = 'translateY(' + (y * 0.2) + 'px)';
+              }
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+      }
+
+      // IntersectionObserver for scroll reveals
+      var reveals = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && !prefersReduced) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // FAQ Accordion
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('.faq-row');
+          var isOpen = row.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

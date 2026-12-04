@@ -7,6 +7,10 @@ import type { GalleryEntry, GalleryEntryKey } from "@/lib/gallery-types";
  * or a $0 free-route report are left out; those cards show no cost.
  */
 const ENTRY_COST_USD: Partial<Record<GalleryEntryKey, number>> = {
+  // With Juice: the agent's API-equivalent cost plus the Juice credit its pages used (docs/benchmarks/with-juice).
+  "with-juice/fable-5.2": 10.12,
+  "with-juice/opus-5.5": 7.39,
+  "with-juice/gpt-6.2-astra": 7.27,
   "with-gemini-design-skill/fable-5.2": 11.19,
   "with-gemini-design-skill/opus-5.5": 9.12,
   "with-gemini-design-skill/gpt-6.2-astra": 2.15,

@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-04",
+  "note": "Card cost = the agent's API-equivalent cost (subscriptions, so not charges) + the Juice credit its pages used (charged). Juice's API reports no per-job price, so Juice credit comes from the account balance (MCP get_account) before and after.",
+  "juiceBalance": {
+    "beforeFable": 9.863566,
+    "afterFable": 5.090662,
+    "topUpDuringOpus": 10,
+    "beforeAstra": 11.354144,
+    "end": 3.956021,
+    "jobsAfterTopUp": "9: Opus's 2 regenerations, Astra's 5 pages and 2 unscored brief-test pages, partly at the same time, so they are split evenly at 7.398123 / 9 = 0.822014 each"
+  },
+  "records": [
+    {
+      "model": "fable-5.2",
+      "agentUsd": 5.3455,
+      "agentMethod": "Claude Code's own total_cost_usd.",
+      "juiceUsd": 4.7729,
+      "juiceMethod": "Measured: 9.863566 - 5.090662 over its 5 jobs; nothing else ran.",
+      "usd": 10.12
+    },
+    {
+      "model": "opus-5.5",
+      "agentUsd": 2.0111,
+      "agentMethod": "Claude Code's own total_cost_usd.",
+      "juiceUsd": 5.3806,
+      "juiceMethod": "First 5 jobs measured: 5.090662 + 10 (top-up) - 11.354144 = 3.736518. Its 2 regenerations estimated at 0.822014 each (see jobsAfterTopUp).",
+      "usd": 7.39
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "agentUsd": 3.1577,
+      "agentMethod": "OpenAI Standard short-context rates, as for the Gemini-skill Astra run: 86,848 uncached x $8 + 4,286,080 cached x $0.40 + 18,711 output (incl. 3,869 reasoning) x $40, per million.",
+      "juiceUsd": 4.1101,
+      "juiceMethod": "Estimated: 5 jobs at 0.822014 (see jobsAfterTopUp).",
+      "usd": 7.27
+    }
+  ]
+}

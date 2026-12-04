@@ -12,7 +12,8 @@ import { useLayoutEffect, useRef } from "react";
 // - `document.body` is the page's [data-source-body] div and `document.documentElement` its [data-source-html] div,
 //   which is where page.css moved the page's html and body rules;
 // - `document.readyState` is "complete", as by the time the original's end-of-body script waited on load;
-// - listeners added to window or document, timers, animation frames and observers are removed when the design goes.
+// - listeners added to window, document or a matchMedia list, timers, animation frames and observers are removed when
+//   the design goes.
 // Everything else (scroll position, viewport size, matchMedia, observers) is the real window, as in the original.
 
 export interface StaticHtmlPage {
@@ -140,6 +141,22 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
     },
   };
 
+  // Media query lists the scripts listen to (a theme that follows the system's colour scheme) lose those listeners
+  // with the design too.
+  const matchMedia = (query: string): MediaQueryList => {
+    const list = window.matchMedia(query);
+    return bindTarget(list, {
+      addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions) {
+        list.addEventListener(type, listener, options);
+        cleanups.push(() => list.removeEventListener(type, listener, options));
+      },
+      addListener(listener: (this: MediaQueryList, event: MediaQueryListEvent) => void) {
+        list.addListener(listener);
+        cleanups.push(() => list.removeListener(listener));
+      },
+    });
+  };
+
   const doc = bindTarget(document, {
     body,
     documentElement: html,
@@ -149,6 +166,7 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
   const win: Window = bindTarget(window, {
     ...timers,
     ...observers,
+    matchMedia,
     document: doc,
     addEventListener: listen(window),
   });
@@ -171,6 +189,7 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
         "IntersectionObserver",
         "ResizeObserver",
         "MutationObserver",
+        "matchMedia",
         code,
       ).call(
         win,
@@ -188,6 +207,7 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
         observers.IntersectionObserver,
         observers.ResizeObserver,
         observers.MutationObserver,
+        matchMedia,
       );
     } catch (error) {
       // A throwing script stops only itself, as in a browser; report it the way the browser would.

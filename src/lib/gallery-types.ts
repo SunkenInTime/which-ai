@@ -4,6 +4,7 @@ export type GalleryGroupSlug =
   | "with-design-skill"
   | "with-taste-skill"
   | "with-gemini-design-skill"
+  | "with-juice"
   | "without-design-skill"
   | "miscellaneous";
 export type ModelSlug =

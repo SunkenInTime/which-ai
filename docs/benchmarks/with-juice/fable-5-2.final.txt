@@ -1,0 +1,24 @@
+The five landing page iterations are live at `/1` through `/5`, with a small pill at the bottom centre of every page to switch between them. The dev server is running at **http://127.0.0.1:3461** (`/` redirects to `/1`).
+
+Each page was compared element by element against its source design at desktop, tablet and phone widths, in both dev and a production build, and matches. Lint and build pass.
+
+| Route | Direction |
+|---|---|
+| `/1` | Clean white product page in sans-serif, with an editor mockup in the hero, a feature grid, a template gallery and a large footer. |
+| `/2` | Warm off-white editorial page with a big serif headline, a deep-red hero stage with photography and a phone mockup; the longest and most detailed. |
+| `/3` | Playful page with a serif headline, teal band, sticker-style illustrations, portrait cards, a dark features panel and an FAQ. |
+| `/4` | Minimal cream page with a centred headline, orange call to action and a floating collage of app cards. |
+| `/5` | Soft grey rounded sections with orange accents and a dark brown "Second Brain" section with a phone and orbit rings. |
+
+The switcher takes clicks on the numbers or arrows, and also the `1`–`5` and `←` / `→` keys. The interactions inside each design work too (tabs, template search, mobile menu, FAQ, scroll reveals).
+
+Things you should know:
+
+- **Product names are placeholders.** You didn't give a name, so each design carries an invented one, and three of them are real products or sites: `/1` says "RemNote", `/3` says "Daring Fireball" and `/4` says "Logseq". `/2` uses "Notes" and `/5` uses "lin". Give me the real name and I'll swap it in.
+- **Other copy is invented as well.** This includes customer and press logos (Google, Notion, Dropbox, TechCrunch and others), a testimonial, "millions of customers", feature claims such as GPT-3 search, "Made in Canada/Denmark" and copyright years. None of it should ship as is.
+- **Port 3461 is bound on localhost only.** Another project's server (`bench-neon/ttfcheck/no-skills`) already holds 3461 on your Tailscale address; I left it alone.
+- **Starter files removed.** I deleted the starter `app/layout.tsx`, `app/page.tsx` and `app/globals.css`, because each iteration now has its own root layout so their styles can't leak into each other.
+- **Images are remote.** The photos and illustrations in `/2` and `/3` load from the design service's image host rather than from the project.
+- **Nothing is committed.**
+
+The switcher lives in `app/_components/design-switcher.tsx`; each design is in `app/<n>/` as `page.tsx`, `styles.css`, `layout.tsx` and `behavior.tsx`.

@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>second brain. — Take notes. Capture knowledge.</title>
+
+
+<link href="/designs/fonts/4.css" rel="stylesheet"/>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --paper: #ffffff;
+    --footer-bg: #191919;
+    --ink: #222222;
+    --ink-strong: #111111;
+    --ink-muted: #777777;
+    --ink-subtle: #888888;
+    --ink-faded: #999999;
+    --ink-title-faded: #aaaaaa;
+    --hairline: #eeeeee;
+    --hairline-col: #f3f3f3;
+    --hairline-row: #f5f5f5;
+    --card-border: #e6e6e6;
+    --sidebar-bg: #f7f7f7;
+    --inbox-bar: #fafafa;
+    --note-row: #fcfcfc;
+    --verified: #36b975;
+    --verified-badge: #279f5f;
+    --ai-card: #f2f2f2;
+    --ai-btn: #f6f6f6;
+    --graph-bg: #fdfdfd;
+    --graph-toolbar: #f6f6f6;
+    --coral: #f2555a;
+    --blue: #4655ed;
+    --green: #42ba78;
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--paper);
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1110px;
+    margin: 0 auto;
+  }
+
+  .wide-container {
+    width: 100%;
+    max-width: 1230px;
+    margin: 0 auto;
+  }
+
+  /* Pill Buttons */
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #000000;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 400;
+    padding: 21px 40px;
+    border-radius: 40px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 120ms ease;
+  }
+
+  .pill-btn .chev {
+    display: inline-block;
+    transition: transform 180ms ease;
+  }
+
+  .pill-btn:hover .chev {
+    transform: translateX(3px);
+  }
+
+  .pill-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 80px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 400;
+    color: var(--ink-strong);
+    text-decoration: none;
+    opacity: 0;
+    animation: fadeIn 400ms ease forwards;
+  }
+
+  .hero-title {
+    margin-top: 35px;
+    max-width: 730px;
+    font-size: 80px;
+    line-height: 86px;
+    font-weight: 400;
+    letter-spacing: -3.6px;
+    color: var(--ink);
+  }
+
+  .hero-line-wrap {
+    display: block;
+    overflow: hidden;
+  }
+
+  .hero-line {
+    display: block;
+    transform: translateY(105%);
+    opacity: 0;
+    animation: lineUncover 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .hero-line-1 {
+    animation-delay: 150ms;
+  }
+
+  .hero-line-2 {
+    animation-delay: 270ms;
+  }
+
+  .hero-pitch {
+    margin-top: 25px;
+    max-width: 520px;
+    font-size: 24px;
+    line-height: 34px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    opacity: 0;
+    animation: fadeIn 400ms ease 600ms forwards;
+  }
+
+  .hero-cta {
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeIn 400ms ease 600ms forwards;
+  }
+
+  /* App Window */
+  .app-window-wrap {
+    margin-top: 100px;
+    padding: 0 20px;
+  }
+
+  .app-window {
+    position: relative;
+    width: 100%;
+    max-width: 1230px;
+    height: 740px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+    border: 1px solid #efefef;
+    display: flex;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: riseIn 800ms cubic-bezier(0.16, 1, 0.3, 1) 800ms forwards;
+  }
+
+  .app-window::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: #ffffff;
+    pointer-events: none;
+  }
+
+  .app-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--sidebar-bg);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid #f0f0f0;
+  }
+
+  .sidebar-user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--ink);
+    padding: 0 4px;
+    margin-bottom: 18px;
+  }
+
+  .sidebar-search {
+    font-size: 13px;
+    line-height: 18px;
+    color: #bbbbbb;
+    padding: 8px 12px;
+    margin-bottom: 18px;
+  }
+
+  .sidebar-section-label {
+    font-size: 12px;
+    line-height: 16px;
+    color: #bbbbbb;
+    letter-spacing: 0.04em;
+    padding: 12px 16px 6px;
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 18px;
+    color: #666666;
+    padding: 11px 16px;
+    border-radius: 8px;
+    cursor: default;
+  }
+
+  .sidebar-item svg {
+    width: 16px;
+    height: 16px;
+    color: #dddddd;
+    flex-shrink: 0;
+  }
+
+  .sidebar-item.active {
+    background: #222222;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .sidebar-item.active svg {
+    color: #ffffff;
+  }
+
+  .sidebar-bottom {
+    padding-bottom: 6px;
+  }
+
+  .sidebar-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    line-height: 18px;
+    color: #666666;
+    padding: 10px 16px;
+  }
+
+  .sidebar-status-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sidebar-status-left svg {
+    width: 16px;
+    height: 16px;
+    color: #dddddd;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--verified);
+  }
+
+  .app-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+  }
+
+  .inbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .inbox-title {
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--ink);
+  }
+
+  .inbox-mobile-title {
+    display: none;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--ink);
+  }
+
+  .inbox-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-muted);
+  }
+
+  .inbox-user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .avatar-38 {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #f4f4f4;
+    flex-shrink: 0;
+  }
+
+  .inbox-bar {
+    background: var(--inbox-bar);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 1px solid #f2f2f2;
+  }
+
+  .checkbox-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-muted);
+  }
+
+  .checkbox-box {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #d4d4d4;
+    border-radius: 3px;
+    background: #ffffff;
+  }
+
+  .inbox-list {
+    padding: 12px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .note-row {
+    background: var(--note-row);
+    border-radius: 8px;
+    padding: 25px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rowIn 450ms ease forwards;
+  }
+
+  .note-row-content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .note-row-title {
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--ink);
+  }
+
+  .note-row-date {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-subtle);
+  }
+
+  .note-row-excerpt {
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--ink-subtle);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .note-row-dots {
+    color: var(--ink-subtle);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /* Section Headings */
+  .section-head {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-title {
+    font-size: 52px;
+    line-height: 57px;
+    font-weight: 400;
+    letter-spacing: -2px;
+    color: var(--ink);
+  }
+
+  .section-title .grey {
+    color: var(--ink-faded);
+  }
+
+  .section-intro {
+    margin-top: 25px;
+    font-size: 24px;
+    line-height: 34px;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  /* AI Summary Section */
+  .ai-section {
+    padding-top: 190px;
+  }
+
+  .ai-demo {
+    position: relative;
+    width: 100%;
+    max-width: 1040px;
+    height: 460px;
+    margin: 85px auto 0;
+  }
+
+  .faded-inbox {
+    width: 760px;
+    height: 460px;
+    overflow: hidden;
+    opacity: 0.65;
+    color: var(--ink-faded);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0));
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0));
+  }
+
+  .faded-row {
+    padding: 16px 0;
+    border-bottom: 1px solid #f4f4f4;
+  }
+
+  .faded-row-title {
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--ink-faded);
+  }
+
+  .faded-row-date {
+    font-size: 13px;
+    line-height: 18px;
+    color: #b5b5b5;
+    margin-top: 4px;
+  }
+
+  .faded-row-excerpt {
+    font-size: 15px;
+    line-height: 22px;
+    color: #b5b5b5;
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ai-arc-svg {
+    position: absolute;
+    left: 480px;
+    top: 40px;
+    width: 300px;
+    height: 220px;
+    pointer-events: none;
+  }
+
+  .ai-arc-path {
+    fill: none;
+    stroke: #eeeeee;
+    stroke-width: 1.5;
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ai-demo.in-view .ai-arc-path {
+    stroke-dashoffset: 0;
+  }
+
+  .ai-card {
+    position: absolute;
+    right: 0;
+    top: 75px;
+    width: 310px;
+    background: var(--ai-card);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    opacity: 0;
+    transform: translateX(12px);
+    transition: opacity 600ms ease 400ms, transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 400ms;
+  }
+
+  .ai-demo.in-view .ai-card {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .verified-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .verified-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--verified-badge);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .verified-label {
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--verified-badge);
+  }
+
+  .ai-card-lead {
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--ink);
+  }
+
+  .ai-card-list {
+    margin-top: 12px;
+    padding-left: 20px;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ai-card-btn {
+    margin-top: 20px;
+    width: 100%;
+    background: var(--ai-btn);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--ink);
+    text-align: center;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+  }
+
+  /* Benefits Grid */
+  .benefits-section {
+    padding-top: 130px;
+  }
+
+  .smart-section {
+    padding-top: 130px;
+  }
+
+  .benefits-grid {
+    margin-top: 90px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .benefit-cell {
+    padding: 55px 70px;
+    border-right: 1px solid var(--hairline-col);
+    border-bottom: 1px solid var(--hairline-row);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+
+  .benefit-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .benefit-cell:nth-child(n+4) {
+    border-bottom: none;
+  }
+
+  .benefits-grid.in-view .benefit-cell {
+    opacity: 1;
+  }
+
+  .benefits-grid.in-view .benefit-cell:nth-child(1) { transition-delay: 0ms; }
+  .benefits-grid.in-view .benefit-cell:nth-child(2) { transition-delay: 70ms; }
+  .benefits-grid.in-view .benefit-cell:nth-child(3) { transition-delay: 140ms; }
+  .benefits-grid.in-view .benefit-cell:nth-child(4) { transition-delay: 210ms; }
+  .benefits-grid.in-view .benefit-cell:nth-child(5) { transition-delay: 280ms; }
+  .benefits-grid.in-view .benefit-cell:nth-child(6) { transition-delay: 350ms; }
+
+  .benefit-title {
+    font-size: 24px;
+    line-height: 30px;
+    color: var(--ink);
+  }
+
+  .benefit-title.faded {
+    color: var(--ink-title-faded);
+  }
+
+  .benefit-copy {
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 25px;
+    color: var(--ink-muted);
+  }
+
+  .benefit-author {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .avatar-45 {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #f5f5f5;
+    flex-shrink: 0;
+  }
+
+  .benefit-author-name {
+    font-size: 18px;
+    line-height: 24px;
+    color: var(--ink);
+  }
+
+  /* Connected Notes & Recent Notes Feed */
+  .connected-section {
+    padding-top: 170px;
+  }
+
+  .recent-section {
+    padding-top: 170px;
+  }
+
+  .note-feed {
+    margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .recent-section .note-feed {
+    margin-top: 90px;
+  }
+
+  .feed-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    align-items: start;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms ease, transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .feed-item.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .feed-meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .feed-author {
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--ink);
+  }
+
+  .feed-date {
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--ink-subtle);
+    margin-top: 10px;
+  }
+
+  .feed-date.only {
+    margin-top: 0;
+    color: var(--ink-muted);
+  }
+
+  .feed-title {
+    font-size: 20px;
+    line-height: 26px;
+    color: var(--ink);
+    transition: color 200ms ease;
+  }
+
+  .feed-excerpt {
+    margin-top: 30px;
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--ink-subtle);
+    transition: color 200ms ease;
+  }
+
+  .feed-item:hover .feed-title {
+    color: var(--ink-strong);
+  }
+
+  .feed-item:hover .feed-excerpt {
+    color: var(--ink-muted);
+  }
+
+  /* Graph View Section */
+  .graph-section {
+    padding-top: 140px;
+  }
+
+  .graph-window-wrap {
+    margin-top: 80px;
+    padding: 0 20px;
+  }
+
+  .graph-window {
+    width: 100%;
+    max-width: 1230px;
+    height: 720px;
+    margin: 0 auto;
+    background: var(--graph-bg);
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+    border: 1px solid #efefef;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 700ms ease, transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .graph-window.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .graph-toolbar {
+    height: 65px;
+    background: var(--graph-toolbar);
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eeeeee;
+    flex-shrink: 0;
+  }
+
+  .graph-nav-btns {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #444444;
+  }
+
+  .graph-pills {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .graph-pill {
+    background: #ffffff;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 18px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #ececec;
+  }
+
+  .graph-more {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #444444;
+  }
+
+  .graph-canvas {
+    position: relative;
+    flex: 1;
+    background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+    background-size: 25px 25px;
+    overflow: hidden;
+  }
+
+  .graph-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .graph-line {
+    fill: none;
+    stroke: #e4e4e4;
+    stroke-width: 1.2;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .graph-window.in-view .graph-line {
+    stroke-dashoffset: 0;
+  }
+
+  .graph-node {
+    position: absolute;
+    width: 245px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 20px;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 450ms ease, transform 450ms ease;
+  }
+
+  .graph-window.in-view .graph-node {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .graph-window.in-view .graph-node.n1 { transition-delay: 150ms; }
+  .graph-window.in-view .graph-node.n2 { transition-delay: 250ms; }
+  .graph-window.in-view .graph-node.n3 { transition-delay: 350ms; }
+  .graph-window.in-view .graph-node.n4 { transition-delay: 450ms; }
+  .graph-window.in-view .graph-node.n5 { transition-delay: 550ms; }
+  .graph-window.in-view .graph-node.n6 { transition-delay: 650ms; }
+  .graph-window.in-view .graph-node.n7 { transition-delay: 750ms; }
+  .graph-window.in-view .graph-node.n8 { transition-delay: 850ms; }
+
+  .node-title {
+    font-size: 14px;
+    line-height: 19px;
+    color: var(--ink);
+  }
+
+  .node-excerpt {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 18px;
+    color: #999999;
+  }
+
+  .node-author {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .node-author-name {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-muted);
+  }
+
+  /* Desktop App Card */
+  .desktop-section {
+    padding-top: 160px;
+  }
+
+  .desktop-card {
+    margin: 80px auto 0;
+    width: 100%;
+    max-width: 620px;
+    min-height: 360px;
+    background: #f2f2f2;
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.07);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .desktop-left {
+    padding: 55px 35px 55px 45px;
+    border-right: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .desktop-card-title {
+    font-size: 24px;
+    line-height: 30px;
+    color: var(--ink);
+  }
+
+  .desktop-card-copy {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 25px;
+    color: var(--ink-muted);
+  }
+
+  .desktop-card-cta {
+    margin-top: 35px;
+  }
+
+  .desktop-card-cta .pill-btn {
+    padding: 18px 26px;
+    font-size: 15px;
+  }
+
+  .desktop-right {
+    background: #f4f4f4;
+    padding: 30px 25px 0 35px;
+    overflow: hidden;
+  }
+
+  .mini-inbox-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+
+  .avatar-35 {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e9e9e9;
+  }
+
+  .mini-note {
+    margin-bottom: 24px;
+  }
+
+  .mini-note-title {
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mini-note-meta {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-subtle);
+  }
+
+  .mini-tag {
+    background: #e8e8e8;
+    color: var(--ink-muted);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+
+  /* Testimonials */
+  .testimonials-section {
+    padding-top: 130px;
+    padding-bottom: 140px;
+  }
+
+  .testimonials-grid {
+    margin-top: 100px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+  }
+
+  .testimonial-card {
+    min-height: 225px;
+    border-radius: 22px;
+    padding: 40px 35px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 600ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .testimonials-grid.in-view .testimonial-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .testimonials-grid.in-view .testimonial-card:nth-child(1) { transition-delay: 0ms; }
+  .testimonials-grid.in-view .testimonial-card:nth-child(2) { transition-delay: 80ms; }
+  .testimonials-grid.in-view .testimonial-card:nth-child(3) { transition-delay: 160ms; }
+  .testimonials-grid.in-view .testimonial-card:nth-child(4) { transition-delay: 240ms; }
+  .testimonials-grid.in-view .testimonial-card:nth-child(5) { transition-delay: 320ms; }
+  .testimonials-grid.in-view .testimonial-card:nth-child(6) { transition-delay: 400ms; }
+
+  .t-coral { background: var(--coral); }
+  .t-blue { background: var(--blue); }
+  .t-green { background: var(--green); }
+
+  .t-name {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+
+  .t-quote {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 25px;
+    font-weight: 400;
+  }
+
+  .t-footer {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .t-handle {
+    font-size: 16px;
+    line-height: 22px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--footer-bg);
+    padding: 170px 5% 100px;
+    color: #dddddd;
+  }
+
+  .footer-grid {
+    max-width: 1110px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+    gap: 45px;
+  }
+
+  .footer-brand .wordmark {
+    color: #ffffff;
+    opacity: 1;
+    animation: none;
+  }
+
+  .footer-cta {
+    margin-top: 25px;
+    display: inline-block;
+    font-size: 16px;
+    line-height: 22px;
+    color: #dddddd;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .footer-cta:hover {
+    color: #ffffff;
+  }
+
+  .footer-overline {
+    font-size: 16px;
+    line-height: 22px;
+    color: #aaaaaa;
+    margin-bottom: 50px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .footer-links a {
+    font-size: 18px;
+    line-height: 26px;
+    color: #dddddd;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .footer-links a:hover {
+    color: #ffffff;
+  }
+
+  .footer-legal {
+    max-width: 1110px;
+    margin: 80px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 16px;
+    line-height: 22px;
+    color: #777777;
+  }
+
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #777777;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .legal-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .social-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .social-disc {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #222222;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #888888;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .social-disc:hover {
+    color: #ffffff;
+  }
+
+  /* Iteration Switcher */
+  .iter-switcher {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid #e6e6e6;
+    border-radius: 40px;
+    padding: 5px 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .iter-switcher a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    text-decoration: none;
+    color: #777777;
+    transition: background 150ms ease, color 150ms ease;
+  }
+
+  .iter-switcher a:hover {
+    color: #111111;
+    background: #f2f2f2;
+  }
+
+  .iter-switcher a.active {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @keyframes lineUncover {
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes riseIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes rowIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .container {
+      padding: 0 40px;
+    }
+    .app-window-wrap,
+    .graph-window-wrap {
+      padding: 0 40px;
+    }
+    .ai-demo {
+      padding: 0 40px;
+    }
+    .faded-inbox {
+      width: 100%;
+    }
+    .ai-card {
+      right: 40px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .container {
+      padding: 0 24px;
+    }
+    .hero-title {
+      font-size: 48px;
+      line-height: 54px;
+      letter-spacing: -2px;
+    }
+    .hero-pitch {
+      font-size: 18px;
+      line-height: 26px;
+    }
+    .section-title {
+      font-size: 36px;
+      line-height: 41px;
+      letter-spacing: -1.5px;
+    }
+    .section-intro {
+      font-size: 19px;
+      line-height: 27px;
+    }
+    .app-window-wrap {
+      padding: 0 20px;
+    }
+    .app-window {
+      height: 600px;
+    }
+    .app-sidebar {
+      display: none;
+    }
+    .inbox-title,
+    .inbox-controls {
+      display: none;
+    }
+    .inbox-mobile-title {
+      display: block;
+    }
+    .ai-demo {
+      height: auto;
+      padding: 0 24px;
+    }
+    .ai-arc-svg {
+      display: none;
+    }
+    .faded-inbox {
+      height: 280px;
+    }
+    .ai-card {
+      position: static;
+      width: 100%;
+      margin-top: 24px;
+      transform: none;
+    }
+    .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+    .benefit-cell {
+      padding: 35px 10px;
+      border-right: none;
+    }
+    .benefit-cell:nth-child(n+4) {
+      border-bottom: 1px solid var(--hairline-row);
+    }
+    .benefit-cell:last-child {
+      border-bottom: none;
+    }
+    .benefit-author {
+      justify-content: flex-start;
+    }
+    .feed-item {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .graph-window-wrap {
+      padding: 0 20px;
+    }
+    .graph-window {
+      height: auto;
+    }
+    .graph-canvas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 16px;
+    }
+    .graph-lines {
+      display: none;
+    }
+    .graph-node {
+      position: static;
+      width: 100%;
+    }
+    .desktop-card {
+      grid-template-columns: 1fr;
+    }
+    .desktop-left {
+      border-right: none;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 36px 28px;
+    }
+    .desktop-right {
+      padding: 28px;
+    }
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+    .testimonial-card {
+      min-height: 220px;
+    }
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+    .footer-legal {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .legal-right {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+    .wordmark, .hero-line, .hero-pitch, .hero-cta, .app-window, .note-row,
+    .ai-card, .benefit-cell, .feed-item, .graph-window, .graph-node, .testimonial-card {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .ai-arc-path, .graph-line {
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>
+<link href="/designs/quick-note.css" rel="stylesheet"/><link href="data:," rel="icon"/></head>
+<body>
+<!-- Hero -->
+<header class="hero container">
+<a class="wordmark" href="#">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24">
+<polygon points="10,3 17,12 10,21 3,12"></polygon>
+<polygon points="14,3 21,12 14,21 7,12"></polygon>
+</svg>
+<span>second brain.</span>
+</a>
+<h1 class="hero-title">
+<span class="hero-line-wrap"><span class="hero-line hero-line-1">Take notes.</span></span>
+<span class="hero-line-wrap"><span class="hero-line hero-line-2">Capture knowledge.</span></span>
+</h1>
+<p class="hero-pitch">Second Brain is a note-taking app that helps you capture, organize, and connect your knowledge.</p>
+<div class="hero-cta">
+<a class="pill-btn" href="#quick-note">Try a note <span class="chev">›</span></a>
+</div>
+</header>
+<!-- App Window -->
+<div class="app-window-wrap">
+<div aria-label="Second Brain Inbox" class="app-window" role="region">
+<aside class="app-sidebar">
+<div>
+<div class="sidebar-user">
+<span>John Doe</span>
+<svg aria-hidden="true" fill="none" height="16" stroke="#888888" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16">
+<circle cx="5" cy="12" r="1"></circle>
+<circle cx="12" cy="12" r="1"></circle>
+<circle cx="19" cy="12" r="1"></circle>
+</svg>
+</div>
+<div class="sidebar-search">Search...</div>
+<div class="sidebar-section-label">INBOX</div>
+<div class="sidebar-item active">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+<span>Inbox</span>
+</div>
+<div class="sidebar-item">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+<span>Bookmarks</span>
+</div>
+<div class="sidebar-item">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+<span>History</span>
+</div>
+<div class="sidebar-item">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+<span>Links</span>
+</div>
+<div class="sidebar-item">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" x2="7.01" y1="7" y2="7"></line></svg>
+<span>Tags</span>
+</div>
+<div class="sidebar-item">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<span>People</span>
+</div>
+<div class="sidebar-section-label">ARCHIVE</div>
+<div class="sidebar-item">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+<span>Work</span>
+</div>
+<div class="sidebar-item">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+<span>Personal</span>
+</div>
+</div>
+<div class="sidebar-bottom">
+<div class="sidebar-status">
+<span class="sidebar-status-left">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="14" rx="2" ry="2" width="20" x="2" y="3"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg>
+<span>Connected Devices</span>
+</span>
+<span class="status-dot"></span>
+</div>
+<div class="sidebar-status">
+<span class="sidebar-status-left">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+<span>Cloud Storage</span>
+</span>
+<span class="status-dot"></span>
+</div>
+</div>
+</aside>
+<div class="app-main">
+<div class="inbox-header">
+<span class="inbox-title">Inbox</span>
+<span class="inbox-mobile-title">Second Brain · Inbox</span>
+<div class="inbox-controls">
+<span class="inbox-user-chip">
+<img alt="John Doe portrait" class="avatar-38" data-img="0" src="/designs/images/4/0.jpg"/>
+<span>John Doe</span>
+</span>
+<span>Share</span>
+<span>Filter</span>
+<span>Sort</span>
+</div>
+</div>
+<div class="inbox-bar">
+<span class="checkbox-item"><span class="checkbox-box"></span>Selected</span>
+<span class="checkbox-item"><span class="checkbox-box"></span>Open</span>
+<span class="checkbox-item"><span class="checkbox-box"></span>Unread</span>
+</div>
+<div class="inbox-list">
+<div class="note-row" style="animation-delay: 880ms;">
+<div class="note-row-content">
+<div class="note-row-title">Web Development Best Practices</div>
+<div class="note-row-date">June 15</div>
+<div class="note-row-excerpt">Web development best practices include optimizing website speed, ensuring mobile responsiveness, and following SEO guidelines for better search engine visibility.</div>
+</div>
+<svg class="note-row-dots" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+</div>
+<div class="note-row" style="animation-delay: 920ms;">
+<div class="note-row-content">
+<div class="note-row-title">Meeting Notes: Product Launch Strategy</div>
+<div class="note-row-date">June 14</div>
+<div class="note-row-excerpt">The product launch strategy meeting focused on target audience segmentation, messaging, and cross-channel promotion tactics to maximize reach and engagement.</div>
+</div>
+<svg class="note-row-dots" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+</div>
+<div class="note-row" style="animation-delay: 960ms;">
+<div class="note-row-content">
+<div class="note-row-title">Recipe: Classic Margherita Pizza</div>
+<div class="note-row-date">June 13</div>
+<div class="note-row-excerpt">A classic Margherita pizza features a thin crust topped with fresh mozzarella, ripe tomatoes, basil leaves, and a drizzle of extra-virgin olive oil.</div>
+</div>
+<svg class="note-row-dots" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+</div>
+<div class="note-row" style="animation-delay: 1000ms;">
+<div class="note-row-content">
+<div class="note-row-title">Todo List: Weekly Tasks</div>
+<div class="note-row-date">June 12</div>
+<div class="note-row-excerpt">Complete project milestones, review team progress, schedule client meetings, and prepare weekly reports to stay on track with deadlines.</div>
+</div>
+<svg class="note-row-dots" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+</div>
+<div class="note-row" style="animation-delay: 1040ms;">
+<div class="note-row-content">
+<div class="note-row-title">Research: Renewable Energy Sources</div>
+<div class="note-row-date">June 11</div>
+<div class="note-row-excerpt">Renewable energy sources such as solar, wind, and hydro power are increasingly being adopted to reduce carbon emissions and promote sustainable energy solutions.</div>
+</div>
+<svg class="note-row-dots" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Summary -->
+<section class="ai-section container">
+<div class="section-head">
+<h2 class="section-title">Organize your knowledge.</h2>
+<p class="section-intro">Extract key insights from your notes in seconds.</p>
+</div>
+<div class="ai-demo reveal-group">
+<div aria-hidden="true" class="faded-inbox">
+<div class="faded-row">
+<div class="faded-row-title">Web Development Best Practices</div>
+<div class="faded-row-date">June 15</div>
+<div class="faded-row-excerpt">Web development best practices include optimizing website speed, ensuring mobile responsiveness, and following SEO guidelines.</div>
+</div>
+<div class="faded-row">
+<div class="faded-row-title">Meeting Notes: Product Launch Strategy</div>
+<div class="faded-row-date">June 14</div>
+<div class="faded-row-excerpt">The product launch strategy meeting focused on target audience segmentation, messaging, and cross-channel promotion tactics.</div>
+</div>
+<div class="faded-row">
+<div class="faded-row-title">Recipe: Classic Margherita Pizza</div>
+<div class="faded-row-date">June 13</div>
+<div class="faded-row-excerpt">A classic Margherita pizza features a thin crust topped with fresh mozzarella, ripe tomatoes, basil leaves, and olive oil.</div>
+</div>
+<div class="faded-row">
+<div class="faded-row-title">Todo List: Weekly Tasks</div>
+<div class="faded-row-date">June 12</div>
+<div class="faded-row-excerpt">Complete project milestones, review team progress, schedule client meetings, and prepare weekly reports.</div>
+</div>
+<div class="faded-row">
+<div class="faded-row-title">Research: Renewable Energy Sources</div>
+<div class="faded-row-date">June 11</div>
+<div class="faded-row-excerpt">Renewable energy sources such as solar, wind, and hydro power are increasingly being adopted to reduce carbon emissions.</div>
+</div>
+</div>
+<svg aria-hidden="true" class="ai-arc-svg" viewbox="0 0 300 220">
+<path class="ai-arc-path" d="M 10 180 C 80 40, 210 20, 290 95"></path>
+</svg>
+<div class="ai-card">
+<div class="verified-row">
+<span class="verified-circle">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</span>
+<span class="verified-label">Verified</span>
+</div>
+<p class="ai-card-lead">Here are some key points from the provided text:</p>
+<ul class="ai-card-list">
+<li>The text discusses the importance of effective communication in leadership.</li>
+<li>Leaders should actively listen to their team members and stakeholders.</li>
+<li>Clear and concise messaging is essential for conveying vision and goals.</li>
+<li>Building trust and credibility requires transparency and honesty in communication.</li>
+</ul>
+<a class="ai-card-btn" href="#graph-view">Explore the graph</a>
+</div>
+</div>
+</section>
+<!-- Benefits -->
+<section class="benefits-section container" id="benefits">
+<div class="section-head">
+<h2 class="section-title"><span class="grey">Your</span> second brain.</h2>
+<p class="section-intro">Here's how it works.</p>
+</div>
+<div class="benefits-grid reveal-group">
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title">Instant clarity</h3>
+<p class="benefit-copy">Extract key insights automatically, turning your notes into actionable knowledge.</p>
+</div>
+<div class="benefit-author">
+<img alt="John Doe" class="avatar-45" data-img="1" src="/designs/images/4/1.jpg"/>
+<span class="benefit-author-name">John Doe</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title">Stay on top of things</h3>
+<p class="benefit-copy">Keep your notes organized and easily accessible, so you can focus on what matters most.</p>
+</div>
+<div class="benefit-author">
+<img alt="Emily Johnson" class="avatar-45" data-img="1" src="/designs/images/4/2.jpg"/>
+<span class="benefit-author-name">Emily Johnson</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title">AI-powered insights</h3>
+<p class="benefit-copy">Get instant answers to your questions, powered by AI that understands your notes.</p>
+</div>
+<div class="benefit-author">
+<img alt="John Smith" class="avatar-45" data-img="1" src="/designs/images/4/3.jpg"/>
+<span class="benefit-author-name">John Smith</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title faded">Seamless integration</h3>
+<p class="benefit-copy">Connect with your favorite tools and services, bringing all your knowledge together in one place.</p>
+</div>
+<div class="benefit-author">
+<img alt="Sarah Lee" class="avatar-45" data-img="1" src="/designs/images/4/4.jpg"/>
+<span class="benefit-author-name">Sarah Lee</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title faded">Collaborate effortlessly</h3>
+<p class="benefit-copy">Share your notes with others, enabling seamless collaboration and knowledge sharing.</p>
+</div>
+<div class="benefit-author">
+<img alt="Michael Chen" class="avatar-45" data-img="1" loading="lazy" src="/designs/images/4/5.jpg"/>
+<span class="benefit-author-name">Michael Chen</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title faded">Secure and private</h3>
+<p class="benefit-copy">Your notes are encrypted and protected, ensuring your knowledge remains safe and secure.</p>
+</div>
+<div class="benefit-author">
+<img alt="David Lee" class="avatar-45" data-img="1" loading="lazy" src="/designs/images/4/6.jpg"/>
+<span class="benefit-author-name">David Lee</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Connected Notes -->
+<section class="connected-section container">
+<div class="section-head">
+<h2 class="section-title">Connect the dots.</h2>
+<p class="section-intro">Discover hidden connections between your notes.</p>
+</div>
+<div class="note-feed">
+<article class="feed-item reveal-group">
+<div class="feed-meta">
+<img alt="John Smith" class="avatar-38" data-img="2" loading="lazy" src="/designs/images/4/7.jpg"/>
+<div>
+<div class="feed-author">John Smith</div>
+<div class="feed-date">June 15, 2023</div>
+</div>
+</div>
+<div>
+<h3 class="feed-title">Meeting Notes: Product Launch Strategy</h3>
+<p class="feed-excerpt">The product launch strategy meeting focused on target audience segmentation, messaging, and cross-channel promotion tactics to maximize reach and engagement.</p>
+</div>
+</article>
+<article class="feed-item reveal-group">
+<div class="feed-meta">
+<img alt="John Doe" class="avatar-38" data-img="2" loading="lazy" src="/designs/images/4/8.jpg"/>
+<div>
+<div class="feed-author">John Doe</div>
+<div class="feed-date">June 14, 2023</div>
+</div>
+</div>
+<div>
+<h3 class="feed-title">Web Development Best Practices</h3>
+<p class="feed-excerpt">Web development best practices include optimizing website speed, ensuring mobile responsiveness, and following SEO guidelines for better search engine visibility.</p>
+</div>
+</article>
+<article class="feed-item reveal-group">
+<div class="feed-meta">
+<img alt="Emily Johnson" class="avatar-38" data-img="2" loading="lazy" src="/designs/images/4/9.jpg"/>
+<div>
+<div class="feed-author">Emily Johnson</div>
+<div class="feed-date">June 13, 2023</div>
+</div>
+</div>
+<div>
+<h3 class="feed-title">Design Inspiration: Minimalist Web Layouts</h3>
+<p class="feed-excerpt">Minimalist web layouts focus on clean design, ample white space, and essential elements to create a visually appealing and user-friendly online experience.</p>
+</div>
+</article>
+</div>
+</section>
+<!-- Graph View -->
+<section class="graph-section" id="graph-view">
+<div class="container section-head">
+<h2 class="section-title">Visualize your knowledge.</h2>
+<p class="section-intro">See how your notes connect and form a web of knowledge.</p>
+</div>
+<div class="graph-window-wrap">
+<div class="graph-window reveal-group">
+<div class="graph-toolbar">
+<div class="graph-nav-btns">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</div>
+<div class="graph-pills">
+<span class="graph-pill">Fit view</span>
+<span class="graph-pill">100%</span>
+<span class="graph-pill">Label</span>
+</div>
+<div class="graph-more">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+</div>
+</div>
+<div class="graph-canvas">
+<svg aria-hidden="true" class="graph-lines" preserveaspectratio="none" viewbox="0 0 1230 655">
+<line class="graph-line" x1="120" x2="310" y1="140" y2="120"></line>
+<line class="graph-line" x1="310" x2="290" y1="120" y2="380"></line>
+<line class="graph-line" x1="310" x2="720" y1="120" y2="220"></line>
+<line class="graph-line" x1="290" x2="120" y1="380" y2="520"></line>
+<line class="graph-line" x1="290" x2="740" y1="380" y2="450"></line>
+<line class="graph-line" x1="720" x2="980" y1="220" y2="95"></line>
+<line class="graph-line" x1="720" x2="740" y1="220" y2="450"></line>
+<line class="graph-line" x1="740" x2="1020" y1="450" y2="480"></line>
+</svg>
+<div class="graph-node n1" style="left: -40px; top: 60px;">
+<div class="node-title">Mindfulness Meditation Techniques</div>
+<div class="node-excerpt">Mindfulness meditation techniques involve focusing on the present moment, observing thoughts without judgment.</div>
+</div>
+<div class="graph-node n2" style="left: 210px; top: 45px;">
+<div class="node-title">Design Inspiration: Minimalist Web Layouts</div>
+<div class="node-excerpt">Minimalist web layouts focus on clean design, ample white space, and essential elements.</div>
+<div class="node-author">
+<img alt="John Doe" class="avatar-38" data-img="3" loading="lazy" src="/designs/images/4/10.jpg"/>
+<span class="node-author-name">John Doe</span>
+</div>
+</div>
+<div class="graph-node n3" style="left: 190px; top: 300px;">
+<div class="node-title">Recipe: Classic Margherita Pizza</div>
+<div class="node-excerpt">A classic Margherita pizza features a thin crust topped with fresh mozzarella, ripe tomatoes, basil leaves.</div>
+<div class="node-author">
+<img alt="John Smith" class="avatar-38" data-img="3" loading="lazy" src="/designs/images/4/11.jpg"/>
+<span class="node-author-name">John Smith</span>
+</div>
+</div>
+<div class="graph-node n4" style="left: 10px; top: 460px;">
+<div class="node-title">Todo List: Weekly Tasks</div>
+<div class="node-excerpt">Review team progress, schedule client meetings, and prepare weekly reports.</div>
+</div>
+<div class="graph-node n5" style="left: 880px; top: 30px;">
+<div class="node-title">Research: Renewable Energy Sources</div>
+<div class="node-excerpt">Renewable energy sources such as solar, wind, and hydro power are increasingly being adopted.</div>
+</div>
+<div class="graph-node n6" style="left: 600px; top: 130px;">
+<div class="node-title">Meeting Notes: Product Launch Strategy</div>
+<div class="node-excerpt">The product launch strategy meeting focused on target audience segmentation, messaging, and cross-channel promotion.</div>
+<div class="node-author">
+<img alt="John Smith" class="avatar-38" data-img="3" loading="lazy" src="/designs/images/4/12.jpg"/>
+<span class="node-author-name">John Smith</span>
+</div>
+</div>
+<div class="graph-node n7" style="left: 620px; top: 380px;">
+<div class="node-title">Book Review: Atomic Habits by James Clear</div>
+<div class="node-excerpt">Atomic Habits by James Clear explores the power of small habits and incremental improvements.</div>
+<div class="node-author">
+<img alt="John Doe" class="avatar-38" data-img="3" loading="lazy" src="/designs/images/4/13.jpg"/>
+<span class="node-author-name">John Doe</span>
+</div>
+</div>
+<div class="graph-node n8" style="left: 930px; top: 410px;">
+<div class="node-title">Home Workout Routine</div>
+<div class="node-excerpt">A home workout routine can include bodyweight exercises like squats, push-ups, planks, and lunges.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Smart Features -->
+<section class="smart-section container">
+<div class="section-head">
+<h2 class="section-title">Smarter note-taking.</h2>
+<p class="section-intro">Here's how it works.</p>
+</div>
+<div class="benefits-grid reveal-group">
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title faded">Smart search</h3>
+<p class="benefit-copy">Find what you need instantly with powerful search capabilities that understand your notes.</p>
+</div>
+<div class="benefit-author">
+<img alt="John Doe" class="avatar-45" data-img="1" loading="lazy" src="/designs/images/4/14.jpg"/>
+<span class="benefit-author-name">John Doe</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title faded">Automatic tagging</h3>
+<p class="benefit-copy">Organize your notes effortlessly with AI-powered tagging that categorizes your knowledge automatically.</p>
+</div>
+<div class="benefit-author">
+<img alt="John Doe" class="avatar-45" data-img="1" loading="lazy" src="/designs/images/4/15.jpg"/>
+<span class="benefit-author-name">John Doe</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title faded">Knowledge suggestions</h3>
+<p class="benefit-copy">Discover related notes and uncover hidden connections, expanding your understanding of a topic.</p>
+</div>
+<div class="benefit-author">
+<img alt="John Doe" class="avatar-45" data-img="1" loading="lazy" src="/designs/images/4/16.jpg"/>
+<span class="benefit-author-name">John Doe</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title faded">Instant summaries</h3>
+<p class="benefit-copy">Get quick overviews of your notes, highlighting key points and actionable insights.</p>
+</div>
+<div class="benefit-author">
+<img alt="John Doe" class="avatar-45" data-img="1" loading="lazy" src="/designs/images/4/17.jpg"/>
+<span class="benefit-author-name">John Doe</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title faded">Cross-reference links</h3>
+<p class="benefit-copy">Connect your notes seamlessly, creating a web of knowledge that's easy to navigate.</p>
+</div>
+<div class="benefit-author">
+<img alt="John Doe" class="avatar-45" data-img="1" loading="lazy" src="/designs/images/4/18.jpg"/>
+<span class="benefit-author-name">John Doe</span>
+</div>
+</div>
+<div class="benefit-cell">
+<div>
+<h3 class="benefit-title faded">Natural language processing</h3>
+<p class="benefit-copy">Ask questions in plain English and get instant answers based on your notes.</p>
+</div>
+<div class="benefit-author">
+<img alt="John Doe" class="avatar-45" data-img="1" loading="lazy" src="/designs/images/4/19.jpg"/>
+<span class="benefit-author-name">John Doe</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Notes -->
+<section class="recent-section container">
+<div class="section-head">
+<h2 class="section-title">Never miss a thing.</h2>
+<p class="section-intro">Stay on top of your notes and knowledge.</p>
+</div>
+<div class="note-feed">
+<article class="feed-item reveal-group">
+<div class="feed-date only">June 15, 2023</div>
+<div>
+<h3 class="feed-title">Web Development Best Practices</h3>
+<p class="feed-excerpt">Web development best practices include optimizing website speed, ensuring mobile responsiveness, and following SEO guidelines for better search engine visibility.</p>
+</div>
+</article>
+<article class="feed-item reveal-group">
+<div class="feed-date only">June 14, 2023</div>
+<div>
+<h3 class="feed-title">Meeting Notes: Product Launch Strategy</h3>
+<p class="feed-excerpt">The product launch strategy meeting focused on target audience segmentation, messaging, and cross-channel promotion tactics to maximize reach and engagement.</p>
+</div>
+</article>
+<article class="feed-item reveal-group">
+<div class="feed-date only">June 13, 2023</div>
+<div>
+<h3 class="feed-title">Recipe: Classic Margherita Pizza</h3>
+<p class="feed-excerpt">A classic Margherita pizza features a thin crust topped with fresh mozzarella, ripe tomatoes, basil leaves, and a drizzle of extra-virgin olive oil.</p>
+</div>
+</article>
+<article class="feed-item reveal-group">
+<div class="feed-date only">June 12, 2023</div>
+<div>
+<h3 class="feed-title">Todo List: Weekly Tasks</h3>
+<p class="feed-excerpt">Complete project milestones, review team progress, schedule client meetings, and prepare weekly reports to stay on track with deadlines.</p>
+</div>
+</article>
+<article class="feed-item reveal-group">
+<div class="feed-date only">June 11, 2023</div>
+<div>
+<h3 class="feed-title">Research: Renewable Energy Sources</h3>
+<p class="feed-excerpt">Renewable energy sources such as solar, wind, and hydro power are increasingly being adopted to reduce carbon emissions and promote sustainable energy solutions.</p>
+</div>
+</article>
+<article class="feed-item reveal-group">
+<div class="feed-date only">June 10, 2023</div>
+<div>
+<h3 class="feed-title">Book Review: Atomic Habits by James Clear</h3>
+<p class="feed-excerpt">Atomic Habits by James Clear explores the power of small habits and incremental improvements, offering practical strategies for building good habits and breaking bad ones.</p>
+</div>
+</article>
+</div>
+</section>
+<!-- Desktop App -->
+<section class="desktop-section container" id="desktop-app">
+<div class="section-head">
+<h2 class="section-title">Take notes anywhere.</h2>
+<p class="section-intro">Explore the desktop workspace and capture your first note.</p>
+</div>
+<div class="desktop-card">
+<div class="desktop-left">
+<h3 class="desktop-card-title">Desktop App</h3>
+<p class="desktop-card-copy">Capture a thought and keep it in your browser for later.</p>
+<div class="desktop-card-cta">
+<a class="pill-btn" href="#quick-note">Open a note <span class="chev">›</span></a>
+</div>
+</div>
+<div class="desktop-right">
+<div class="mini-inbox-head">
+<img alt="John Doe" class="avatar-35" data-img="4" loading="lazy" src="/designs/images/4/20.jpg"/>
+<span>John Doe</span>
+</div>
+<div class="mini-note">
+<div class="mini-note-title">Web Development Best Practices</div>
+<div class="mini-note-meta"><span>July 20, 2023</span><span class="mini-tag">Development</span></div>
+</div>
+<div class="mini-note">
+<div class="mini-note-title">Meeting Notes: Product Launch Strategy</div>
+<div class="mini-note-meta"><span>July 19, 2023</span><span class="mini-tag">Marketing</span></div>
+</div>
+<div class="mini-note">
+<div class="mini-note-title">Recipe: Classic Margherita Pizza</div>
+<div class="mini-note-meta"><span>July 18, 2023</span><span class="mini-tag">Cooking</span></div>
+</div>
+<div class="mini-note">
+<div class="mini-note-title">Todo List: Weekly Tasks</div>
+<div class="mini-note-meta"><span>July 17, 2023</span><span class="mini-tag">Personal</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<!-- Footer -->
+<footer class="site-footer">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="wordmark" href="#">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24">
+<polygon points="10,3 17,12 10,21 3,12"></polygon>
+<polygon points="14,3 21,12 14,21 7,12"></polygon>
+</svg>
+<span>second brain.</span>
+</a>
+<br/>
+<a class="footer-cta" href="#quick-note">Try a note</a>
+</div>
+<div>
+<div class="footer-overline">Product</div>
+<ul class="footer-links">
+<li><a href="#benefits">Features</a></li>
+<li><a href="#graph-view">Knowledge graph</a></li>
+<li><a href="#desktop-app">Desktop preview</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- Iteration Switcher -->
+<nav aria-label="Design iterations" class="iter-switcher">
+<a aria-label="Design 1 — Chat notes" class="" href="/1" title="Design 1 — Chat notes">1</a>
+<a aria-label="Design 2 — Connected workspace" class="" href="/2" title="Design 2 — Connected workspace">2</a>
+<a aria-label="Design 3 — AI notebook" class="" href="/3" title="Design 3 — AI notebook">3</a>
+<a aria-current="page" aria-label="Design 4 — Knowledge graph" class="active" href="/4" title="Design 4 — Knowledge graph">4</a>
+<a aria-label="Design 5 — Personal notebook" class="" href="/5" title="Design 5 — Personal notebook">5</a>
+</nav>
+<script>
+    (function () {
+      try {
+        var groups = document.querySelectorAll('.reveal-group');
+        if (!('IntersectionObserver' in window)) {
+          groups.forEach(function (el) { el.classList.add('in-view'); });
+          return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        groups.forEach(function (el) { observer.observe(el); });
+      } catch (e) {
+        document.querySelectorAll('.reveal-group').forEach(function (el) {
+          el.classList.add('in-view');
+        });
+      }
+    })();
+  </script>
+<dialog aria-labelledby="note-label" id="quick-note"><form method="dialog"><label for="note-text" id="note-label">Quick note</label><textarea id="note-text" placeholder="What’s on your mind?"></textarea><div class="note-actions"><span role="status">Your scratchpad in this browser.</span><button type="submit">Done</button></div></form></dialog><script src="/designs/quick-note.js"></script></body>
+</html>
+

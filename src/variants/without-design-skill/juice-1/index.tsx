@@ -1,5 +1,5 @@
 import type { VariantModule } from "@/lib/gallery-types";
-import { StaticHtmlPageView } from "@/variants/without-design-skill/juice-1/static-html-page";
+import { StaticHtmlPageView } from "@/components/gallery/static-html-page";
 import page1 from "@/variants/without-design-skill/juice-1/source/1/page";
 import page2 from "@/variants/without-design-skill/juice-1/source/2/page";
 import page3 from "@/variants/without-design-skill/juice-1/source/3/page";

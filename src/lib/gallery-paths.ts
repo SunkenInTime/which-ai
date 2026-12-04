@@ -27,6 +27,7 @@ export function isGalleryGroup(value: string): value is GalleryGroupSlug {
     value === "with-design-skill" ||
     value === "with-taste-skill" ||
     value === "with-gemini-design-skill" ||
+    value === "with-juice" ||
     value === "without-design-skill" ||
     value === "miscellaneous"
   );
