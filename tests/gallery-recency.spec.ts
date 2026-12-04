@@ -256,3 +256,21 @@ test("Juice-1 leads Without Design Skill on December 4 and its badge expires", (
   expect(sortGalleryEntriesForHome(entries, { now })[0].model).toBe("juice-1");
   expect(getGalleryEntryNewArrival(entries, juice, isoDateToUtcMs("2026-12-18"))).toBeNull();
 });
+
+test("the With Juice cards are new on December 4 and only there", () => {
+  const now = isoDateToUtcMs("2026-12-04");
+  const juice = groupEntries("with-juice");
+  expect(juice.map((entry) => entry.model).sort()).toEqual(["fable-5.2", "gpt-6.2-astra", "opus-5.5"]);
+  for (const entry of juice) {
+    expect(getGalleryEntryNewArrival(juice, entry, now)).toBe("2026-12-04");
+    expect(getGalleryEntryNewArrival(juice, entry, isoDateToUtcMs("2026-12-18"))).toBeNull();
+  }
+  for (const group of ["with-design-skill", "with-taste-skill", "without-design-skill", "with-gemini-design-skill"] as const) {
+    const entries = groupEntries(group);
+    for (const model of ["opus-5.5", "fable-5.2", "gpt-6.2-astra"]) {
+      const entry = entries.find((e) => e.model === model);
+      if (entry) expect(getGalleryEntryNewArrival(entries, entry, now)).toBeNull();
+    }
+  }
+});
+

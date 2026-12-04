@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fathom Notes — Your second brain starts here.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #fdf9f6;
+      --bg-hero-top: #f8f4f5;
+      --bg-footer: #f5f1f8;
+      --ink-headline: #080808;
+      --ink-nav: #111111;
+      --ink-body: #777777;
+      --ink-muted: #999999;
+      --ink-pager: #aaaaaa;
+      --rule-hairline: #eeeeee;
+      --rule-switcher: #dddddd;
+      --rule-outline: #cccccc;
+      --capture-bg: #000000;
+      --capture-title: #888888;
+      --capture-input-border: #555555;
+      --capture-placeholder: #444444;
+      --capture-list-rule: #222222;
+      --card-pink: #f0d9f4;
+      --card-blue: #d9e4f8;
+      --card-yellow: #fff9d6;
+      --card-mint: #d1e8cc;
+      --card-ink: #222222;
+      --card-tag-ink: #666666;
+      --card-idea-chip: #726572;
+      --share-accent: #ff6435;
+      --together-bg: #252525;
+      --together-pill: #f5f5f2;
+      --together-sheet: #f5f1f8;
+      --together-title: #888888;
+      --together-text: #737373;
+      --img-hero-bg: #e5e5e5;
+      --img-phone-bg: #d8d8d8;
+      --img-panel-bg: #eeeeee;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Navigation */
+    .nav-wrap {
+      width: 100%;
+      background-color: var(--bg-hero-top);
+    }
+
+    .nav {
+      max-width: 1010px;
+      height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink-headline);
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: -1.3px;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      color: var(--ink-nav);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-nav);
+      padding: 4px 0;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-nav);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease-out;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--ink-nav);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 400;
+      border-radius: 22px;
+      transition: transform 160ms ease-out, background-color 160ms ease-out;
+      will-change: transform;
+    }
+
+    .pill-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .pill-btn:active {
+      transform: scale(1.02) translateY(1px);
+    }
+
+    .pill-btn--nav {
+      padding: 12px 18px;
+      line-height: 1;
+    }
+
+    .pill-btn--hero {
+      padding: 15px 25px;
+      min-height: 46px;
+      line-height: 1;
+      margin-top: 28px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 625px;
+      padding: 28px 24px 64px;
+      background: linear-gradient(180deg, var(--bg-hero-top) 0%, var(--bg-page) 33%, var(--bg-page) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-sculpture-wrap {
+      position: absolute;
+      top: 65px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 270px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-sculpture {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(1.04);
+      animation: sculptureSettle 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sculptureSettle {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      margin-top: 227px; /* 255px from hero top minus 28px hero padding */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-headline {
+      font-size: 58px;
+      line-height: 67px;
+      font-weight: 500;
+      letter-spacing: -2px;
+      color: var(--ink-headline);
+    }
+
+    .headline-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+      margin-bottom: -4px;
+    }
+
+    .headline-line {
+      display: block;
+      transform: translateY(24px);
+      opacity: 0;
+      animation: lineRise 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .headline-line--1 {
+      animation-delay: 250ms;
+    }
+
+    .headline-line--2 {
+      animation-delay: 370ms;
+    }
+
+    @keyframes lineRise {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 510px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-body);
+      opacity: 0;
+      animation: fadeOnly 500ms ease-out 450ms forwards;
+    }
+
+    .hero-cta-wrap {
+      opacity: 0;
+      animation: fadeOnly 500ms ease-out 450ms forwards;
+    }
+
+    @keyframes fadeOnly {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Full-bleed Phone Showcase Band (Device built in HTML/CSS) */
+    .phone-band {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 24%, rgba(255, 250, 244, 0.85) 0%, rgba(255, 250, 244, 0) 46%),
+        radial-gradient(circle at 22% 82%, rgba(214, 198, 186, 0.45) 0%, rgba(214, 198, 186, 0) 52%),
+        linear-gradient(125deg, #ebe3dc 0%, #dfd5cc 48%, #e9e0d9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-scene-backdrop {
+      position: absolute;
+      inset: -40px 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Soft architectural depth shapes hinting at a sunlit beige apartment */
+    .scene-window-glow {
+      position: absolute;
+      right: 8%;
+      top: 10%;
+      width: 340px;
+      height: 420px;
+      background: radial-gradient(ellipse at center, rgba(255, 253, 248, 0.72) 0%, rgba(255, 253, 248, 0) 70%);
+      filter: blur(22px);
+    }
+
+    .scene-table-blur {
+      position: absolute;
+      left: 58%;
+      bottom: -40px;
+      width: 360px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(112, 95, 82, 0.14);
+      filter: blur(28px);
+    }
+
+    .phone-stage {
+      position: relative;
+      z-index: 2;
+      transform: translateX(-48px) rotate(-14deg);
+      will-change: transform;
+    }
+
+    .phone-device {
+      width: 224px;
+      aspect-ratio: 390 / 844;
+      background: #141414;
+      border-radius: 32px;
+      padding: 8px;
+      box-shadow:
+        0 30px 60px rgba(20, 16, 12, 0.28),
+        0 8px 20px rgba(20, 16, 12, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 15px;
+      background: #141414;
+      border-radius: 10px;
+      z-index: 5;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #f5f1f8;
+      border-radius: 25px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: #111111;
+      text-align: left;
+    }
+
+    .phone-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px 4px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .phone-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .phone-app-header {
+      padding: 10px 14px 6px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #080808;
+    }
+
+    .phone-search {
+      margin: 0 12px 8px;
+      padding: 6px 9px;
+      background: #ffffff;
+      border: 1px solid #e6e0ec;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: #999999;
+    }
+
+    .phone-nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 0 12px 8px;
+    }
+
+    .phone-mini-chip {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 9px;
+      font-weight: 500;
+      color: #222222;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .phone-mini-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .phone-featured-note {
+      margin: 0 12px 8px;
+      padding: 9px 10px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .phone-note-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #171717;
+      margin-bottom: 3px;
+    }
+
+    .phone-note-body {
+      font-size: 9px;
+      line-height: 13px;
+      color: #737373;
+    }
+
+    .phone-counts {
+      padding: 2px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .phone-count-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 7px;
+      font-size: 9px;
+      color: #222222;
+    }
+
+    .phone-count-num {
+      font-size: 9px;
+      color: #888888;
+      font-weight: 500;
+    }
+
+    .phone-tabbar {
+      margin-top: auto;
+      background: #ffffff;
+      border-top: 1px solid #ebe5f0;
+      padding: 6px 8px 9px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      text-align: center;
+    }
+
+    .phone-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 7px;
+      color: #888888;
+    }
+
+    .phone-tab--active {
+      color: #111111;
+      font-weight: 500;
+    }
+
+    /* Second Brain Section */
+    .second-brain {
+      width: 100%;
+      min-height: 800px;
+      padding: 20px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .section-headline {
+      font-size: 48px;
+      line-height: 55px;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      color: var(--ink-headline);
+      margin-top: 40px;
+    }
+
+    .second-brain .section-headline {
+      margin-top: 48px;
+    }
+
+    .second-brain-copy {
+      margin-top: 20px;
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink-body);
+    }
+
+    .network-diagram-wrap {
+      margin-top: 60px;
+      width: 680px;
+      max-width: 100%;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .network-diagram {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      clip-path: circle(0% at 50% 50%);
+      transition: clip-path 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .network-diagram.is-visible {
+      clip-path: circle(75% at 50% 50%);
+    }
+
+    /* Centered 910px Column */
+    .col-910 {
+      max-width: 910px;
+      margin: 0 auto;
+    }
+
+    .section-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule-hairline);
+      border: none;
+    }
+
+    /* Fast and simple */
+    .fast-section {
+      padding-bottom: 65px;
+      text-align: center;
+    }
+
+    .switcher-wrap {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .switcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #ffffff;
+      border: 1px solid var(--rule-switcher);
+      border-radius: 16px;
+      padding: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .switcher-indicator {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      background-color: var(--rule-hairline);
+      border-radius: 12px;
+      transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), width 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .switcher-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-nav);
+      white-space: nowrap;
+    }
+
+    .switcher-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .capture-card {
+      margin-top: 18px;
+      width: 100%;
+      min-height: 290px;
+      background-color: var(--capture-bg);
+      border-radius: 32px;
+      padding: 32px;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), opacity 700ms ease-out;
+    }
+
+    .capture-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .capture-title {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--capture-title);
+      line-height: 1.3;
+    }
+
+    .capture-input-row {
+      margin-top: 30px;
+      width: 80%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--capture-input-border);
+      color: var(--capture-placeholder);
+    }
+
+    .capture-input-row svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--capture-placeholder);
+    }
+
+    .capture-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+    .capture-input::placeholder {
+      color: var(--capture-placeholder);
+    }
+
+    .capture-list {
+      margin-top: 60px;
+      padding-top: 18px;
+      border-top: 1px solid var(--capture-list-rule);
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-muted);
+      list-style: none;
+    }
+
+    .capture-list li {
+      padding: 4px 0;
+    }
+
+    /* Feature Cards Row */
+    .feature-row-section {
+      width: 100%;
+      padding-bottom: 65px;
+    }
+
+    .feature-row {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding-left: max(40px, calc((100vw - 910px) / 2));
+      padding-right: 40px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .feature-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .feature-card {
+      flex: 0 0 360px;
+      height: 480px;
+      border-radius: 30px;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      scroll-snap-align: start;
+      transition: transform 220ms ease-out;
+      will-change: transform;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .feature-card--pink { background-color: var(--card-pink); }
+    .feature-card--blue { background-color: var(--card-blue); }
+    .feature-card--yellow { background-color: var(--card-yellow); }
+    .feature-card--mint { background-color: var(--card-mint); }
+
+    .feature-card-title {
+      font-size: 29px;
+      font-weight: 500;
+      letter-spacing: -0.7px;
+      color: var(--card-ink);
+      line-height: 1.15;
+    }
+
+    .feature-card-caption {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--card-ink);
+    }
+
+    /* Pink card visual: Tags */
+    .tags-visual {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.27);
+      font-size: 13px;
+      color: var(--card-tag-ink);
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--card-tag-ink);
+    }
+
+    /* Blue card visual: AI summary */
+    .ai-visual {
+      margin-top: 45px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ask-btn {
+      font-size: 11px;
+      color: #333333;
+      border: 1px solid #333333;
+      border-radius: 5px;
+      padding: 8px 12px;
+      align-self: flex-start;
+    }
+
+    .ai-rule {
+      width: 100%;
+      height: 1px;
+      background-color: rgba(51, 51, 51, 0.2);
+      margin: 18px 0 28px;
+    }
+
+    .ai-empty {
+      font-size: 13px;
+      color: #333333;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Yellow card visual: Ideas */
+    .ideas-visual {
+      position: relative;
+      margin-top: 30px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .idea-chip {
+      position: absolute;
+      background-color: var(--card-idea-chip);
+      color: #ffffff;
+      font-size: 12px;
+      border-radius: 4px;
+      padding: 7px 9px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .idea-chip--1 { top: 4px; left: 6px; }
+    .idea-chip--2 { top: 22px; left: 108px; }
+    .idea-chip--3 { top: 68px; right: 10px; }
+    .idea-chip--4 { top: 114px; left: 26px; }
+    .idea-chip--5 { top: 114px; left: 124px; }
+    .idea-chip--6 { top: 168px; left: 54px; }
+    .idea-chip--7 { top: 174px; left: 158px; }
+
+    /* Mint card visual: Quick capture */
+    .mint-visual {
+      margin-top: 30px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mint-field {
+      width: 85%;
+      background-color: #ffffff;
+      border: 1px solid var(--rule-switcher);
+      border-radius: 30px;
+      padding: 17px 20px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Pager */
+    .feature-pager {
+      margin-top: 47px; /* 55px total with 8px row bottom padding */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-pager);
+    }
+
+    .pager-bar {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--ink-pager);
+    }
+
+    /* Let your notes shine */
+    .shine-section {
+      padding-bottom: 85px;
+    }
+
+    .shine-heading {
+      text-align: center;
+    }
+
+    .panel-block {
+      margin-top: 20px;
+    }
+
+    .panel-block--collab {
+      margin-top: 65px;
+    }
+
+    .product-panel {
+      background-color: var(--img-panel-bg);
+      border-radius: 28px;
+      padding: 12px;
+      height: 450px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .panel-media-half {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background-color: var(--img-panel-bg);
+      height: 100%;
+    }
+
+    .panel-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 28px;
+    }
+
+    .panel-photo--settle {
+      transform: scale(1.03);
+      transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .panel-photo--settle.is-visible {
+      transform: scale(1);
+    }
+
+    /* Floating Share Card */
+    .share-card {
+      position: absolute;
+      top: 25px;
+      left: 25px;
+      width: 280px;
+      max-width: calc(100% - 50px);
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.13);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 200ms, opacity 600ms ease-out 200ms;
+    }
+
+    .share-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .share-card-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #171717;
+      line-height: 1.2;
+    }
+
+    .share-card-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .share-pill {
+      background-color: var(--share-accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 5px 12px;
+      line-height: 1.2;
+    }
+
+    .share-link-label {
+      font-size: 12px;
+      color: #929292;
+    }
+
+    .share-card-desc {
+      margin-top: 20px;
+      font-size: 12px;
+      line-height: 18px;
+      color: #222222;
+    }
+
+    .share-avatars {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .avatar-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #252525;
+      color: #eeeeee;
+      font-size: 9px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-more {
+      font-size: 10px;
+      color: #222222;
+      margin-left: 2px;
+    }
+
+    /* Pointer badges */
+    .pointer-badge {
+      position: absolute;
+      display: inline-flex;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .pointer-badge--cd {
+      top: 56px;
+      left: 72px;
+    }
+
+    .pointer-tag {
+      margin-top: 12px;
+      margin-left: -2px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .pointer-tag--cd {
+      background-color: #363636;
+    }
+
+    .pointer-tag--ab {
+      background-color: #151515;
+      font-size: 10px;
+      font-weight: 400;
+      padding: 2px 6px;
+    }
+
+    /* Together Card */
+    .together-half {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .together-half--padded {
+      padding: 20px 0;
+    }
+
+    .together-card {
+      width: 100%;
+      height: 100%;
+      background-color: var(--together-bg);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.27);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .together-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--together-pill);
+      color: var(--ink-nav);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .tool-pill svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .together-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .together-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #252525;
+      border: 1px solid #3a3a3a;
+      color: #777777;
+      font-size: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .people-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #000000;
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .people-pill svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .note-sheet {
+      position: relative;
+      margin-top: 20px;
+      flex: 1;
+      min-height: 230px;
+      background-color: var(--together-sheet);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.13);
+    }
+
+    .note-sheet-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--together-title);
+      line-height: 1.25;
+    }
+
+    .note-sheet-body {
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--together-text);
+    }
+
+    .pointer-badge--ab {
+      bottom: 42px;
+      right: 48px;
+    }
+
+    .pointer-badge--ab-glide {
+      transform: translate(48px, 36px);
+      transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pointer-badge--ab-glide.is-visible {
+      transform: translate(0, 0);
+    }
+
+    .panel-caption {
+      margin: 22px auto 0;
+      max-width: 620px;
+      text-align: center;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink-body);
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      background-color: var(--bg-footer);
+      padding-top: 45px;
+      overflow: hidden;
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .footer-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-nav);
+    }
+
+    .footer-download svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .footer-links {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 12px;
+      color: var(--ink-body);
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-nav);
+    }
+
+    .footer-rule {
+      margin-top: 22px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule-switcher);
+      border: none;
+    }
+
+    .footer-wordmark-wrap {
+      margin-top: 15px;
+      height: 132px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .footer-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--rule-outline);
+      font-size: 250px;
+      font-weight: 400;
+      letter-spacing: -14px;
+      line-height: 0.92;
+      white-space: nowrap;
+      user-select: none;
+      transform: translateY(40px);
+      will-change: transform;
+    }
+
+    .footer-wordmark-icon {
+      width: 185px;
+      height: 185px;
+      color: var(--rule-outline);
+      flex-shrink: 0;
+    }
+
+    /* Responsive: <= 1000px */
+    @media (max-width: 1000px) {
+      .nav {
+        padding: 0 35px;
+      }
+
+      .col-910,
+      .footer-inner {
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+
+      .feature-row {
+        padding-left: 40px;
+      }
+
+      .footer-wordmark-wrap {
+        height: 98px;
+      }
+
+      .footer-wordmark {
+        font-size: 180px;
+        letter-spacing: -10px;
+      }
+
+      .footer-wordmark-icon {
+        width: 135px;
+        height: 135px;
+      }
+    }
+
+    /* Responsive: <= 600px */
+    @media (max-width: 600px) {
+      .nav {
+        height: auto;
+        padding: 16px 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        font-size: 11px;
+      }
+
+      .hero-sculpture-wrap {
+        width: 230px;
+        height: 230px;
+      }
+
+      .hero-content {
+        margin-top: 195px;
+      }
+
+      .hero-headline {
+        font-size: 42px;
+        line-height: 49px;
+        letter-spacing: -1.7px;
+      }
+
+      .section-headline {
+        font-size: 34px;
+        line-height: 40px;
+        letter-spacing: -1px;
+      }
+
+      .hero-copy,
+      .second-brain-copy,
+      .panel-caption,
+      .feature-card-caption {
+        font-size: 15px;
+        line-height: 22px;
+      }
+
+      .phone-band {
+        height: 380px;
+      }
+
+      .phone-stage {
+        transform: translateX(0) rotate(-10deg) scale(0.76);
+      }
+
+      .col-910,
+      .footer-inner {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .switcher {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .switcher-btn {
+        font-size: 10px;
+        padding: 0 8px;
+      }
+
+      .capture-card {
+        min-height: 230px;
+        border-radius: 25px;
+        padding: 24px;
+      }
+
+      .capture-input-row {
+        width: 100%;
+      }
+
+      .feature-row {
+        padding-left: 20px;
+      }
+
+      .feature-card {
+        flex: 0 0 280px;
+        height: 420px;
+        padding: 26px;
+      }
+
+      .product-panel {
+        height: auto;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .panel-media-half {
+        height: 320px;
+      }
+
+      .panel-block--collab .panel-media-half {
+        order: 2;
+      }
+
+      .panel-block--collab .together-half {
+        order: 1;
+        padding: 0;
+      }
+
+      .footer-wordmark-wrap {
+        height: 48px;
+      }
+
+      .footer-wordmark {
+        font-size: 85px;
+        letter-spacing: -4px;
+        gap: 10px;
+      }
+
+      .footer-wordmark-icon {
+        width: 64px;
+        height: 64px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 120ms !important;
+      }
+
+      .hero-sculpture,
+      .headline-line,
+      .hero-copy,
+      .hero-cta-wrap,
+      .capture-card,
+      .share-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .network-diagram {
+        clip-path: none !important;
+      }
+
+      .panel-photo--settle,
+      .pointer-badge--ab-glide,
+      .footer-wordmark {
+        transform: none !important;
+      }
+
+      .feature-card:hover,
+      .pill-btn:hover,
+      .pill-btn:active {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a href="#" class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="10" cy="12" r="4"></circle>
+          <circle cx="14.5" cy="12" r="4"></circle>
+        </svg>
+        <span>Fathom Notes</span>
+      </a>
+      <div class="nav-links">
+        <a href="#download" class="nav-link">Download</a>
+        <a href="#fast" class="nav-link">Pricing</a>
+        <a href="#shine" class="nav-link">About</a>
+        <a href="#footer" class="nav-link">Blog</a>
+        <a href="#download" class="pill-btn pill-btn--nav">Get Fathom</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="download">
+      <div class="hero-sculpture-wrap">
+        <img
+          src="https://images.tryjuice.ai/assets/gen_NptDD9-qB1dH8tCw3vT1I6g7/0.webp"
+          data-img="0"
+          class="hero-sculpture"
+          width="280"
+          height="270"
+          alt="illustration: cutout of a soft 3D sculpture with a large rounded triangular slab in pastel mint and lilac leaning back, a smaller rounded pink triangle overlapping its right side, and a small white sphere dotted with tiny dark speckles hovering at its upper left, lit from above with soft studio light on a pale ground"
+        >
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-headline">
+          <span class="headline-line-mask"><span class="headline-line headline-line--1">Your second brain</span></span>
+          <span class="headline-line-mask"><span class="headline-line headline-line--2">starts here.</span></span>
+        </h1>
+        <p class="hero-copy">
+          Fathom Notes is a note-taking app that works as your second brain — helping you capture, organize, and connect your thoughts in one beautiful, intuitive space.
+        </p>
+        <div class="hero-cta-wrap">
+          <a href="#fast" class="pill-btn pill-btn--hero">Download for Mac</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-bleed Phone Showcase Band -->
+    <section class="phone-band" aria-label="Fathom Notes mobile preview">
+      <div class="phone-scene-backdrop" id="phoneBackdrop">
+        <div class="scene-window-glow"></div>
+        <div class="scene-table-blur"></div>
+      </div>
+      <div class="phone-stage" id="phoneStage">
+        <div class="phone-device">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="phone-statusbar">
+              <span>9:41</span>
+              <div class="phone-status-icons" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><circle cx="12" cy="19" r="1"></circle></svg>
+                <svg width="12" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"></rect><line x1="22" y1="11" x2="22" y2="13"></line></svg>
+              </div>
+            </div>
+            <div class="phone-app-header">Fathom Notes</div>
+            <div class="phone-search">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span>Search notes...</span>
+            </div>
+            <div class="phone-nav-grid">
+              <div class="phone-mini-chip"><span class="phone-mini-dot" style="background:#f0d9f4;"></span>Today</div>
+              <div class="phone-mini-chip"><span class="phone-mini-dot" style="background:#d9e4f8;"></span>Search</div>
+              <div class="phone-mini-chip"><span class="phone-mini-dot" style="background:#fff9d6;"></span>Pinned</div>
+              <div class="phone-mini-chip"><span class="phone-mini-dot" style="background:#d1e8cc;"></span>Spaces</div>
+            </div>
+            <div class="phone-featured-note">
+              <div class="phone-note-title">Design review</div>
+              <div class="phone-note-body">Review the new onboarding flow and update the prototype before Friday.</div>
+            </div>
+            <div class="phone-counts">
+              <div class="phone-count-row"><span>Quick capture</span><span class="phone-count-num">12</span></div>
+              <div class="phone-count-row"><span>Tasks</span><span class="phone-count-num">7</span></div>
+              <div class="phone-count-row"><span>Ideas</span><span class="phone-count-num">24</span></div>
+              <div class="phone-count-row"><span>Archive</span><span class="phone-count-num">48</span></div>
+            </div>
+            <div class="phone-tabbar">
+              <div class="phone-tab phone-tab--active">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+                <span>Home</span>
+              </div>
+              <div class="phone-tab">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <span>Search</span>
+              </div>
+              <div class="phone-tab">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                <span>Add</span>
+              </div>
+              <div class="phone-tab">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                <span>Notes</span>
+              </div>
+              <div class="phone-tab">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                <span>Settings</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Second Brain -->
+    <section class="second-brain">
+      <h2 class="section-headline">
+        Turn your thoughts into<br>your second brain.
+      </h2>
+      <p class="second-brain-copy">
+        Fathom Notes turns your ideas, tasks, and notes into a connected knowledge base that grows with you.
+      </p>
+      <div class="network-diagram-wrap">
+        <img
+          src="https://images.tryjuice.ai/assets/gen_lplB0SMEprPaGs_JiBDYsMNS/1.webp"
+          data-img="2"
+          class="network-diagram js-reveal"
+          width="680"
+          height="420"
+          alt="illustration: cutout of a delicate isometric network diagram with about a dozen small white spheres of slightly different sizes joined by fine grey lines in a loose star, four outer spheres carrying small pastel cubes in pink, yellow, mint and blue, airy monochrome on cream ground"
+        >
+      </div>
+    </section>
+
+    <!-- Fast and simple -->
+    <section class="col-910 fast-section" id="fast">
+      <hr class="section-rule">
+      <h2 class="section-headline">Fast and simple</h2>
+
+      <div class="switcher-wrap">
+        <div class="switcher" role="tablist" aria-label="Product features" id="featureSwitcher">
+          <div class="switcher-indicator" id="switcherIndicator" aria-hidden="true"></div>
+          <button class="switcher-btn" role="tab" aria-selected="true" data-title="Quick capture" data-placeholder="Add a note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span>Quick capture</span>
+          </button>
+          <button class="switcher-btn" role="tab" aria-selected="false" data-title="Notes" data-placeholder="Start writing a note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>Notes</span>
+          </button>
+          <button class="switcher-btn" role="tab" aria-selected="false" data-title="Spaces" data-placeholder="Create a new space">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+            <span>Spaces</span>
+          </button>
+          <button class="switcher-btn" role="tab" aria-selected="false" data-title="Tags" data-placeholder="Add a tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.5"></circle></svg>
+            <span>Tags</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="capture-card js-reveal">
+        <div class="capture-title" id="captureTitle">Quick capture</div>
+        <form class="capture-input-row" id="captureForm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <input type="text" class="capture-input" id="captureInput" placeholder="Add a note" aria-label="Add a note">
+        </form>
+        <ul class="capture-list" id="captureList">
+          <li>&bull; Nothing here yet</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sideways-scrolling Feature Cards -->
+    <section class="feature-row-section" aria-label="Key features">
+      <div class="feature-row" id="featureRow">
+        <!-- Pink Card -->
+        <article class="feature-card feature-card--pink">
+          <div>
+            <h3 class="feature-card-title">Tags</h3>
+            <div class="tags-visual">
+              <div class="tag-pill"><span class="tag-dot"></span>Work</div>
+              <div class="tag-pill"><span class="tag-dot"></span>Personal</div>
+              <div class="tag-pill"><span class="tag-dot"></span>Ideas</div>
+            </div>
+          </div>
+          <p class="feature-card-caption">Organize your notes effortlessly with custom tags so you can find what you need fast.</p>
+        </article>
+
+        <!-- Blue Card -->
+        <article class="feature-card feature-card--blue">
+          <div>
+            <h3 class="feature-card-title">AI summary</h3>
+            <div class="ai-visual">
+              <span class="ask-btn">Ask</span>
+              <div class="ai-rule"></div>
+              <div class="ai-empty">
+                <span>No results found.</span>
+                <span>Try a different question.</span>
+              </div>
+            </div>
+          </div>
+          <p class="feature-card-caption">Get instant summaries of your notes with built-in AI to save time and stay focused.</p>
+        </article>
+
+        <!-- Yellow Card -->
+        <article class="feature-card feature-card--yellow">
+          <div style="display:flex;flex-direction:column;flex:1;">
+            <h3 class="feature-card-title">Ideas</h3>
+            <div class="ideas-visual">
+              <span class="idea-chip idea-chip--1">App idea</span>
+              <span class="idea-chip idea-chip--2">Blog post</span>
+              <span class="idea-chip idea-chip--3">Side project</span>
+              <span class="idea-chip idea-chip--4">Trip plan</span>
+              <span class="idea-chip idea-chip--5">Reading list</span>
+              <span class="idea-chip idea-chip--6">Sketch</span>
+              <span class="idea-chip idea-chip--7">Habit</span>
+            </div>
+          </div>
+          <p class="feature-card-caption">Capture your thoughts quickly and let them grow into something bigger.</p>
+        </article>
+
+        <!-- Mint Card -->
+        <article class="feature-card feature-card--mint">
+          <div style="display:flex;flex-direction:column;flex:1;">
+            <h3 class="feature-card-title">Quick capture</h3>
+            <div class="mint-visual">
+              <div class="mint-field">Add a note</div>
+            </div>
+          </div>
+          <p class="feature-card-caption">Jot down tasks, notes, or thoughts in seconds — no friction, no clutter.</p>
+        </article>
+      </div>
+
+      <div class="feature-pager" aria-live="polite">
+        <span class="pager-bar" aria-hidden="true"></span>
+        <span id="pagerText">1 / 4</span>
+      </div>
+    </section>
+
+    <!-- Let your notes shine -->
+    <section class="col-910 shine-section" id="shine">
+      <hr class="section-rule">
+      <h2 class="section-headline shine-heading">Let your notes shine.</h2>
+
+      <!-- Share Panel -->
+      <div class="panel-block">
+        <div class="product-panel">
+          <div class="panel-media-half">
+            <img
+              src="https://images.tryjuice.ai/assets/gen_lplB0SMEprPaGs_JiBDYsMNS/2.jpg"
+              data-img="3"
+              class="panel-photo panel-photo--settle js-reveal"
+              alt="A smiling dark-haired woman in a black top sitting at a wooden desk looking down at an open laptop, hands on keyboard, bookshelves and softly blurred window behind her in natural daylight"
+            >
+            <div class="share-card js-reveal">
+              <div class="share-card-title">Share note</div>
+              <div class="share-card-row">
+                <span class="share-pill">Share</span>
+                <span class="share-link-label">Anyone with the link</span>
+              </div>
+              <p class="share-card-desc">
+                This note is visible to anyone who has the link. Anyone can view or comment on this note.
+              </p>
+              <div class="share-avatars">
+                <span class="avatar-dot">AB</span>
+                <span class="avatar-dot">CD</span>
+                <span class="avatar-dot">EF</span>
+                <span class="avatar-more">+12</span>
+              </div>
+              <div class="pointer-badge pointer-badge--cd" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff" stroke="#333333" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 3 19 11 12 13 9 20 4 3"></polygon></svg>
+                <span class="pointer-tag pointer-tag--cd">CD</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="together-half">
+            <div class="together-card">
+              <div class="together-topbar">
+                <span class="tool-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+                  <span>Share</span>
+                </span>
+                <div class="together-right-tools">
+                  <span class="together-avatar">AB</span>
+                  <span class="together-avatar">CD</span>
+                  <span class="together-avatar">EF</span>
+                  <span class="people-pill" aria-label="Collaborators">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="note-sheet">
+                <div class="note-sheet-title">Design Review</div>
+                <p class="note-sheet-body">
+                  Review the new onboarding flow and update the prototype before the Friday demo. Share feedback with the team and collect final assets.
+                </p>
+                <div class="pointer-badge pointer-badge--ab" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#161616" stroke="#dddddd" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 3 19 11 12 13 9 20 4 3"></polygon></svg>
+                  <span class="pointer-tag pointer-tag--ab">AB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="panel-caption">
+          Share notes instantly with collaborators.<br>
+          Create shared spaces where your team can work together seamlessly.
+        </p>
+      </div>
+
+      <!-- Collaboration Panel -->
+      <div class="panel-block panel-block--collab">
+        <div class="product-panel">
+          <div class="panel-media-half">
+            <img
+              src="https://images.tryjuice.ai/assets/gen_lplB0SMEprPaGs_JiBDYsMNS/3.jpg"
+              data-img="4"
+              class="panel-photo"
+              alt="illustration: abstract flowing 3D surface with broad ribbons of pale pink, lavender and mint sweeping diagonally from lower left to upper right in soft folds, lit gently from above on a light grey ground"
+            >
+          </div>
+
+          <div class="together-half together-half--padded">
+            <div class="together-card">
+              <div class="together-topbar">
+                <span class="tool-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+                  <span>Share</span>
+                </span>
+                <div class="together-right-tools">
+                  <span class="together-avatar">AB</span>
+                  <span class="together-avatar">CD</span>
+                  <span class="together-avatar">EF</span>
+                  <span class="people-pill" aria-label="Collaborators">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="note-sheet">
+                <div class="note-sheet-title">Design Review</div>
+                <p class="note-sheet-body">
+                  Review the new onboarding flow and update the prototype before the Friday demo. Share feedback with the team and collect final assets.
+                </p>
+                <div class="pointer-badge pointer-badge--ab pointer-badge--ab-glide js-reveal" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#161616" stroke="#dddddd" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 3 19 11 12 13 9 20 4 3"></polygon></svg>
+                  <span class="pointer-tag pointer-tag--ab">AB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="panel-caption">
+          Work together in real time.<br>
+          Invite teammates, comment on notes, and keep everyone on the same page.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <a href="#download" class="footer-download">
+        <span>Download now</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+      </a>
+      <div class="footer-links">
+        <a href="#shine">About</a>
+        <a href="#fast">Blog</a>
+        <a href="#download">Get Fathom</a>
+      </div>
+      <hr class="footer-rule">
+    </div>
+    <div class="footer-wordmark-wrap" aria-hidden="true">
+      <div class="footer-wordmark" id="footerWordmark">
+        <svg class="footer-wordmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="10" cy="12" r="4"></circle>
+          <circle cx="14.5" cy="12" r="4"></circle>
+        </svg>
+        <span>Fathom Notes</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Scroll reveals
+      const revealEls = document.querySelectorAll('.js-reveal');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.18 });
+        revealEls.forEach(el => io.observe(el));
+      }
+
+      // 2. Switcher sliding pill & interactive capture card
+      const switcher = document.getElementById('featureSwitcher');
+      const indicator = document.getElementById('switcherIndicator');
+      const tabs = switcher ? Array.from(switcher.querySelectorAll('.switcher-btn')) : [];
+      const captureTitle = document.getElementById('captureTitle');
+      const captureInput = document.getElementById('captureInput');
+      let activeTab = tabs[0];
+
+      function moveIndicator(btn) {
+        if (!btn || !indicator) return;
+        indicator.style.width = btn.offsetWidth + 'px';
+        indicator.style.transform = 'translateX(' + (btn.offsetLeft - 4) + 'px)';
+      }
+
+      if (activeTab) {
+        moveIndicator(activeTab);
+        window.addEventListener('resize', () => moveIndicator(activeTab));
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('mouseenter', () => moveIndicator(btn));
+        btn.addEventListener('focus', () => moveIndicator(btn));
+        btn.addEventListener('click', () => {
+          activeTab = btn;
+          tabs.forEach(t => t.setAttribute('aria-selected', t === btn ? 'true' : 'false'));
+          moveIndicator(btn);
+          if (captureTitle) captureTitle.textContent = btn.dataset.title || 'Quick capture';
+          if (captureInput) captureInput.placeholder = btn.dataset.placeholder || 'Add a note';
+        });
+      });
+
+      if (switcher) {
+        switcher.addEventListener('mouseleave', () => moveIndicator(activeTab));
+      }
+
+      // Interactive capture form
+      const captureForm = document.getElementById('captureForm');
+      const captureList = document.getElementById('captureList');
+      let hasNotes = false;
+      if (captureForm && captureInput && captureList) {
+        captureForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = captureInput.value.trim();
+          if (!val) return;
+          if (!hasNotes) {
+            captureList.innerHTML = '';
+            hasNotes = true;
+          }
+          const li = document.createElement('li');
+          li.textContent = '• ' + val;
+          captureList.prepend(li);
+          captureInput.value = '';
+        });
+      }
+
+      // 3. Feature row pager update
+      const featureRow = document.getElementById('featureRow');
+      const pagerText = document.getElementById('pagerText');
+      if (featureRow && pagerText) {
+        featureRow.addEventListener('scroll', () => {
+          const maxScroll = featureRow.scrollWidth - featureRow.clientWidth;
+          if (maxScroll <= 0) return;
+          const ratio = featureRow.scrollLeft / maxScroll;
+          const idx = Math.min(4, Math.max(1, Math.round(ratio * 3) + 1));
+          pagerText.textContent = idx + ' / 4';
+        }, { passive: true });
+      }
+
+      // 4. Scroll-tied parallax (phone band & footer wordmark)
+      if (!reducedMotion) {
+        const phoneBand = document.querySelector('.phone-band');
+        const phoneBackdrop = document.getElementById('phoneBackdrop');
+        const footer = document.getElementById('footer');
+        const footerWordmark = document.getElementById('footerWordmark');
+        let ticking = false;
+
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            const vh = window.innerHeight;
+            if (phoneBand && phoneBackdrop) {
+              const rect = phoneBand.getBoundingClientRect();
+              if (rect.bottom > 0 && rect.top < vh) {
+                const progress = (vh - rect.top) / (vh + rect.height);
+                const offset = (progress - 0.5) * 36;
+                phoneBackdrop.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+              }
+            }
+            if (footer && footerWordmark) {
+              const rect = footer.getBoundingClientRect();
+              if (rect.top < vh) {
+                const progress = Math.min(1, Math.max(0, (vh - rect.top) / (rect.height + 120)));
+                const y = (1 - progress) * 40;
+                footerWordmark.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+              }
+            }
+            ticking = false;
+          });
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+    })();
+  </script>
+</body>
+</html>

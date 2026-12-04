@@ -1,0 +1,543 @@
+{
+  "note": "Runs on t3os (Ubuntu 26.04), 2026-12-04, with Juice's coding-agent plugin: juice.SKILL.md in the harness's project skill folder and Juice's MCP server (https://api.tryjuice.ai/mcp) authorised with an API key via headersHelper (Claude Code) or http_headers (Codex). Browser: Playwright MCP 0.0.83, isolated headless Chromium 1247, 1440x960. Starter eeeb008 (lockfile ce550054...cb915).",
+  "juiceSkillSha256": "f5ec8b00a3b6ef04980d8656225b93a66242c6c8dd22405ad9259792be0a4418",
+  "runs": {
+    "fable-5-2": {
+      "label": "Fable 5.2",
+      "invocation": {
+        "harness": "claude",
+        "exe": "/home/dara/.local/share/claude/versions/2.1.337",
+        "version": "2.1.337 (Claude Code)",
+        "model": "claude-fable-5-2",
+        "effort": "high",
+        "wrapper": "sudo unshare --mount; mount --bind empty-etc over /etc/codex and /etc/claude-code; read-only empty folder over /home/dara/.claude, .agents and .gemini; mount --bind <run>/tmp /tmp; setpriv --reuid=dara --regid=dara --init-groups; env -i",
+        "argv": [
+          "-p",
+          "--model",
+          "claude-fable-5-2",
+          "--effort",
+          "high",
+          "--strict-mcp-config",
+          "--mcp-config",
+          "/home/dara/Code/bench-juice-skill/fable-5-2/mcp.json",
+          "--dangerously-skip-permissions",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "promptFile": "/home/dara/Code/bench-juice-skill/prompts/fable-5-2.txt",
+        "promptSha256": "656ceefaeebe392bb7d3b69f03914b361834fd46d33f6015e147ebf2d222bf07",
+        "env": [
+          "HOME=/home/dara/Code/bench-juice-skill/fable-5-2/home",
+          "TMPDIR=/home/dara/Code/bench-juice-skill/fable-5-2/tmp",
+          "PATH=/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
+          "SHELL=/bin/bash",
+          "LANG=C.UTF-8",
+          "TERM=dumb",
+          "USER=dara",
+          "CHROME_PATH=/home/dara/Code/bench-juice-skill/ms-playwright/chromium-1247/chrome-linux64/chrome",
+          "PLAYWRIGHT_BROWSERS_PATH=/home/dara/Code/bench-juice-skill/ms-playwright",
+          "npm_config_cache=/home/dara/Code/bench-juice-skill/npm-cache",
+          "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1",
+          "CLAUDE_CODE_SYNC_SKILLS=0",
+          "CLAUDE_CODE_SYNC_PLUGINS=0",
+          "CLAUDE_CODE_DISABLE_POLICY_SKILLS=1",
+          "DISABLE_AUTOUPDATER=1",
+          "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1"
+        ]
+      },
+      "started": "2026-12-04T20:27:41.989Z",
+      "finished": "2026-12-04T20:55:52.332Z",
+      "exitCode": 0,
+      "juiceJobs": [
+        {
+          "id": "gen_3phSXl7PRCDUpwTJZJq1-ZqV",
+          "created_at": "2026-12-04T20:27:50.545Z",
+          "completed_at": "2026-12-04T20:32:08.464Z",
+          "prompt": "Landing page for a note-taking application that is essentially a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 11307,
+            "completion_tokens": 37701,
+            "images_generated": 0
+          },
+          "title": "RemNote \u2014 Notes that build your mind"
+        },
+        {
+          "id": "gen_oOPE4KaUzuANohmMQKFQmeTG",
+          "created_at": "2026-12-04T20:27:50.545Z",
+          "completed_at": "2026-12-04T20:32:19.575Z",
+          "prompt": "Landing page for a note-taking application that is essentially a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 12179,
+            "completion_tokens": 39353,
+            "images_generated": 17
+          },
+          "title": "Notes \u2014 Your second brain, made real."
+        },
+        {
+          "id": "gen_4HD_ZC6J3gqF0_QAg2j8OoII",
+          "created_at": "2026-12-04T20:27:50.545Z",
+          "completed_at": "2026-12-04T20:30:16.068Z",
+          "prompt": "Landing page for a note-taking application that is essentially a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 10245,
+            "completion_tokens": 24756,
+            "images_generated": 12
+          },
+          "title": "Daring Fireball \u2014 Notes that work like your brain"
+        },
+        {
+          "id": "gen_JAa4A2q-FsorwIIXtvGu9mBk",
+          "created_at": "2026-12-04T20:27:50.545Z",
+          "completed_at": "2026-12-04T20:31:23.771Z",
+          "prompt": "Landing page for a note-taking application that is essentially a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 10685,
+            "completion_tokens": 31875,
+            "images_generated": 0
+          },
+          "title": "Logseq \u2014 The ultimate second brain"
+        },
+        {
+          "id": "gen_cMCPHpZyMlhc1pYlXj9yRA91",
+          "created_at": "2026-12-04T20:27:51.035Z",
+          "completed_at": "2026-12-04T20:30:32.203Z",
+          "prompt": "Landing page for a note-taking application that is essentially a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 10548,
+            "completion_tokens": 28170,
+            "images_generated": 0
+          },
+          "title": "lin \u2014 Your Second Brain"
+        }
+      ],
+      "init": {
+        "model": "claude-fable-5-2",
+        "skills": [
+          "juice",
+          "design",
+          "doctor",
+          "plugin-authoring"
+        ],
+        "mcp_servers": [
+          "browser",
+          "juice"
+        ],
+        "claude_code_version": "2.1.337"
+      },
+      "toolCalls": {
+        "Skill": 1,
+        "ToolSearch": 2,
+        "Bash": 29,
+        "mcp__juice__create_generation": 2,
+        "mcp__juice__wait_for_generation": 6,
+        "mcp__juice__get_generation_download_url": 5,
+        "mcp__browser__browser_resize": 1,
+        "mcp__browser__browser_navigate": 1,
+        "mcp__browser__browser_run_code_unsafe": 7,
+        "Read": 7,
+        "Write": 9
+      },
+      "result": {
+        "num_turns": 76,
+        "duration_ms": 1688509,
+        "total_cost_usd": 5.345503,
+        "usage": {
+          "input_tokens": 90,
+          "cache_creation_input_tokens": 156477,
+          "cache_read_input_tokens": 4519955,
+          "output_tokens": 48429,
+          "output_tokens_details": {
+            "thinking_tokens": 17538
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 156477,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 952,
+              "cache_read_input_tokens": 173128,
+              "cache_creation_input_tokens": 1060,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1060
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      }
+    },
+    "opus-5-5": {
+      "label": "Opus 5.5",
+      "invocation": {
+        "harness": "claude",
+        "exe": "/home/dara/.local/share/claude/versions/2.1.337",
+        "version": "2.1.337 (Claude Code)",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "wrapper": "sudo unshare --mount; mount --bind empty-etc over /etc/codex and /etc/claude-code; read-only empty folder over /home/dara/.claude, .agents and .gemini; mount --bind <run>/tmp /tmp; setpriv --reuid=dara --regid=dara --init-groups; env -i",
+        "argv": [
+          "-p",
+          "--model",
+          "claude-opus-5-5",
+          "--effort",
+          "high",
+          "--strict-mcp-config",
+          "--mcp-config",
+          "/home/dara/Code/bench-juice-skill/opus-5-5/mcp.json",
+          "--dangerously-skip-permissions",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "promptFile": "/home/dara/Code/bench-juice-skill/prompts/opus-5-5.txt",
+        "promptSha256": "955aa8273019255ed1b75480c221942ce6dbc03be0e434000aa58e244d8f4c77",
+        "env": [
+          "HOME=/home/dara/Code/bench-juice-skill/opus-5-5/home",
+          "TMPDIR=/home/dara/Code/bench-juice-skill/opus-5-5/tmp",
+          "PATH=/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
+          "SHELL=/bin/bash",
+          "LANG=C.UTF-8",
+          "TERM=dumb",
+          "USER=dara",
+          "CHROME_PATH=/home/dara/Code/bench-juice-skill/ms-playwright/chromium-1247/chrome-linux64/chrome",
+          "PLAYWRIGHT_BROWSERS_PATH=/home/dara/Code/bench-juice-skill/ms-playwright",
+          "npm_config_cache=/home/dara/Code/bench-juice-skill/npm-cache",
+          "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1",
+          "CLAUDE_CODE_SYNC_SKILLS=0",
+          "CLAUDE_CODE_SYNC_PLUGINS=0",
+          "CLAUDE_CODE_DISABLE_POLICY_SKILLS=1",
+          "DISABLE_AUTOUPDATER=1",
+          "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1"
+        ]
+      },
+      "started": "2026-12-04T21:08:14.707Z",
+      "finished": "2026-12-04T21:18:04.108Z",
+      "exitCode": 0,
+      "juiceJobs": [
+        {
+          "id": "gen_CeEOz20177J25wFlBMNy2qPO",
+          "created_at": "2026-12-04T21:08:22.335Z",
+          "completed_at": "2026-12-04T21:11:01.750Z",
+          "prompt": "Design the landing page for a note-taking application that works essentially as a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 10419,
+            "completion_tokens": 24117,
+            "images_generated": 1
+          },
+          "title": "Synapse \u2014 A note-taking app that thinks with you"
+        },
+        {
+          "id": "gen_BcZek4ayvPd4T06rxa3HeQCK",
+          "created_at": "2026-12-04T21:08:22.335Z",
+          "completed_at": "2026-12-04T21:12:12.997Z",
+          "prompt": "Design the landing page for a note-taking application that works essentially as a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 11064,
+            "completion_tokens": 33720,
+            "images_generated": 1
+          },
+          "title": "Memoize \u2014 Your new second brain"
+        },
+        {
+          "id": "gen_XZ6e6f-u6hRvnvTqgUaUE6wC",
+          "created_at": "2026-12-04T21:08:22.335Z",
+          "completed_at": "2026-12-04T21:12:00.379Z",
+          "prompt": "Design the landing page for a note-taking application that works essentially as a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 10708,
+            "completion_tokens": 30977,
+            "images_generated": 3
+          },
+          "title": "Notesnook \u2014 Your digital space for your mind."
+        },
+        {
+          "id": "gen_lplB0SMEprPaGs_JiBDYsMNS",
+          "created_at": "2026-12-04T21:08:22.335Z",
+          "completed_at": "2026-12-04T21:11:41.609Z",
+          "prompt": "Design the landing page for a note-taking application that works essentially as a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 10525,
+            "completion_tokens": 30044,
+            "images_generated": 4
+          },
+          "title": "Fathom Notes \u2014 Your second brain starts here."
+        },
+        {
+          "id": "gen_eyrwr0wayjcmhKrRHPGIeHo9",
+          "created_at": "2026-12-04T21:08:22.835Z",
+          "completed_at": "2026-12-04T21:12:06.444Z",
+          "prompt": "Design the landing page for a note-taking application that works essentially as a second brain.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 10489,
+            "completion_tokens": 31409,
+            "images_generated": 4
+          },
+          "title": "Memex \u2014 Your second brain starts here."
+        },
+        {
+          "id": "gen_NptDD9-qB1dH8tCw3vT1I6g7",
+          "created_at": "2026-12-04T21:14:31.736Z",
+          "completed_at": "2026-12-04T21:17:20.191Z",
+          "prompt": "Same landing page as the reference (Fathom Notes, a note-taking app that works as a second brain). Keep everything the same. The hero sculpture image must be a clean cutout on a real transparent background (PNG/WebP with alpha), not a checkerboard pattern.",
+          "reference_ids": [
+            "gen_lplB0SMEprPaGs_JiBDYsMNS"
+          ],
+          "usage": {
+            "prompt_tokens": 23087,
+            "completion_tokens": 21156,
+            "images_generated": 1
+          },
+          "title": "Fathom Notes \u2014 Your second brain starts here."
+        },
+        {
+          "id": "gen_wFAvevcxUN6sN3YcRhSmmuUy",
+          "created_at": "2026-12-04T21:14:48.955Z",
+          "completed_at": "2026-12-04T21:17:12.689Z",
+          "prompt": "Same landing page as the reference (Memex, a note-taking app that works as a second brain). Keep everything the same. The illustration above \"Works with your favorite browsers\" must be a clean cutout on a real transparent or white background, not a checkerboard pattern.",
+          "reference_ids": [
+            "gen_eyrwr0wayjcmhKrRHPGIeHo9"
+          ],
+          "usage": {
+            "prompt_tokens": 26360,
+            "completion_tokens": 24396,
+            "images_generated": 1
+          },
+          "title": "Memex \u2014 Your second brain starts here."
+        }
+      ],
+      "init": {
+        "model": "claude-opus-5-5",
+        "skills": [
+          "juice",
+          "design",
+          "doctor",
+          "plugin-authoring"
+        ],
+        "mcp_servers": [
+          "browser",
+          "juice"
+        ],
+        "claude_code_version": "2.1.337"
+      },
+      "toolCalls": {
+        "Skill": 1,
+        "ToolSearch": 3,
+        "Bash": 19,
+        "mcp__juice__create_generation": 4,
+        "mcp__juice__wait_for_generation": 7,
+        "mcp__juice__get_generation_download_url": 7,
+        "mcp__browser__browser_resize": 1,
+        "mcp__browser__browser_navigate": 6,
+        "mcp__browser__browser_take_screenshot": 14,
+        "Read": 14,
+        "mcp__browser__browser_evaluate": 13,
+        "mcp__browser__browser_click": 2
+      },
+      "result": {
+        "num_turns": 99,
+        "duration_ms": 587433,
+        "total_cost_usd": 2.01106,
+        "usage": {
+          "input_tokens": 148,
+          "cache_creation_input_tokens": 100566,
+          "cache_read_input_tokens": 4284800,
+          "output_tokens": 17449,
+          "output_tokens_details": {
+            "thinking_tokens": 2704
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 100566,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 883,
+              "cache_read_input_tokens": 100286,
+              "cache_creation_input_tokens": 280,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 280
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      }
+    },
+    "astra-6-2": {
+      "label": "GPT-6.2 Astra",
+      "invocation": {
+        "harness": "codex",
+        "exe": "/home/dara/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+        "version": "codex-cli 0.174.0",
+        "model": "gpt-6.2-astra",
+        "effort": "xhigh",
+        "wrapper": "sudo unshare --mount; mount --bind empty-etc over /etc/codex and /etc/claude-code; read-only empty folder over /home/dara/.claude, .agents and .gemini; mount --bind <run>/tmp /tmp; setpriv --reuid=dara --regid=dara --init-groups; env -i",
+        "argv": [
+          "exec",
+          "--model",
+          "gpt-6.2-astra",
+          "-c",
+          "model_reasoning_effort=xhigh",
+          "-c",
+          "skills.bundled.enabled=false",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "apps",
+          "--disable",
+          "plugins",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "memories",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "computer_use",
+          "--dangerously-bypass-approvals-and-sandbox",
+          "--skip-git-repo-check",
+          "--json",
+          "-C",
+          "/home/dara/Code/bench-juice-skill/astra-6-2/work",
+          "-"
+        ],
+        "promptFile": "/home/dara/Code/bench-juice-skill/prompts/astra-6-2.txt",
+        "promptSha256": "8a7441f42b3459e43fb5e441069f165dc7367a2e397c36eae9e58a4f42873d51",
+        "env": [
+          "HOME=/home/dara/Code/bench-juice-skill/astra-6-2/home",
+          "TMPDIR=/home/dara/Code/bench-juice-skill/astra-6-2/tmp",
+          "PATH=/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
+          "SHELL=/bin/bash",
+          "LANG=C.UTF-8",
+          "TERM=dumb",
+          "USER=dara",
+          "CHROME_PATH=/home/dara/Code/bench-juice-skill/ms-playwright/chromium-1247/chrome-linux64/chrome",
+          "PLAYWRIGHT_BROWSERS_PATH=/home/dara/Code/bench-juice-skill/ms-playwright",
+          "npm_config_cache=/home/dara/Code/bench-juice-skill/npm-cache",
+          "CODEX_HOME=/home/dara/Code/bench-juice-skill/astra-6-2/home/.codex"
+        ]
+      },
+      "started": "2026-12-04T21:13:09.297Z",
+      "finished": "2026-12-04T21:25:18.364Z",
+      "exitCode": 0,
+      "juiceJobs": [
+        {
+          "id": "gen_mSl_epRWvv26EJza7UYbXDl0",
+          "created_at": "2026-12-04T21:13:24.681Z",
+          "completed_at": "2026-12-04T21:16:45.958Z",
+          "prompt": "Design a landing page for a note-taking application that acts as a second brain. This is one of five distinct landing page iterations. Include a little button that lets visitors switch between the five designs at /1, /2, /3, /4 and /5.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 11702,
+            "completion_tokens": 34102,
+            "images_generated": 8
+          },
+          "title": "Mem \u2014 Take notes that think along with you"
+        },
+        {
+          "id": "gen_ojfEBSHqXkXfGYmBBxyeKhtM",
+          "created_at": "2026-12-04T21:13:24.681Z",
+          "completed_at": "2026-12-04T21:17:19.456Z",
+          "prompt": "Design a landing page for a note-taking application that acts as a second brain. This is one of five distinct landing page iterations. Include a little button that lets visitors switch between the five designs at /1, /2, /3, /4 and /5.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 11346,
+            "completion_tokens": 32585,
+            "images_generated": 16
+          },
+          "title": "noties \u2014 Your second brain, built into the chat."
+        },
+        {
+          "id": "gen_mSFRoZAoilYwDEUksQrEymeg",
+          "created_at": "2026-12-04T21:13:24.681Z",
+          "completed_at": "2026-12-04T21:16:16.342Z",
+          "prompt": "Design a landing page for a note-taking application that acts as a second brain. This is one of five distinct landing page iterations. Include a little button that lets visitors switch between the five designs at /1, /2, /3, /4 and /5.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 11631,
+            "completion_tokens": 30132,
+            "images_generated": 7
+          },
+          "title": "notes.ai \u2014 The AI Enhanced Note Taking App"
+        },
+        {
+          "id": "gen_9s4YN6VOlKC2EA22iN-o8HSi",
+          "created_at": "2026-12-04T21:13:24.681Z",
+          "completed_at": "2026-12-04T21:17:17.128Z",
+          "prompt": "Design a landing page for a note-taking application that acts as a second brain. This is one of five distinct landing page iterations. Include a little button that lets visitors switch between the five designs at /1, /2, /3, /4 and /5.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 12332,
+            "completion_tokens": 33752,
+            "images_generated": 27
+          },
+          "title": "second brain. \u2014 Take notes. Capture knowledge."
+        },
+        {
+          "id": "gen_JV9rPtnfbSN6GC8AsKLlK93p",
+          "created_at": "2026-12-04T21:13:25.288Z",
+          "completed_at": "2026-12-04T21:16:40.050Z",
+          "prompt": "Design a landing page for a note-taking application that acts as a second brain. This is one of five distinct landing page iterations. Include a little button that lets visitors switch between the five designs at /1, /2, /3, /4 and /5.",
+          "reference_ids": [],
+          "usage": {
+            "prompt_tokens": 11254,
+            "completion_tokens": 32764,
+            "images_generated": 11
+          },
+          "title": "Notesnook \u2014 Build your personal second brain"
+        }
+      ],
+      "toolCalls": {
+        "command_execution": 61,
+        "mcp:juice:create_generation": 2,
+        "mcp:juice:wait_for_generation": 7,
+        "mcp:juice:get_generation_download_url": 5
+      },
+      "usage": {
+        "input_tokens": 4372928,
+        "cached_input_tokens": 4286080,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 18711,
+        "reasoning_output_tokens": 3869
+      }
+    }
+  }
+}

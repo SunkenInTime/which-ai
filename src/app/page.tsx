@@ -20,6 +20,7 @@ export default function HomePage() {
     "without-design-skill",
     "with-taste-skill",
     "with-gemini-design-skill",
+    "with-juice",
     "miscellaneous",
   ] as const;
   const generationPrompt =

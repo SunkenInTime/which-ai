@@ -7,6 +7,7 @@ import type { GalleryEntry, GalleryGroupSlug } from "@/lib/gallery-types";
 import {
   ANTHROPIC_FRONTEND_DESIGN_SKILL_URL,
   GEMINI_FRONTEND_DESIGN_SKILL_URL,
+  JUICE_AGENT_PLUGIN_URL,
   UNCODEXIFY_SKILL_URL,
 } from "@/lib/gallery-anthropic-skill";
 import { GalleryCard } from "@/components/gallery/gallery-card";
@@ -91,6 +92,18 @@ export function GalleryGroupSection({
           className="underline decoration-2 decoration-[var(--gallery-text-tertiary)] underline-offset-[6px] transition-colors hover:text-[var(--gallery-accent)] hover:decoration-[var(--gallery-accent)]"
         >
           Gemini Design Skill
+        </Link>
+      </>
+    ) : group === "with-juice" ? (
+      <>
+        With{" "}
+        <Link
+          href={JUICE_AGENT_PLUGIN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-2 decoration-[var(--gallery-text-tertiary)] underline-offset-[6px] transition-colors hover:text-[var(--gallery-accent)] hover:decoration-[var(--gallery-accent)]"
+        >
+          Juice
         </Link>
       </>
     ) : group === "miscellaneous" ? (

@@ -1,0 +1,31 @@
+{
+  "group": "with-juice",
+  "model": "gpt-6.2-astra",
+  "familyPrefix": "Astra Juice",
+  "hashes": "astra-6-2.import-sha256.json",
+  "pages": {
+    "1": {
+      "html": "../../../src/variants/with-juice/gpt-6.2-astra/source/designs/1.html",
+      "root": "../../../src/variants/with-juice/gpt-6.2-astra/source"
+    },
+    "2": {
+      "html": "../../../src/variants/with-juice/gpt-6.2-astra/source/designs/2.html",
+      "root": "../../../src/variants/with-juice/gpt-6.2-astra/source"
+    },
+    "3": {
+      "html": "../../../src/variants/with-juice/gpt-6.2-astra/source/designs/3.html",
+      "root": "../../../src/variants/with-juice/gpt-6.2-astra/source"
+    },
+    "4": {
+      "html": "../../../src/variants/with-juice/gpt-6.2-astra/source/designs/4.html",
+      "root": "../../../src/variants/with-juice/gpt-6.2-astra/source"
+    },
+    "5": {
+      "html": "../../../src/variants/with-juice/gpt-6.2-astra/source/designs/5.html",
+      "root": "../../../src/variants/with-juice/gpt-6.2-astra/source"
+    }
+  },
+  "remove": [
+    "<nav aria-label=\"(?:Switch landing page design|Design iterations)\"[\\s\\S]*?</nav>"
+  ]
+}

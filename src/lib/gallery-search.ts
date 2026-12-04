@@ -70,6 +70,7 @@ const GROUP_ALIASES: Record<GalleryGroupSlug, string[]> = {
   "with-design-skill": ["design skill", "frontend design", "frontend-design", "anthropic skill", "skill"],
   "with-taste-skill": ["taste", "taste skill", "tasteskill", "skill"],
   "with-gemini-design-skill": ["gemini skill", "gemini design skill", "gemini-frontend-design", "skill"],
+  "with-juice": ["juice", "with juice", "juice skill", "juice plugin", "tryjuice", "taste model", "skill"],
   "without-design-skill": ["baseline", "no skill", "raw", "vanilla", "plain"],
   miscellaneous: ["uncodexify", "misc", "skill"],
 };

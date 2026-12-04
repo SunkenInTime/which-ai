@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>noties — Your second brain, built into the chat.</title>
+
+
+<link href="/designs/fonts/1.css" rel="stylesheet"/>
+<style>
+  :root {
+    --bg-page: #ffffff;
+    --bg-panel: #e8e8e8;
+    --bg-char-card: #efefef;
+    --bg-gallery-card: #eeeeee;
+    --bg-notie: #f4f3f4;
+    --ink-primary: #080808;
+    --ink-black: #000000;
+    --ink-white: #ffffff;
+    --ink-social: #111111;
+    --ink-tab-line: #222222;
+    --muted-nav: #888888;
+    --muted-copy: #999999;
+    --muted-sub: #aaaaaa;
+    --muted-tab: #777777;
+    --muted-placeholder: #666666;
+    --dot-1: #333333;
+    --dot-2: #258470;
+    --dot-3: #7854f6;
+    --dot-4: #e4d517;
+    --dot-5: #d7328f;
+    --border-notie: #dddddd;
+    --border-thought: #cccccc;
+    --border-avatar: #bbbbbb;
+    --img-notie: #d8d8d8;
+    --img-gallery: #d4d4d4;
+    --phone-bezel: #141414;
+    --phone-ring: #9a9a9a;
+    --phone-btn: #888888;
+    --phone-island: #111111;
+    --phone-screen: #f5f5f5;
+    --phone-chip: #e6e6e6;
+    --phone-input: #f2f2f2;
+    --phone-outgoing: #b7dde6;
+    --phone-time: #444444;
+    --col-width: 980px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    background: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.6px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--col-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Header */
+  .site-header {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .wordmark {
+    font-size: 26px;
+    line-height: 30px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    color: var(--ink-primary);
+  }
+
+  .nav-pill {
+    background: var(--bg-page);
+    border-radius: 40px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-pill a {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    color: var(--muted-nav);
+    transition: color 150ms ease;
+  }
+
+  .nav-pill a:hover {
+    color: var(--ink-primary);
+  }
+
+  .btn-signup {
+    background: var(--ink-black);
+    color: var(--ink-white);
+    font-size: 15px;
+    line-height: 18px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    border-radius: 35px;
+    padding: 8px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 200ms ease;
+  }
+
+  .btn-signup:active {
+    transform: scale(0.97);
+    transition-duration: 120ms;
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 97px;
+    text-align: center;
+  }
+
+  .hero-headline {
+    font-size: 76px;
+    line-height: 84px;
+    font-weight: 400;
+    letter-spacing: -3px;
+    color: var(--ink-primary);
+  }
+
+  .hero-headline .line-mask {
+    display: block;
+    overflow: hidden;
+  }
+
+  .hero-headline .line-inner {
+    display: block;
+  }
+
+  .hero-lead {
+    margin-top: 30px;
+    font-size: 18px;
+    line-height: 23px;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+    color: var(--muted-copy);
+  }
+
+  .hero-actions {
+    margin-top: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-chat {
+    background: var(--ink-black);
+    color: var(--ink-white);
+    border-radius: 30px;
+    padding: 15px 20px;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 200ms ease;
+  }
+
+  .btn-chat:active {
+    transform: scale(0.97);
+    transition-duration: 120ms;
+  }
+
+  .btn-chat svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  /* Character Tray */
+  .char-tray {
+    margin-top: 95px;
+    width: 100%;
+    height: 385px;
+    background: var(--bg-panel);
+    border-radius: 25px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .char-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: max-content;
+    transform: translateX(-25px);
+  }
+
+  .char-card {
+    width: 215px;
+    height: 310px;
+    background: var(--bg-char-card);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 12px 22px;
+    flex-shrink: 0;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .char-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .char-card--first {
+    margin-left: -45px;
+  }
+
+  .char-card--last {
+    margin-right: -20px;
+  }
+
+  .char-card-img-wrap {
+    width: 100%;
+    aspect-ratio: 1.6 / 1;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--img-notie);
+    margin-top: 24px;
+  }
+
+  .char-card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .char-card-label {
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+    color: var(--ink-primary);
+    text-align: center;
+  }
+
+  /* Chapters */
+  .chapter {
+    margin-top: 175px;
+  }
+
+  .chapter--personal {
+    margin-top: 205px;
+  }
+
+  .chapter-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .chapter--centered .chapter-dot {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .chapter-heading-wrap {
+    margin-top: 30px;
+    overflow: hidden;
+  }
+
+  .chapter-heading {
+    font-size: 56px;
+    line-height: 62px;
+    font-weight: 400;
+    letter-spacing: -2px;
+    color: var(--ink-primary);
+  }
+
+  .chapter-heading .w-500 {
+    font-weight: 500;
+  }
+
+  .chapter--centered .chapter-heading {
+    text-align: center;
+  }
+
+  .chapter-sub {
+    margin-top: 28px;
+    font-size: 18px;
+    line-height: 23px;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+    color: var(--muted-copy);
+  }
+
+  /* Notie Card Pattern */
+  .notie-card {
+    background: var(--bg-notie);
+    border: 1px solid var(--border-notie);
+    border-radius: 22px;
+    padding: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    text-align: left;
+  }
+
+  .notie-img {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--img-notie);
+  }
+
+  .notie-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .notie-title {
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+    color: var(--ink-primary);
+    margin-top: 15px;
+  }
+
+  .notie-card--no-img .notie-title {
+    margin-top: 6px;
+  }
+
+  .notie-date {
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    color: var(--muted-copy);
+    margin-top: 5px;
+  }
+
+  .notie-body {
+    font-size: 16px;
+    line-height: 21px;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+    color: var(--ink-primary);
+    margin-top: 20px;
+  }
+
+  /* Thoughts Panel */
+  .thoughts-panel {
+    margin-top: 100px;
+    width: 100%;
+    height: 850px;
+    background: var(--bg-panel);
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thought-notie {
+    position: absolute;
+    will-change: transform, opacity;
+  }
+
+  .thought-notie--our {
+    width: 44%;
+    top: 130px;
+    right: 12%;
+    transform: rotate(11deg);
+    z-index: 2;
+  }
+
+  .thought-notie--our .notie-img {
+    aspect-ratio: 1.6 / 1;
+  }
+
+  .thought-notie--meet {
+    width: 30%;
+    top: 400px;
+    left: 15%;
+    transform: rotate(-12deg);
+    z-index: 1;
+  }
+
+  .thought-notie--meet .notie-img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .thought-notie--hey {
+    width: 27%;
+    top: 500px;
+    right: 10%;
+    transform: rotate(10deg);
+    z-index: 3;
+  }
+
+  .thought-notie--hey .notie-img {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Thought Tabs */
+  .thought-tabs-wrap {
+    margin-top: 55px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .thought-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 55px;
+    position: relative;
+  }
+
+  .thought-tab {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    color: var(--muted-tab);
+    padding-bottom: 6px;
+    transition: color 150ms ease;
+    position: relative;
+  }
+
+  .thought-tab.is-active,
+  .thought-tab:hover {
+    color: var(--ink-primary);
+  }
+
+  .thought-tab-underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--ink-tab-line);
+    transition: transform 220ms ease-in-out, width 220ms ease-in-out;
+    pointer-events: none;
+  }
+
+  /* Home Chapter */
+  .home-notie-wrap {
+    margin-top: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .home-notie {
+    width: 350px;
+    min-height: 400px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-notie .notie-body {
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  .home-caption {
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 23px;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+    color: var(--muted-copy);
+    text-align: center;
+  }
+
+  /* Customize Chapter - Profile Card */
+  .profile-card {
+    margin-top: 100px;
+    width: 100%;
+    height: 290px;
+    border-radius: 20px;
+    background: radial-gradient(circle at 82% 18%, #302a3c 0%, #191a22 72%);
+    color: var(--ink-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+  }
+
+  .profile-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 1px solid var(--border-avatar);
+    overflow: hidden;
+    background: #2b2935;
+    flex-shrink: 0;
+  }
+
+  .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .profile-name {
+    margin-top: 18px;
+    font-size: 23px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    color: var(--ink-white);
+  }
+
+  .profile-sub {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    color: var(--muted-sub);
+  }
+
+  .profile-controls {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .profile-icon-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .profile-icon-btn {
+    color: var(--ink-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+    transition: opacity 150ms ease;
+  }
+
+  .profile-icon-btn:hover,
+  .profile-icon-btn.is-active {
+    opacity: 1;
+  }
+
+  .profile-icon-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .profile-divider {
+    width: 1px;
+    height: 14px;
+    background: #666666;
+  }
+
+  .profile-mode-labels {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-white);
+  }
+
+  .profile-mode-labels button {
+    opacity: 0.7;
+    transition: opacity 150ms ease;
+  }
+
+  .profile-mode-labels button.is-active,
+  .profile-mode-labels button:hover {
+    opacity: 1;
+  }
+
+  .profile-socials {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .profile-social-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: var(--ink-white);
+    color: var(--ink-social);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 150ms ease;
+  }
+
+  .profile-social-badge:hover {
+    transform: translateY(-2px);
+  }
+
+  .profile-social-badge svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Space to think - Gallery */
+  .gallery-panel {
+    margin-top: 100px;
+    width: 100%;
+    height: 450px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px;
+  }
+
+  .gallery-card {
+    position: absolute;
+    background: var(--bg-gallery-card);
+    border: 1px solid var(--border-notie);
+    border-radius: 22px;
+    padding: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .gallery-card:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11);
+    z-index: 10 !important;
+  }
+
+  .gallery-card .notie-img {
+    aspect-ratio: 1.25 / 1;
+    background: var(--img-gallery);
+  }
+
+  .gallery-card .notie-title {
+    font-size: 14px;
+    line-height: 18px;
+    margin-top: 10px;
+  }
+
+  .gallery-card .notie-body {
+    font-size: 13px;
+    line-height: 17px;
+    margin-top: 10px;
+  }
+
+  /* Back row */
+  .g-card-1 { width: 18%; left: 6%;  top: 70px;  transform: rotate(-10deg); z-index: 1; }
+  .g-card-2 { width: 20%; left: 25%; top: 55px;  transform: rotate(10deg);  z-index: 2; }
+  .g-card-3 { width: 20%; left: 47%; top: 65px;  transform: rotate(-10deg); z-index: 1; }
+  /* Front row */
+  .g-card-4 { width: 18%; left: 14%; top: 200px; transform: rotate(10deg);  z-index: 4; }
+  .g-card-5 { width: 20%; left: 38%; top: 190px; transform: rotate(-10deg); z-index: 5; }
+  .g-card-6 { width: 19%; left: 60%; top: 185px; transform: rotate(10deg);  z-index: 6; }
+
+  .g-card-1:hover { transform: rotate(-10deg) translateY(-4px); }
+  .g-card-2:hover { transform: rotate(10deg) translateY(-4px); }
+  .g-card-3:hover { transform: rotate(-10deg) translateY(-4px); }
+  .g-card-4:hover { transform: rotate(10deg) translateY(-4px); }
+  .g-card-5:hover { transform: rotate(-10deg) translateY(-4px); }
+  .g-card-6:hover { transform: rotate(10deg) translateY(-4px); }
+
+  /* Personal Chapter */
+  .personal-split {
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 50px;
+    align-items: center;
+  }
+
+  .personal-notie {
+    width: 380px;
+    max-width: 100%;
+    justify-self: center;
+  }
+
+  .personal-notie .notie-img {
+    aspect-ratio: 1.6 / 1;
+  }
+
+  .phone-slot {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Phone Hardware Frame */
+  .phone-frame {
+    width: 290px;
+    height: 610px;
+    aspect-ratio: 290 / 610;
+    background: var(--phone-bezel);
+    border-radius: 45px;
+    padding: 10px;
+    border: 2px solid var(--phone-ring);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .phone-side-btn {
+    position: absolute;
+    background: var(--phone-btn);
+    width: 3px;
+    border-radius: 2px;
+  }
+
+  .phone-side-btn--l1 { left: -5px; top: 110px; height: 28px; }
+  .phone-side-btn--l2 { left: -5px; top: 152px; height: 48px; }
+  .phone-side-btn--l3 { left: -5px; top: 210px; height: 48px; }
+  .phone-side-btn--r1 { right: -5px; top: 165px; height: 68px; }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--phone-screen);
+    border-radius: 36px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .phone-island {
+    width: 76px;
+    height: 20px;
+    background: var(--phone-island);
+    border-radius: 12px;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+  }
+
+  .phone-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px 0;
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .phone-status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted-sub);
+  }
+
+  .phone-status-icons svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .phone-reply-row {
+    margin-top: 30px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .reply-chip {
+    background: var(--phone-chip);
+    color: var(--ink-primary);
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 400;
+    border-radius: 15px;
+    padding: 5px 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .reply-chip svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .phone-timestamp {
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 12px;
+    color: var(--phone-time);
+    text-align: center;
+  }
+
+  .phone-thread {
+    margin-top: 12px;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .msg-bubble {
+    max-width: 82%;
+    padding: 9px 12px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    border-radius: 12px;
+  }
+
+  .msg-bubble--in {
+    background: var(--ink-black);
+    color: var(--ink-white);
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+  }
+
+  .msg-bubble--out {
+    background: var(--phone-outgoing);
+    color: var(--ink-primary);
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+  }
+
+  .phone-input-wrap {
+    padding: 10px 12px 18px;
+  }
+
+  .phone-input-bar {
+    background: var(--phone-input);
+    border-radius: 20px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--muted-placeholder);
+  }
+
+  .phone-input-bar svg {
+    width: 14px;
+    height: 14px;
+    color: var(--muted-placeholder);
+  }
+
+  .phone-home-indicator {
+    width: 96px;
+    height: 4px;
+    background: var(--phone-island);
+    border-radius: 4px;
+    margin: 0 auto 8px;
+  }
+
+  /* Stats Band */
+  .stats-band {
+    margin-top: 180px;
+    width: 100%;
+    background: var(--bg-panel);
+    border-radius: 25px;
+    padding: 190px 0 120px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .stats-figure {
+    font-size: 110px;
+    line-height: 110px;
+    font-weight: 400;
+    letter-spacing: -4px;
+    color: var(--ink-black);
+  }
+
+  .stats-copy {
+    margin: 10px auto 0;
+    max-width: 520px;
+    padding: 0 20px;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+    color: var(--muted-copy);
+  }
+
+  .stats-phones-viewport {
+    margin-top: 110px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .stats-phones-track {
+    display: flex;
+    gap: 30px;
+    width: max-content;
+    animation: driftPhones 81s linear infinite;
+  }
+
+  .stats-phones-viewport:hover .stats-phones-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes driftPhones {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-1620px); }
+  }
+
+  .mini-phone {
+    width: 240px;
+    height: 500px;
+    background: var(--phone-screen);
+    border: 1px solid var(--border-notie);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    text-align: left;
+    overflow: hidden;
+  }
+
+  .mini-phone .phone-status {
+    padding: 12px 14px 0;
+  }
+
+  .mini-phone .phone-reply-row {
+    margin-top: 18px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .mini-phone .reply-chip {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+
+  .mini-phone .phone-input-wrap {
+    padding: 10px 10px 12px;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding-top: 160px;
+    padding-bottom: 80px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr 0.8fr 1.7fr;
+    gap: 35px;
+    align-items: start;
+  }
+
+  .footer-col-title {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    color: var(--ink-primary);
+  }
+
+  .footer-links {
+    margin-top: 12px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    line-height: 22px;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    color: var(--muted-copy);
+    transition: color 150ms ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--ink-primary);
+  }
+
+  .footer-news-copy {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted-copy);
+  }
+
+  .newsletter-form {
+    margin-top: 15px;
+    width: 100%;
+    max-width: 280px;
+    height: 40px;
+    background: var(--bg-gallery-card);
+    border-radius: 25px;
+    padding: 4px 12px 4px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .newsletter-form input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 18px;
+    color: var(--ink-primary);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .newsletter-form input::placeholder {
+    color: var(--muted-placeholder);
+  }
+
+  .newsletter-form button {
+    font-size: 15px;
+    line-height: 18px;
+    font-weight: 400;
+    color: var(--ink-black);
+    flex-shrink: 0;
+    padding: 4px 6px;
+  }
+
+  .footer-socials {
+    margin-top: 35px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .footer-socials a {
+    color: var(--ink-social);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 150ms ease;
+  }
+
+  .footer-socials a:hover {
+    opacity: 0.65;
+  }
+
+  .footer-socials svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Iteration Switcher (Brief requirement: /1, /2, /3, /4, /5) */
+  .iter-switcher {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-notie);
+    border-radius: 40px;
+    padding: 5px 7px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .iter-switcher-label {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--muted-nav);
+    padding: 0 6px 0 8px;
+    letter-spacing: -0.2px;
+  }
+
+  .iter-switcher a {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--muted-tab);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .iter-switcher a:hover {
+    color: var(--ink-primary);
+    background: var(--bg-gallery-card);
+  }
+
+  .iter-switcher a.is-current {
+    background: var(--ink-black);
+    color: var(--ink-white);
+  }
+
+  /* Motion Initial & Active States (applied only when .js-anim is on html) */
+  .js-anim .hero-headline .line-inner {
+    transform: translateY(30px);
+    opacity: 0;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease;
+  }
+  .js-anim.is-loaded .hero-headline .line-inner {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .js-anim.is-loaded .hero-headline .line-mask:nth-child(2) .line-inner {
+    transition-delay: 120ms;
+  }
+
+  .js-anim .hero-fade {
+    transform: translateY(8px);
+    opacity: 0;
+    transition: transform 500ms ease-out 450ms, opacity 500ms ease-out 450ms;
+  }
+  .js-anim.is-loaded .hero-fade {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .js-anim .char-tray {
+    transform: translateY(24px);
+    opacity: 0;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 600ms, opacity 700ms ease 600ms;
+  }
+  .js-anim.is-loaded .char-tray {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .js-anim .char-card {
+    transform: scale(1.04);
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+  }
+  .js-anim.is-loaded .char-card {
+    transform: scale(1);
+  }
+  .js-anim.is-loaded .char-card[data-order="0"] { transition-delay: 680ms; }
+  .js-anim.is-loaded .char-card[data-order="1"] { transition-delay: 750ms; }
+  .js-anim.is-loaded .char-card[data-order="2"] { transition-delay: 820ms; }
+
+  /* Scroll reveals */
+  .js-anim .reveal-chapter .chapter-dot {
+    transform: scale(0);
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js-anim .reveal-chapter.is-visible .chapter-dot {
+    transform: scale(1);
+  }
+
+  .js-anim .reveal-chapter .chapter-heading {
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 180ms, opacity 600ms ease 180ms;
+  }
+  .js-anim .reveal-chapter.is-visible .chapter-heading {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Signature Thoughts Panel */
+  .js-anim .thoughts-panel .thought-notie--our {
+    transform: rotate(6deg) translateY(16px);
+    opacity: 0;
+    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
+  }
+  .js-anim .thoughts-panel.is-visible .thought-notie--our {
+    transform: rotate(11deg) translateY(0);
+    opacity: 1;
+  }
+
+  .js-anim .thoughts-panel .thought-notie--meet {
+    transform: rotate(-8deg) translateY(16px);
+    opacity: 0;
+    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 180ms, opacity 600ms ease 180ms;
+  }
+  .js-anim .thoughts-panel.is-visible .thought-notie--meet {
+    transform: rotate(-12deg) translateY(0);
+    opacity: 1;
+  }
+
+  .js-anim .thoughts-panel .thought-notie--hey {
+    transform: rotate(6deg) translateY(16px);
+    opacity: 0;
+    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 360ms, opacity 600ms ease 360ms;
+  }
+  .js-anim .thoughts-panel.is-visible .thought-notie--hey {
+    transform: rotate(10deg) translateY(0);
+    opacity: 1;
+  }
+
+  /* Space to think gallery */
+  .js-anim .gallery-panel .gallery-card {
+    opacity: 0;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease, box-shadow 200ms ease;
+  }
+  .js-anim .gallery-panel .g-card-1 { transform: rotate(-10deg) scale(1.03); }
+  .js-anim .gallery-panel .g-card-2 { transform: rotate(10deg) scale(1.03); transition-delay: 80ms; }
+  .js-anim .gallery-panel .g-card-3 { transform: rotate(-10deg) scale(1.03); transition-delay: 160ms; }
+  .js-anim .gallery-panel .g-card-4 { transform: rotate(10deg) scale(1.03); transition-delay: 280ms; }
+  .js-anim .gallery-panel .g-card-5 { transform: rotate(-10deg) scale(1.03); transition-delay: 360ms; }
+  .js-anim .gallery-panel .g-card-6 { transform: rotate(10deg) scale(1.03); transition-delay: 440ms; }
+
+  .js-anim .gallery-panel.is-visible .g-card-1 { transform: rotate(-10deg) scale(1); opacity: 1; }
+  .js-anim .gallery-panel.is-visible .g-card-2 { transform: rotate(10deg) scale(1); opacity: 1; }
+  .js-anim .gallery-panel.is-visible .g-card-3 { transform: rotate(-10deg) scale(1); opacity: 1; }
+  .js-anim .gallery-panel.is-visible .g-card-4 { transform: rotate(10deg) scale(1); opacity: 1; }
+  .js-anim .gallery-panel.is-visible .g-card-5 { transform: rotate(-10deg) scale(1); opacity: 1; }
+  .js-anim .gallery-panel.is-visible .g-card-6 { transform: rotate(10deg) scale(1); opacity: 1; }
+
+  /* Personal split reveal */
+  .js-anim .personal-split .personal-notie {
+    transform: translateX(-32px);
+    opacity: 0;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
+  }
+  .js-anim .personal-split.is-visible .personal-notie {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .js-anim .personal-split .phone-slot {
+    transform: translateY(32px);
+    opacity: 0;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 600ms ease 120ms;
+  }
+  .js-anim .personal-split.is-visible .phone-slot {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 150ms !important;
+      transition-delay: 0ms !important;
+    }
+    .stats-phones-track {
+      animation: none !important;
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .container {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .container {
+      padding-left: 22px;
+      padding-right: 22px;
+    }
+
+    .site-header {
+      height: auto;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .wordmark {
+      font-size: 24px;
+      line-height: 28px;
+    }
+
+    .nav-pill {
+      padding: 10px;
+      gap: 15px;
+    }
+
+    .btn-signup {
+      font-size: 13px;
+    }
+
+    .hero {
+      padding-top: 56px;
+    }
+
+    .hero-headline {
+      font-size: 44px;
+      line-height: 48px;
+      letter-spacing: -1.8px;
+    }
+
+    .hero-lead,
+    .chapter-sub,
+    .home-caption,
+    .stats-copy {
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    .chapter-heading {
+      font-size: 36px;
+      line-height: 42px;
+      letter-spacing: -1.2px;
+    }
+
+    .char-tray {
+      height: 240px;
+      margin-top: 60px;
+    }
+
+    .char-row {
+      gap: 15px;
+    }
+
+    .char-card {
+      width: 145px;
+      height: 196px;
+      border-radius: 18px;
+      padding: 12px 8px 14px;
+    }
+
+    .char-card-label {
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    .thoughts-panel {
+      height: 650px;
+    }
+
+    .thought-notie--our { width: 45%; right: 6%; top: 70px; }
+    .thought-notie--meet { width: 42%; left: 6%; top: 290px; }
+    .thought-notie--hey { width: 34%; right: 6%; top: 380px; }
+
+    .thought-tabs {
+      gap: 28px;
+    }
+
+    .home-notie {
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .gallery-card {
+      width: 26% !important;
+    }
+
+    .personal-split {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .stats-band {
+      padding: 120px 0 80px;
+    }
+
+    .stats-figure {
+      font-size: 85px;
+      line-height: 88px;
+      letter-spacing: -3px;
+    }
+
+    .mini-phone {
+      width: 200px;
+      height: 420px;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
+    }
+
+    .footer-brand,
+    .footer-newsletter {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+<link href="/designs/quick-note.css" rel="stylesheet"/><link href="data:," rel="icon"/></head>
+<body>
+<!-- Header -->
+<header class="container site-header">
+<a class="wordmark" href="#">noties</a>
+<nav aria-label="Primary" class="nav-pill">
+<a href="#home">Home</a>
+<a href="#manifesto">Manifesto</a>
+<a href="#chat">Chat preview</a>
+</nav>
+<a class="btn-signup" href="#quick-note">Try a note</a>
+</header>
+<main>
+<!-- Hero -->
+<section class="container hero" id="home">
+<h1 class="hero-headline">
+<span class="line-mask"><span class="line-inner">Your second brain,</span></span>
+<span class="line-mask"><span class="line-inner">built into the chat.</span></span>
+</h1>
+<p class="hero-lead hero-fade">Notes that capture the way you think — fast capture, smart organization, instant recall.</p>
+<div class="hero-actions hero-fade" id="download">
+<a class="btn-chat" href="#quick-note">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1.1-4.2A8.5 8.5 0 1 1 21 11.5z"></path>
+<path d="M9.5 9.5c.3 1.5 1.8 3.5 3.5 4.2l1.2-1.2 1.8.8-.6 1.7c-2.6-.3-5.3-3-5.9-5.5l1.2-.8.8 1.5-2 .3z"></path>
+</svg>
+<span>Capture a thought </span>
+</a>
+<a class="btn-chat" href="#chat">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M21 4L3 11l6.5 2.5L19 6l-7 9.5V20l3.2-2.8L19 19l2-15z"></path>
+</svg>
+<span>Explore the chat </span>
+</a>
+</div>
+<!-- Character Tray -->
+<div class="char-tray">
+<div class="char-row">
+<article class="char-card char-card--first" data-order="2">
+<div class="char-card-img-wrap">
+<img alt="illustration: A rendered grey brain on a pale neutral ground, soft studio light, monochrome" data-img="0" src="/designs/images/1/0.jpg"/>
+</div>
+<p class="char-card-label">On the Brain</p>
+</article>
+<article class="char-card" data-order="1">
+<div class="char-card-img-wrap">
+<img alt="illustration: A smiling yellow cartoon face with big white eyes, black rectangular glasses and a small black nose, flat colour with a soft shadow" data-img="1" src="/designs/images/1/1.jpg"/>
+</div>
+<p class="char-card-label">Hello Friend</p>
+</article>
+<article class="char-card" data-order="0">
+<div class="char-card-img-wrap">
+<img alt="illustration: A glossy purple cube turned on its corner, with a white cartoon face of two oval eyes and a curved smile on its front" data-img="2" src="/designs/images/1/2.jpg"/>
+</div>
+<p class="char-card-label">Hey Cube</p>
+</article>
+<article class="char-card" data-order="1">
+<div class="char-card-img-wrap">
+<img alt="illustration: A bright yellow star with rounded points and a cheerful black-eyed smiling face, flat with gentle shading" data-img="3" src="/designs/images/1/3.jpg"/>
+</div>
+<p class="char-card-label">Future Self</p>
+</article>
+<article class="char-card char-card--last" data-order="2">
+<div class="char-card-img-wrap">
+<img alt="illustration: A small yellow face peeking over the bottom edge of a black smartphone rising from the lower edge" data-img="4" src="/designs/images/1/4.jpg"/>
+</div>
+<p class="char-card-label">Hello Friend</p>
+</article>
+</div>
+</div>
+</section>
+<!-- Chapter 1: What noties are -->
+<section class="container chapter reveal-chapter" id="manifesto">
+<span class="chapter-dot" style="background: var(--dot-1);"></span>
+<div class="chapter-heading-wrap">
+<h2 class="chapter-heading">What noties <span class="w-500">are</span></h2>
+</div>
+<p class="chapter-sub">The way we communicate has changed. Noties meet you where you are.</p>
+<div class="thoughts-panel reveal-block">
+<article class="notie-card thought-notie thought-notie--our">
+<div class="notie-img">
+<img alt="illustration: Hands in a dark sleeve holding a black smartphone up toward a large white speech bubble floating above it" data-img="5" loading="lazy" src="/designs/images/1/5.jpg"/>
+</div>
+<h3 class="notie-title">Our Noties</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+<article class="notie-card thought-notie thought-notie--meet">
+<div class="notie-img">
+<img alt="illustration: A yellow cartoon character with dot eyes and a straight mouth holding a small white speech bubble" data-img="6" loading="lazy" src="/designs/images/1/6.jpg"/>
+</div>
+<h3 class="notie-title">Meet Noties</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+<article class="notie-card thought-notie thought-notie--hey">
+<div class="notie-img">
+<img alt="illustration: The smiling yellow face with black rectangular glasses, looking straight ahead" data-img="7" loading="lazy" src="/designs/images/1/7.jpg"/>
+</div>
+<h3 class="notie-title">Hey You</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+</div>
+<div class="thought-tabs-wrap">
+<div aria-label="Notie categories" class="thought-tabs" role="tablist">
+<button aria-selected="true" class="thought-tab is-active" role="tab" type="button">Thoughts</button>
+<button aria-selected="false" class="thought-tab" role="tab" type="button">Ideas</button>
+<button aria-selected="false" class="thought-tab" role="tab" type="button">People</button>
+<button aria-selected="false" class="thought-tab" role="tab" type="button">Places</button>
+<span aria-hidden="true" class="thought-tab-underline"></span>
+</div>
+</div>
+</section>
+<!-- Chapter 2: A new home for your thoughts -->
+<section class="container chapter chapter--centered reveal-chapter">
+<span class="chapter-dot" style="background: var(--dot-2);"></span>
+<div class="chapter-heading-wrap">
+<h2 class="chapter-heading">A new home for your thoughts</h2>
+</div>
+<div class="home-notie-wrap">
+<article class="notie-card notie-card--no-img home-notie">
+<h3 class="notie-title">Hey You</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+<p class="home-caption">A calm, focused space where your ideas finally make sense.</p>
+</div>
+</section>
+<!-- Chapter 3: Customize your experience -->
+<section class="container chapter chapter--centered reveal-chapter">
+<span class="chapter-dot" style="background: var(--dot-3);"></span>
+<div class="chapter-heading-wrap">
+<h2 class="chapter-heading">Customize your experience</h2>
+</div>
+<div class="profile-card">
+<div class="profile-avatar">
+<img alt="A square head-and-shoulders portrait of a dark-haired woman in a black top with a white collar, against a clean pale grey studio backdrop" data-img="8" loading="lazy" src="/designs/images/1/8.jpg"/>
+</div>
+<h3 class="profile-name">Noties Inc.</h3>
+<p class="profile-sub">Design · Product · Engineering</p>
+<div class="profile-controls">
+<button aria-label="Light mode" class="profile-icon-btn" data-theme="light" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="4"></circle>
+<line x1="12" x2="12" y1="2" y2="5"></line>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+<line x1="4.93" x2="7.05" y1="4.93" y2="7.05"></line>
+<line x1="16.95" x2="19.07" y1="16.95" y2="19.07"></line>
+<line x1="2" x2="5" y1="12" y2="12"></line>
+<line x1="19" x2="22" y1="12" y2="12"></line>
+<line x1="4.93" x2="7.05" y1="19.07" y2="16.95"></line>
+<line x1="16.95" x2="19.07" y1="7.05" y2="4.93"></line>
+</svg>
+</button>
+<span aria-hidden="true" class="profile-divider"></span>
+<div class="profile-icon-group">
+<button aria-label="Dark mode" class="profile-icon-btn is-active" data-theme="dark" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path>
+</svg>
+</button>
+<button aria-label="System mode" class="profile-icon-btn" data-theme="system" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<rect height="12" rx="2" width="18" x="3" y="4"></rect>
+<line x1="8" x2="16" y1="20" y2="20"></line>
+<line x1="12" x2="12" y1="16" y2="20"></line>
+</svg>
+</button>
+</div>
+<span aria-hidden="true" class="profile-divider"></span>
+<div class="profile-mode-labels">
+<button data-theme="light" type="button">Light</button>
+<button class="is-active" data-theme="dark" type="button">Dark</button>
+<button data-theme="system" type="button">System</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Chapter 4: A space to think -->
+<section class="container chapter chapter--centered reveal-chapter">
+<span class="chapter-dot" style="background: var(--dot-4);"></span>
+<div class="chapter-heading-wrap">
+<h2 class="chapter-heading">A space to think</h2>
+</div>
+<div class="gallery-panel reveal-block" id="gallery">
+<!-- Back row -->
+<article class="gallery-card g-card-1">
+<div class="notie-img">
+<img alt="illustration: A purple cube with a happy white face lifting one corner of its mouth" data-img="9" loading="lazy" src="/designs/images/1/9.jpg"/>
+</div>
+<h3 class="notie-title">Cube's Big News</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+<article class="gallery-card g-card-2">
+<div class="notie-img">
+<img alt="A hand holding a black smartphone upright against a softly blurred warm interior, a lamp and wood behind" data-img="10" loading="lazy" src="/designs/images/1/10.jpg"/>
+</div>
+<h3 class="notie-title">Sharing is Caring</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+<article class="gallery-card g-card-3">
+<div class="notie-img">
+<img alt="illustration: A yellow star with a contented smiling face, centred on the pale ground" data-img="11" loading="lazy" src="/designs/images/1/11.jpg"/>
+</div>
+<h3 class="notie-title">Future Self</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+<!-- Front row -->
+<article class="gallery-card g-card-4">
+<div class="notie-img">
+<img alt="illustration: A purple cube with wide surprised white eyes and a small open mouth" data-img="12" loading="lazy" src="/designs/images/1/12.jpg"/>
+</div>
+<h3 class="notie-title">Celebration!</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+<article class="gallery-card g-card-5">
+<div class="notie-img">
+<img alt="illustration: A yellow face with glasses, smiling and looking sideways" data-img="13" loading="lazy" src="/designs/images/1/13.jpg"/>
+</div>
+<h3 class="notie-title">Hello Friend</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+<article class="gallery-card g-card-6">
+<div class="notie-img">
+<img alt="illustration: A small yellow character with a neutral face holding a black smartphone in both hands" data-img="14" loading="lazy" src="/designs/images/1/14.jpg"/>
+</div>
+<h3 class="notie-title">On the Brain</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+</div>
+</section>
+<!-- Chapter 5: A more personal way to take notes -->
+<section class="container chapter chapter--personal reveal-chapter" id="chat">
+<span class="chapter-dot" style="background: var(--dot-5);"></span>
+<div class="chapter-heading-wrap">
+<h2 class="chapter-heading" style="text-align: center;">A more personal way to take notes</h2>
+</div>
+<div class="personal-split reveal-block">
+<article class="notie-card personal-notie">
+<div class="notie-img">
+<img alt="illustration: The smiling yellow face with black rectangular glasses on the pale ground, wide crop" data-img="15" loading="lazy" src="/designs/images/1/15.jpg"/>
+</div>
+<h3 class="notie-title">Hey You</h3>
+<p class="notie-date">Dec 20, 2025 at 09:51</p>
+<p class="notie-body">Noties are tiny notes that live in your mind and grow with you.</p>
+</article>
+<div class="phone-slot">
+<div aria-label="Noties mobile chat interface" class="phone-frame">
+<span class="phone-side-btn phone-side-btn--l1"></span>
+<span class="phone-side-btn phone-side-btn--l2"></span>
+<span class="phone-side-btn phone-side-btn--l3"></span>
+<span class="phone-side-btn phone-side-btn--r1"></span>
+<div class="phone-screen">
+<div class="phone-island"></div>
+<div class="phone-status">
+<span>10:04</span>
+<span aria-hidden="true" class="phone-status-icons">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><line x1="4" x2="4" y1="18" y2="14"></line><line x1="9" x2="9" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="8"></line><line x1="19" x2="19" y1="18" y2="5"></line></svg>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0"></path><path d="M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19" fill="currentColor" r="1" stroke="none"></circle></svg>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="8" rx="2" width="16" x="3" y="8"></rect><line x1="21" x2="21" y1="11" y2="13"></line></svg>
+</span>
+</div>
+<div class="phone-reply-row">
+<span class="reply-chip">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><line x1="12" x2="12" y1="3" y2="5"></line><line x1="12" x2="12" y1="19" y2="21"></line></svg>
+                  Auto
+                </span>
+<span class="reply-chip">P</span>
+<span class="reply-chip">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect><circle cx="9" cy="9" r="1.5"></circle><path d="M20 15l-5-5-7 7"></path></svg>
+                  Frame
+                </span>
+<span class="reply-chip">+</span>
+</div>
+<div class="phone-timestamp">10:04</div>
+<div class="phone-thread">
+<div class="msg-bubble msg-bubble--in">Hey! Want me to turn this into a Notie?</div>
+<div class="msg-bubble msg-bubble--out">Yes, save it to my workspace please</div>
+<div class="msg-bubble msg-bubble--in">Done! It’s in your workspace now.</div>
+</div>
+<div class="phone-input-wrap">
+<div class="phone-input-bar">
+<span>Message</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<rect height="11" rx="3" width="6" x="9" y="3"></rect>
+<path d="M5 11a7 7 0 0 0 14 0"></path>
+<line x1="12" x2="12" y1="18" y2="21"></line>
+</svg>
+</div>
+</div>
+<div class="phone-home-indicator"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Band (Full Width) -->
+<section class="stats-band">
+<p class="stats-copy">Designed for the way you think — quick capture, smart organization, and instant recall, all in one calm space.</p>
+<div class="stats-phones-viewport">
+<div class="stats-phones-track" id="statsPhonesTrack">
+<!-- Set 1: 6 screens -->
+<div class="mini-phone">
+<div class="phone-status"><span>10:04</span><span class="phone-status-icons"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="4" x2="4" y1="18" y2="14"></line><line x1="9" x2="9" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="8"></line><line x1="19" x2="19" y1="18" y2="5"></line></svg><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="8" rx="2" width="16" x="3" y="8"></rect></svg></span></div>
+<div class="phone-reply-row"><span class="reply-chip">Auto</span><span class="reply-chip">P</span><span class="reply-chip">Frame</span><span class="reply-chip">+</span></div>
+<div class="phone-timestamp">10:04</div>
+<div class="phone-thread">
+<div class="msg-bubble msg-bubble--in">Hey! Want me to turn this into a Notie?</div>
+<div class="msg-bubble msg-bubble--out">Yes, save it to my workspace please</div>
+<div class="msg-bubble msg-bubble--in">Done! It’s in your workspace now.</div>
+</div>
+<div class="phone-input-wrap"><div class="phone-input-bar"><span>Message</span><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="11" rx="3" width="6" x="9" y="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path></svg></div></div>
+</div>
+<div class="mini-phone">
+<div class="phone-status"><span>10:04</span><span class="phone-status-icons"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="4" x2="4" y1="18" y2="14"></line><line x1="9" x2="9" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="8"></line><line x1="19" x2="19" y1="18" y2="5"></line></svg><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="8" rx="2" width="16" x="3" y="8"></rect></svg></span></div>
+<div class="phone-reply-row"><span class="reply-chip">Auto</span><span class="reply-chip">P</span><span class="reply-chip">Frame</span><span class="reply-chip">+</span></div>
+<div class="phone-timestamp">10:04</div>
+<div class="phone-thread"></div>
+<div class="phone-input-wrap"><div class="phone-input-bar"><span>Message</span><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="11" rx="3" width="6" x="9" y="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path></svg></div></div>
+</div>
+<div class="mini-phone">
+<div class="phone-status"><span>10:04</span><span class="phone-status-icons"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="4" x2="4" y1="18" y2="14"></line><line x1="9" x2="9" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="8"></line><line x1="19" x2="19" y1="18" y2="5"></line></svg><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="8" rx="2" width="16" x="3" y="8"></rect></svg></span></div>
+<div class="phone-reply-row"><span class="reply-chip">Auto</span><span class="reply-chip">P</span><span class="reply-chip">Frame</span><span class="reply-chip">+</span></div>
+<div class="phone-timestamp">10:04</div>
+<div class="phone-thread">
+<div class="msg-bubble msg-bubble--out">Got it — thanks!</div>
+</div>
+<div class="phone-input-wrap"><div class="phone-input-bar"><span>Message</span><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="11" rx="3" width="6" x="9" y="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path></svg></div></div>
+</div>
+<div class="mini-phone">
+<div class="phone-status"><span>10:04</span><span class="phone-status-icons"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="4" x2="4" y1="18" y2="14"></line><line x1="9" x2="9" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="8"></line><line x1="19" x2="19" y1="18" y2="5"></line></svg><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="8" rx="2" width="16" x="3" y="8"></rect></svg></span></div>
+<div class="phone-reply-row"><span class="reply-chip">Auto</span><span class="reply-chip">P</span><span class="reply-chip">Frame</span><span class="reply-chip">+</span></div>
+<div class="phone-timestamp">10:04</div>
+<div class="phone-thread">
+<div class="msg-bubble msg-bubble--in">Hey! Want me to turn this into a Notie?</div>
+<div class="msg-bubble msg-bubble--out">Yes, save it to my workspace please</div>
+<div class="msg-bubble msg-bubble--in">Done! It’s in your workspace now.</div>
+</div>
+<div class="phone-input-wrap"><div class="phone-input-bar"><span>Message</span><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="11" rx="3" width="6" x="9" y="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path></svg></div></div>
+</div>
+<div class="mini-phone">
+<div class="phone-status"><span>10:04</span><span class="phone-status-icons"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="4" x2="4" y1="18" y2="14"></line><line x1="9" x2="9" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="8"></line><line x1="19" x2="19" y1="18" y2="5"></line></svg><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="8" rx="2" width="16" x="3" y="8"></rect></svg></span></div>
+<div class="phone-reply-row"><span class="reply-chip">Auto</span><span class="reply-chip">P</span><span class="reply-chip">Frame</span><span class="reply-chip">+</span></div>
+<div class="phone-timestamp">10:04</div>
+<div class="phone-thread"></div>
+<div class="phone-input-wrap"><div class="phone-input-bar"><span>Message</span><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="11" rx="3" width="6" x="9" y="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path></svg></div></div>
+</div>
+<div class="mini-phone">
+<div class="phone-status"><span>10:04</span><span class="phone-status-icons"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="4" x2="4" y1="18" y2="14"></line><line x1="9" x2="9" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="8"></line><line x1="19" x2="19" y1="18" y2="5"></line></svg><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="8" rx="2" width="16" x="3" y="8"></rect></svg></span></div>
+<div class="phone-reply-row"><span class="reply-chip">Auto</span><span class="reply-chip">P</span><span class="reply-chip">Frame</span><span class="reply-chip">+</span></div>
+<div class="phone-timestamp">10:04</div>
+<div class="phone-thread">
+<div class="msg-bubble msg-bubble--out">Got it — thanks!</div>
+</div>
+<div class="phone-input-wrap"><div class="phone-input-bar"><span>Message</span><svg fill="none" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24"><rect height="11" rx="3" width="6" x="9" y="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path></svg></div></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="container site-footer" id="signup">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="wordmark" href="#">noties</a>
+</div>
+<div>
+<h3 class="footer-col-title">Pages</h3>
+<ul class="footer-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#manifesto">Manifesto</a></li>
+<li><a href="#chat">Chat preview</a></li>
+</ul>
+</div>
+<div>
+<h3 class="footer-col-title">Workspace</h3>
+<ul class="footer-links">
+<li><a href="#gallery">Note gallery</a></li>
+</ul>
+</div>
+<div class="footer-newsletter">
+<h3 class="footer-col-title">Quick capture</h3>
+<p class="footer-news-copy">Keep a thought in your local scratchpad.</p>
+<form class="newsletter-form" data-capture="">
+<input aria-label="A thought to keep" placeholder="A thought to keep" required="" type="text"/>
+<button type="submit">Capture</button>
+</form>
+</div>
+</div>
+</footer>
+<!-- Iteration Switcher -->
+<nav aria-label="Switch landing page design" class="iter-switcher">
+<span class="iter-switcher-label">Design</span>
+<a aria-current="page" aria-label="Design 1 — Chat notes" class="is-current" data-iter="1" href="/1" title="Design 1 — Chat notes">1</a>
+<a aria-label="Design 2 — Connected workspace" class="" data-iter="2" href="/2" title="Design 2 — Connected workspace">2</a>
+<a aria-label="Design 3 — AI notebook" class="" data-iter="3" href="/3" title="Design 3 — AI notebook">3</a>
+<a aria-label="Design 4 — Knowledge graph" class="" data-iter="4" href="/4" title="Design 4 — Knowledge graph">4</a>
+<a aria-label="Design 5 — Personal notebook" class="" data-iter="5" href="/5" title="Design 5 — Personal notebook">5</a>
+</nav>
+<script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced) {
+          document.documentElement.classList.add('js-anim');
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              document.documentElement.classList.add('is-loaded');
+            });
+          });
+        }
+
+        // Scroll reveals
+        var targets = document.querySelectorAll('.reveal-chapter, .reveal-block');
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          targets.forEach(function (el) { io.observe(el); });
+        } else {
+          targets.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+
+        // Thought tabs sliding underline
+        var tabsContainer = document.querySelector('.thought-tabs');
+        if (tabsContainer) {
+          var tabs = tabsContainer.querySelectorAll('.thought-tab');
+          var underline = tabsContainer.querySelector('.thought-tab-underline');
+          var activeTab = tabsContainer.querySelector('.thought-tab.is-active') || tabs[0];
+
+          function positionUnderline(el) {
+            if (!el || !underline) return;
+            underline.style.width = el.offsetWidth + 'px';
+            underline.style.transform = 'translateX(' + el.offsetLeft + 'px)';
+          }
+
+          positionUnderline(activeTab);
+          window.addEventListener('resize', function () { positionUnderline(activeTab); });
+
+          tabs.forEach(function (tab) {
+            tab.addEventListener('mouseenter', function () { positionUnderline(tab); });
+            tab.addEventListener('click', function () {
+              tabs.forEach(function (t) {
+                t.classList.remove('is-active');
+                t.setAttribute('aria-selected', 'false');
+              });
+              tab.classList.add('is-active');
+              tab.setAttribute('aria-selected', 'true');
+              activeTab = tab;
+              positionUnderline(activeTab);
+            });
+          });
+
+          tabsContainer.addEventListener('mouseleave', function () {
+            positionUnderline(activeTab);
+          });
+        }
+
+        // Clone stats phone screens for seamless marquee
+        var track = document.getElementById('statsPhonesTrack');
+        if (track) {
+          var items = Array.prototype.slice.call(track.children);
+          items.forEach(function (item) {
+            var clone = item.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            track.appendChild(clone);
+          });
+        }
+
+        // Profile theme controls
+        var themeButtons = document.querySelectorAll('[data-theme]');
+        themeButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var theme = btn.getAttribute('data-theme');
+            themeButtons.forEach(function (b) {
+              b.classList.toggle('is-active', b.getAttribute('data-theme') === theme);
+            });
+          });
+        });
+
+        // Highlight active iteration link based on pathname
+        var pathMatch = window.location.pathname.match(/\/([1-5])\/?$/);
+        var currentIter = pathMatch ? pathMatch[1] : '1';
+        var iterLink = document.querySelector('.iter-switcher a[data-iter="' + currentIter + '"]');
+        if (iterLink) iterLink.classList.add('is-current');
+      } catch (err) {
+        document.documentElement.classList.remove('js-anim');
+      }
+    })();
+  </script>
+<script src="/designs/chat-preview.js"></script><dialog aria-labelledby="note-label" id="quick-note"><form method="dialog"><label for="note-text" id="note-label">Quick note</label><textarea id="note-text" placeholder="What’s on your mind?"></textarea><div class="note-actions"><span role="status">Your scratchpad in this browser.</span><button type="submit">Done</button></div></form></dialog><script src="/designs/quick-note.js"></script></body>
+</html>
+

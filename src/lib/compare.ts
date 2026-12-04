@@ -42,6 +42,7 @@ export const compareGroupOrder = [
   "without-design-skill",
   "with-taste-skill",
   "with-gemini-design-skill",
+  "with-juice",
   "miscellaneous",
 ] as const satisfies readonly GalleryGroupSlug[];
 

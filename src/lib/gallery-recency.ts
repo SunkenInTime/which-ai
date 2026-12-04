@@ -100,6 +100,9 @@ const ENTRY_ADDED_AT: Partial<Record<GalleryEntryKey, GalleryIsoDate>> = {
   "with-gemini-design-skill/opus-5.5": "2026-11-24",
   "with-gemini-design-skill/gpt-6.2-astra": "2026-11-24",
   "with-gemini-design-skill/gemini-4-neon": "2026-11-24",
+  "with-juice/fable-5.2": "2026-12-04",
+  "with-juice/opus-5.5": "2026-12-04",
+  "with-juice/gpt-6.2-astra": "2026-12-04",
 };
 
 /**

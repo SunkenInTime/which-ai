@@ -1,0 +1,26 @@
+I've built all five landing pages, and the dev server is running on port 3464:
+
+- http://localhost:3464/1 to http://localhost:3464/5 (`/` redirects to `/1`)
+
+I checked every page in a browser from top to bottom.
+
+**The five directions**
+1. **Synapse:** quiet, near-monochrome product page with animated feature panels, a warm photo band and a big wordmark footer.
+2. **Memoize:** a sky-and-clouds hero, a detailed app mockup, a long plugins section, a comparison table, an FAQ and a newsletter signup.
+3. **Notesnook:** serif headlines on warm paper tones, stacked note cards, a features grid, pastel sticky notes and a phone mockup.
+4. **Fathom Notes:** soft pastel 3D shapes, a feature switcher with tabs, colored feature cards and a "let your notes shine" sharing section.
+5. **Memex:** clean white and blue, a tablet mockup, hand-drawn line illustrations and tabs for students, workers and personal use.
+
+**Switcher:** a small pill in the bottom-right corner of every page has buttons for 1–5 plus previous and next arrows. You can also use the ← and → keys, which wrap around from 5 back to 1. I tested both. The switcher is the only thing added to the designs. In 4 and 5, one illustration each came with a checkerboard pattern stuck in the image instead of a transparent background, so I swapped in clean versions of the same pictures.
+
+**Things to know before using any of these:**
+- **The app names were made up for each design.** You didn't give one, so each page invented its own. "Notesnook" (design 3) is the name of an existing note-taking app, so don't use that one as is. Tell me the real name and I'll put it in.
+- **Product claims are placeholders.** Plugins that name real products (Cal.com, Notion, Google Calendar, Todoist), the comparison against other note apps in design 2, "Free during early access", "Download for Mac" and the © 2025 footers were all invented. Give me the real facts and I'll correct them.
+- **Links and forms aren't connected.** Navigation scrolls within each page, but the waitlist, newsletter, download and login buttons don't go anywhere yet.
+
+**Files:**
+- `designs/1–5.html` hold the pages.
+- Each page is served by `app/<n>/route.ts`.
+- The switcher is added in `lib/serve-design.ts`.
+
+Nothing is committed yet.

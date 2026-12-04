@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notesnook — Build your personal second brain</title>
+
+
+<link href="/designs/fonts/5.css" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-page: #f3f3f3;
+      --bg-card: #f0f0f0;
+      --bg-card-hover: #f8f8f8;
+      --bg-collage: #e8e8e8;
+      --bg-tag: #eeeeee;
+      --bg-sidebar: #fafafa;
+      --bg-canvas: #f8f8f8;
+      --ink-strong: #242424;
+      --ink-black: #222222;
+      --ink-nav: #444444;
+      --ink-body: #808080;
+      --ink-muted: #888888;
+      --ink-caption: #999999;
+      --ink-faint: #aaaaaa;
+      --ink-placeholder: #bbbbbb;
+      --line-badge: #dedede;
+      --line-hair: #dddddd;
+      --line-pill: #d6d6d6;
+      --line-faq: #cccccc;
+      --line-hover: #d2d2d2;
+      --bezel-desktop: #1b1b1b;
+      --bezel-phone: #171717;
+      --ring-phone: #666666;
+      --tag-yellow: #f5c441;
+      --tag-green: #6bbf77;
+      --tag-purple: #8d6ce6;
+      --tag-blue: #6cb8d4;
+      --map-label: #8d78d0;
+      --map-primary: #8570c9;
+      --map-secondary: #c0b4dc;
+      --map-line: #9c8bd8;
+      --sq-green: #78c286;
+      --sq-yellow: #e5c346;
+      --sq-blue: #74bce0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-page);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink-body);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 956px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+
+    /* Navigation */
+    .nav {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: navFadeIn 300ms ease-out forwards;
+    }
+
+    @keyframes navFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: var(--ink-strong);
+      line-height: 1;
+    }
+
+    .wordmark svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-nav);
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-strong);
+    }
+
+    .btn-pill-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 33px;
+      padding: 8px 17px;
+      border-radius: 30px;
+      border: 1px solid var(--line-pill);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-black);
+      background: transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-pill-outline:hover {
+      background: var(--ink-black);
+      color: #ffffff;
+      border-color: var(--ink-black);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 42px;
+      text-align: center;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 58px;
+      line-height: 60px;
+      font-weight: 600;
+      letter-spacing: -2.6px;
+      color: var(--ink-strong);
+    }
+
+    .hero-line-wrap {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      animation: lineUncover 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-line.line-2 {
+      animation-delay: 100ms;
+    }
+
+    @keyframes lineUncover {
+      from { transform: translateY(105%); }
+      to { transform: translateY(0); }
+    }
+
+    .hero-lead {
+      max-width: 510px;
+      margin: 25px auto 0;
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-body);
+      opacity: 0;
+      animation: fadeOnly 400ms ease-out 200ms forwards;
+    }
+
+    .store-badges {
+      margin-top: 35px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeOnly 400ms ease-out 200ms forwards;
+    }
+
+    @keyframes fadeOnly {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 14px 0 13px;
+      background: #000000;
+      border: 1px solid var(--line-badge);
+      border-radius: 3px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.13);
+      color: #ffffff;
+      text-align: left;
+      transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+    }
+
+    .store-badge.apple {
+      background: #111111;
+    }
+
+    .store-badge:hover {
+      background: #222222;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .store-badge:active {
+      transform: translateY(1px);
+    }
+
+    .store-badge svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+
+    .badge-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .badge-sub {
+      font-size: 9px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.1px;
+    }
+
+    .badge-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+    }
+
+    /* Hero Collage */
+    .hero-collage-wrap {
+      width: 100%;
+      max-width: 1250px;
+      margin: 70px auto 0;
+      padding: 0 25px;
+    }
+
+    .hero-collage {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      height: 550px;
+      margin: 0 auto;
+      background: var(--bg-collage);
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeOnly 500ms ease-out 250ms forwards;
+    }
+
+    .desktop-window {
+      position: absolute;
+      left: 170px;
+      top: 55px;
+      width: 890px;
+      height: 550px;
+      background: var(--bg-canvas);
+      border: 6px solid var(--bezel-desktop);
+      border-radius: 17px;
+      box-shadow: 0 20px 30px rgba(51, 51, 51, 0.13);
+      display: flex;
+      overflow: hidden;
+      transform: translateY(24px);
+      opacity: 0;
+      animation: desktopRise 800ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+    }
+
+    @keyframes desktopRise {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .desktop-sidebar {
+      width: 220px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid #e6e6e6;
+      padding: 16px 14px;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .traffic-light {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #979797;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-black);
+      margin-bottom: 14px;
+    }
+
+    .sidebar-search {
+      font-size: 9px;
+      color: var(--ink-placeholder);
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #f1f1f1;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-group-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      margin: 14px 0 6px;
+      padding: 0 8px;
+    }
+
+    .sidebar-item {
+      font-size: 12px;
+      color: var(--ink-nav);
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-item.active {
+      background: #e0e0e0;
+      color: var(--ink-black);
+      font-weight: 500;
+    }
+
+    .desktop-editor {
+      flex: 1;
+      padding: 16px 26px;
+      text-align: left;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e6e6e6;
+      margin-bottom: 24px;
+    }
+
+    .editor-breadcrumb {
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .btn-new-note {
+      background: #e5e5e5;
+      color: var(--ink-black);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: none;
+    }
+
+    .editor-h1 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-strong);
+      letter-spacing: -0.5px;
+    }
+
+    .editor-p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 23px;
+      color: var(--ink-muted);
+      max-width: 440px;
+    }
+
+    .editor-p u {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Phone */
+    .phone-frame {
+      position: absolute;
+      left: 660px;
+      top: -5px;
+      width: 275px;
+      height: 560px;
+      background: #ffffff;
+      border: 7px solid var(--bezel-phone);
+      outline: 2px solid var(--ring-phone);
+      border-radius: 38px;
+      box-shadow: 0 15px 25px rgba(68, 68, 68, 0.20);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: left;
+      transform: translateY(40px);
+      opacity: 0;
+      animation: phoneRise 800ms cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
+    }
+
+    @keyframes phoneRise {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .phone-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .phone-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #777777;
+    }
+
+    .phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px 12px;
+    }
+
+    .phone-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phone-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #dcdcde;
+      object-fit: cover;
+    }
+
+    .phone-search-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-black);
+    }
+
+    .phone-cancel {
+      background: #eeeeee;
+      color: var(--ink-nav);
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .phone-body {
+      flex: 1;
+      padding: 4px 16px;
+      overflow: hidden;
+    }
+
+    .phone-section {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+
+    .phone-note {
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .phone-note-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-black);
+      margin-bottom: 4px;
+    }
+
+    .phone-note-excerpt {
+      font-size: 10px;
+      line-height: 15px;
+      color: var(--ink-body);
+      margin-bottom: 4px;
+    }
+
+    .phone-note-date {
+      font-size: 9px;
+      color: var(--ink-caption);
+    }
+
+    .phone-tabbar {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 8px 14px;
+      border-top: 1px solid #eeeeee;
+      background: #ffffff;
+    }
+
+    .phone-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 9px;
+      color: var(--ink-caption);
+    }
+
+    .phone-tab.active {
+      color: var(--ink-black);
+      font-weight: 600;
+    }
+
+    /* Statement */
+    .statement-section {
+      margin-top: 115px;
+      text-align: center;
+    }
+
+    .statement-text {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 23px;
+      line-height: 32px;
+      font-weight: 500;
+      letter-spacing: -0.7px;
+      color: var(--ink-strong);
+    }
+
+    .statement-text .muted {
+      color: var(--ink-muted);
+    }
+
+    /* Statement Collage */
+    .statement-collage {
+      position: relative;
+      width: 100%;
+      max-width: 906px;
+      height: 650px;
+      margin: 60px auto 0;
+    }
+
+    .doc-card {
+      position: absolute;
+      width: 280px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.07);
+      will-change: transform;
+    }
+
+    .doc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-black);
+      margin: 0 0 10px;
+    }
+
+    .doc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 12px;
+      line-height: 20px;
+      color: var(--ink-black);
+    }
+
+    .doc-resize-bar {
+      width: 65px;
+      height: 7px;
+      background: var(--ink-placeholder);
+      border-radius: 10px;
+      margin: 14px auto 0;
+    }
+
+    /* Base positions when fanned out */
+    .doc-top {
+      left: 50%;
+      top: 30px;
+      margin-left: -140px;
+      z-index: 1;
+    }
+
+    .doc-left {
+      left: 20px;
+      top: 170px;
+      z-index: 2;
+    }
+
+    .doc-right {
+      right: 20px;
+      top: 170px;
+      z-index: 2;
+    }
+
+    .doc-front {
+      left: 50%;
+      top: 320px;
+      margin-left: -140px;
+      z-index: 3;
+    }
+
+    .tag-chip {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-tag);
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-black);
+      z-index: 4;
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 300ms ease, transform 300ms ease;
+    }
+
+    .tag-chip.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .tag-square {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .tag-design { left: 120px; top: 85px; }
+    .tag-productivity { right: 100px; top: 70px; }
+    .tag-quick { left: 105px; top: 430px; }
+    .tag-note { right: 120px; top: 420px; }
+    .tag-expense { left: 260px; top: 535px; }
+    .tag-ideas { right: 260px; top: 535px; }
+
+    /* Features Bento */
+    .features-section {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 48px;
+      line-height: 51px;
+      font-weight: 600;
+      letter-spacing: -2.1px;
+      color: var(--ink-strong);
+    }
+
+    .section-sub {
+      margin: 20px auto 0;
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+
+    .bento-grid {
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .bento-row {
+      display: grid;
+      gap: 18px;
+    }
+
+    .bento-row.row-1 {
+      grid-template-columns: 1fr 315px;
+    }
+
+    .bento-row.row-2 {
+      grid-template-columns: 1fr 355px;
+    }
+
+    .bento-row.row-3 {
+      grid-template-columns: 1fr 355px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 32px 25px 30px;
+      min-height: 250px;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 200ms ease;
+    }
+
+    .bento-card:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 600;
+      letter-spacing: -0.8px;
+      color: var(--ink-strong);
+    }
+
+    .card-body {
+      margin: 10px 0 0;
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+
+    /* Mobile app card */
+    .bento-mobile {
+      min-height: 310px;
+    }
+
+    .mini-phone {
+      position: absolute;
+      left: 35px;
+      bottom: -140px;
+      width: 245px;
+      height: 320px;
+      background: #ffffff;
+      border: 6px solid var(--bezel-phone);
+      border-radius: 32px;
+      padding: 16px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .mini-phone-bar {
+      width: 40px;
+      height: 4px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      margin: 0 auto 14px;
+    }
+
+    .mini-phone-item {
+      height: 12px;
+      background: #f2f2f2;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* Search card */
+    .search-fields {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .note-field {
+      width: 100%;
+      max-width: 470px;
+      height: 70px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      color: var(--ink-caption);
+      gap: 10px;
+    }
+
+    .note-field.offset {
+      margin-left: auto;
+    }
+
+    .field-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-black);
+      background: var(--bg-tag);
+    }
+
+    .field-pill.outline {
+      background: transparent;
+      border: 1px dashed #cccccc;
+      color: var(--ink-caption);
+    }
+
+    /* Tag mapping card */
+    .tag-map-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--map-label);
+      margin-bottom: 6px;
+    }
+
+    .tag-map-diagram {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .map-stem {
+      width: 2px;
+      height: 24px;
+      background: var(--map-line);
+    }
+
+    .map-branch {
+      width: 130px;
+      height: 20px;
+      border-top: 2px solid var(--map-line);
+      border-left: 2px solid var(--map-line);
+      border-right: 2px solid var(--map-line);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .map-nodes {
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .map-node {
+      padding: 7px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .map-node.primary {
+      background: var(--map-primary);
+      color: #ffffff;
+    }
+
+    .map-node.secondary {
+      background: var(--map-secondary);
+      color: var(--ink-strong);
+    }
+
+    /* Documents card */
+    .doc-preview-inline {
+      margin-top: 45px;
+      max-width: 470px;
+      height: 160px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    /* Community */
+    .community-section {
+      margin-top: 140px;
+      text-align: center;
+    }
+
+    .community-section .section-sub {
+      margin-top: 35px;
+    }
+
+    .community-strip-wrap {
+      width: 100%;
+      max-width: 1190px;
+      margin: 55px auto 0;
+      padding: 0 25px;
+    }
+
+    .community-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+
+    .community-photo-wrap {
+      height: 174px;
+      overflow: hidden;
+    }
+
+    .community-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: translateY(100%);
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .community-photo.revealed {
+      transform: translateY(0);
+    }
+
+    .testimonials-grid {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      text-align: left;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 25px;
+    }
+
+    .testimonial-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .testimonial-name {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+
+    .testimonial-date {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-caption);
+    }
+
+    .testimonial-quote {
+      margin: 20px 0 0;
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+
+    /* Feature List */
+    .feature-list-section {
+      margin-top: 110px;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .kicker {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-caption);
+      margin-bottom: 15px;
+    }
+
+    .feature-list-copy {
+      max-width: 330px;
+      margin: 35px 0;
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+
+    .btn-pill-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 20px;
+      border-radius: 30px;
+      background: var(--ink-black);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 400;
+      border: none;
+    }
+
+    .feature-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      position: relative;
+    }
+
+    .feature-row::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--line-hair);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 400ms ease-out;
+    }
+
+    .feature-row.ruled::after {
+      transform: scaleX(1);
+    }
+
+    .feature-row:last-child::after {
+      display: none;
+    }
+
+    .icon-square {
+      width: 23px;
+      height: 23px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .icon-square.green { background: var(--sq-green); }
+    .icon-square.yellow { background: var(--sq-yellow); }
+
+    .feature-row-title {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--ink-muted);
+    }
+
+    .feature-row.active .feature-row-title {
+      color: var(--ink-black);
+    }
+
+    /* FAQ */
+    .faq-section {
+      margin-top: 130px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 120px;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line-faq);
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.6px;
+      color: var(--ink-strong);
+    }
+
+    .faq-plus {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-caption);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 200ms ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 250ms ease, padding-bottom 250ms ease;
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 160px;
+      padding-bottom: 18px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 90px 0 45px;
+    }
+
+    .closing-cta {
+      text-align: center;
+      padding-bottom: 65px;
+      border-bottom: 1px solid var(--bg-canvas);
+    }
+
+    .closing-title {
+      margin: 0;
+      font-size: 46px;
+      line-height: 51px;
+      font-weight: 600;
+      letter-spacing: -2px;
+      color: var(--ink-strong);
+    }
+
+    .closing-title .grey {
+      display: block;
+      color: var(--ink-faint);
+    }
+
+    .closing-sub {
+      margin: 25px 0 30px;
+      font-size: 15px;
+      color: var(--ink-body);
+    }
+
+    .footer-links {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: 1fr 150px 180px 160px;
+      gap: 20px;
+      font-size: 13px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      color: var(--ink-body);
+      transition: color 150ms ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--ink-strong);
+    }
+
+    .footer-bottom {
+      margin-top: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      color: var(--ink-caption);
+    }
+
+    .footer-bottom u {
+      text-underline-offset: 3px;
+    }
+
+    /* Iteration Switcher (Required by Brief) */
+    .iteration-switcher {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line-pill);
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .iter-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-nav);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .iter-btn:hover {
+      background: var(--bg-tag);
+      color: var(--ink-strong);
+    }
+
+    .iter-btn.active {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    /* Reveal utility */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 500ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-fade {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .reveal-fade.revealed {
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .hero-collage {
+        height: 480px;
+      }
+      .desktop-window {
+        left: 6%;
+        width: 78%;
+      }
+      .phone-frame {
+        left: auto;
+        right: 6%;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        padding: 0 20px;
+      }
+      .nav {
+        height: 65px;
+      }
+      .wordmark {
+        font-size: 22px;
+      }
+      .nav-right {
+        gap: 11px;
+      }
+      .nav-link {
+        font-size: 12px;
+      }
+      .btn-pill-outline {
+        font-size: 12px;
+        padding: 6px 12px;
+        height: 29px;
+      }
+      .hero-title {
+        font-size: 43px;
+        line-height: 46px;
+        letter-spacing: -1.8px;
+      }
+      .section-title {
+        font-size: 36px;
+        line-height: 40px;
+        letter-spacing: -1.5px;
+      }
+      .closing-title {
+        font-size: 35px;
+        line-height: 40px;
+      }
+      .hero-collage-wrap {
+        padding: 0 20px;
+      }
+      .hero-collage {
+        height: 360px;
+      }
+      .desktop-window {
+        width: 90%;
+        left: 5%;
+        top: 30px;
+        height: 360px;
+      }
+      .desktop-sidebar {
+        width: 130px;
+      }
+      .phone-frame {
+        width: 175px;
+        height: 360px;
+        right: 4%;
+        top: 10px;
+      }
+      .statement-collage {
+        height: 380px;
+      }
+      .doc-card {
+        width: 220px;
+        padding: 14px;
+      }
+      .tag-chip {
+        font-size: 10px;
+        padding: 6px 9px;
+      }
+      .bento-row.row-1,
+      .bento-row.row-2,
+      .bento-row.row-3 {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .community-strip-wrap {
+        padding: 0 20px;
+        overflow-x: auto;
+      }
+      .community-strip {
+        width: 1040px;
+      }
+      .testimonials-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .feature-list-section,
+      .faq-section {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+      .footer-links {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 150ms !important;
+      }
+      .nav, .hero-line, .hero-lead, .store-badges, .hero-collage, .desktop-window, .phone-frame,
+      .reveal-card, .reveal-fade, .tag-chip, .community-photo {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .feature-row::after {
+        transform: scaleX(1) !important;
+      }
+    }
+  </style>
+<style>@media (max-width: 540px) { .nav-right .nav-link { display: none; } .statement-section { overflow-x: clip; } }</style><link href="/designs/quick-note.css" rel="stylesheet"/><link href="data:," rel="icon"/></head>
+<body>
+<!-- Navigation -->
+<header class="container">
+<nav aria-label="Primary" class="nav">
+<a class="wordmark" href="#">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 3 14 8 19 8"></polyline>
+<line x1="9" x2="15" y1="13" y2="13"></line>
+</svg>
+<span>notesnook</span>
+</a>
+<div class="nav-right">
+<a class="nav-link" href="#features">Features</a>
+<a class="nav-link" href="#community">Gallery</a>
+<a class="nav-link" href="#faq">FAQ</a>
+<a class="btn-pill-outline" href="#quick-note">Try a note</a>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero -->
+<section class="hero container">
+<h1 class="hero-title">
+<span class="hero-line-wrap"><span class="hero-line">Build your</span></span>
+<span class="hero-line-wrap"><span class="hero-line line-2">personal second brain</span></span>
+</h1>
+<p class="hero-lead">
+        Take faster and smarter notes, with seamless markdown support, instant full-text search, and beautiful organization. All in one, privacy-first note-taking app.
+      </p>
+<div class="store-badges">
+<a class="store-badge apple" href="#workspace">
+<svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24">
+<path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"></path>
+</svg>
+<span class="badge-text">
+<span class="badge-sub">Explore the</span>
+<span class="badge-name">Mobile view</span>
+</span>
+</a>
+<a class="store-badge" href="#features">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<polygon fill="#32d896" points="3,2 14,12 3,22"></polygon>
+<polygon fill="#4bc8f5" points="3,2 18,9 14,12"></polygon>
+<polygon fill="#ffcf33" points="14,12 18,9 21,12 18,15"></polygon>
+<polygon fill="#f55356" points="3,22 14,12 18,15"></polygon>
+</svg>
+<span class="badge-text">
+<span class="badge-sub">Explore the</span>
+<span class="badge-name">Notebook view</span>
+</span>
+</a>
+<a class="store-badge" href="#workspace">
+<svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24">
+<rect height="9" width="9" x="2" y="2"></rect>
+<rect height="9" width="9" x="13" y="2"></rect>
+<rect height="9" width="9" x="2" y="13"></rect>
+<rect height="9" width="9" x="13" y="13"></rect>
+</svg>
+<span class="badge-text">
+<span class="badge-sub">Explore the</span>
+<span class="badge-name">Desktop view</span>
+</span>
+</a>
+</div>
+</section>
+<!-- Hero Product Collage -->
+<div class="hero-collage-wrap" id="workspace">
+<div class="hero-collage">
+<!-- Desktop Window -->
+<div class="desktop-window">
+<aside class="desktop-sidebar">
+<div class="traffic-lights">
+<span class="traffic-light"></span>
+<span class="traffic-light"></span>
+<span class="traffic-light"></span>
+</div>
+<div class="sidebar-brand">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="14">
+<rect height="18" rx="2" width="18" x="3" y="3"></rect>
+<line x1="9" x2="9" y1="3" y2="21"></line>
+</svg>
+<span>My notes</span>
+</div>
+<div class="sidebar-search">Search or jump to...</div>
+<div class="sidebar-group-title">Today</div>
+<div class="sidebar-item active">Notesnook demo</div>
+<div class="sidebar-item">Onboarding notes</div>
+<div class="sidebar-item">Mobile payments</div>
+<div class="sidebar-item">Books to read</div>
+<div class="sidebar-item">User feedback</div>
+<div class="sidebar-item">AI startup ideas</div>
+<div class="sidebar-group-title">Pinned</div>
+<div class="sidebar-item">Expense report</div>
+<div class="sidebar-item">Weekly planning</div>
+<div class="sidebar-group-title">Others</div>
+<div class="sidebar-item">Design project</div>
+<div class="sidebar-item">Personal budget</div>
+<div class="sidebar-item">Marketing plan</div>
+</aside>
+<div class="desktop-editor">
+<div class="editor-toolbar">
+<span class="editor-breadcrumb">Today / Notesnook demo</span>
+<button class="btn-new-note" data-open-note="" type="button">Write a note</button>
+</div>
+<h2 class="editor-h1">Welcome to Notesnook!</h2>
+<p class="editor-p">Keep your ideas, reading notes, and weekly plans side by side. Choose Write a note to capture a thought in this browser.</p>
+</div>
+</div>
+<!-- Phone -->
+<div class="phone-frame">
+<div class="phone-status">
+<span>9:41</span>
+<span class="phone-status-icons">
+<svg fill="none" height="13" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24" width="13"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><circle cx="12" cy="20" r="1"></circle></svg>
+<svg fill="none" height="13" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24" width="13"><rect height="10" rx="2" width="18" x="2" y="7"></rect><line x1="22" x2="22" y1="11" y2="13"></line></svg>
+</span>
+</div>
+<div class="phone-header">
+<div class="phone-header-left">
+<img alt="User portrait" class="phone-avatar" data-img="0" src="/designs/images/5/6.jpg"/>
+<span class="phone-search-label">Search</span>
+</div>
+<span class="phone-cancel">Cancel</span>
+</div>
+<div class="phone-body">
+<div class="phone-section">Today</div>
+<div class="phone-note">
+<div class="phone-note-title">Notesnook demo</div>
+</div>
+<div class="phone-note">
+<div class="phone-note-title">Onboarding notes</div>
+<div class="phone-note-excerpt">Hey there! Looks like you have the Notesnook iOS app installed...</div>
+<div class="phone-note-date">Dec 24, 2024</div>
+</div>
+<div class="phone-note">
+<div class="phone-note-title">Mobile payments</div>
+<div class="phone-note-excerpt">The global mobile payment market is experiencing significant growth...</div>
+<div class="phone-note-date">Jan 20, 2025</div>
+</div>
+</div>
+<div class="phone-tabbar">
+<div class="phone-tab active">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24" width="14"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+<span>Home</span>
+</div>
+<div class="phone-tab">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24" width="14"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<span>Search</span>
+</div>
+<div class="phone-tab">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24" width="14"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect height="5" width="22" x="1" y="3"></rect></svg>
+<span>Archive</span>
+</div>
+<div class="phone-tab">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+<span>Settings</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Statement -->
+<section class="statement-section container">
+<p class="statement-text">
+<span class="muted">Notesnook is the ultimate note-taking app.</span> Capture your thoughts, organize your
+      </p>
+<div class="statement-collage" id="statementCollage">
+<div class="doc-card doc-top" data-fan="top">
+<h3 class="doc-title">March 2024</h3>
+<ol class="doc-list">
+<li>1. Monthly earnings: $5000</li>
+<li>2. Project Alpha: In progress</li>
+<li>3. New team member: Sarah</li>
+<li>4. Client feedback: Positive</li>
+<li>5. Upcoming meeting: Product review</li>
+</ol>
+<div class="doc-resize-bar"></div>
+</div>
+<div class="doc-card doc-left" data-fan="left">
+<h3 class="doc-title">Expense report</h3>
+<ol class="doc-list">
+<li>1. Travel expenses: $1200</li>
+<li>2. Accommodation: $800</li>
+<li>3. Meals: $400</li>
+<li>4. Transportation: $200</li>
+<li>5. Client entertainment: $300</li>
+</ol>
+<div class="doc-resize-bar"></div>
+</div>
+<div class="doc-card doc-right" data-fan="right">
+<h3 class="doc-title">Property purchase</h3>
+<ol class="doc-list">
+<li>1. Down payment: $50,000</li>
+<li>2. Closing costs: $5,000</li>
+<li>3. Inspection fee: $500</li>
+<li>4. Legal fees: $2,000</li>
+<li>5. Moving expenses: $1,500</li>
+</ol>
+<div class="doc-resize-bar"></div>
+</div>
+<div class="doc-card doc-front" data-fan="front">
+<h3 class="doc-title">Weekly planning</h3>
+<ol class="doc-list">
+<li>1. Monday: Team meeting</li>
+<li>2. Tuesday: Project review</li>
+<li>3. Wednesday: Client presentation</li>
+<li>4. Thursday: Training session</li>
+<li>5. Friday: Weekly report</li>
+</ol>
+<div class="doc-resize-bar"></div>
+</div>
+<span class="tag-chip tag-design"><span class="tag-square" style="background: var(--tag-yellow);"></span>design</span>
+<span class="tag-chip tag-productivity"><span class="tag-square" style="background: var(--tag-green);"></span>productivity</span>
+<span class="tag-chip tag-quick"><span class="tag-square" style="background: var(--tag-purple);"></span>quick note</span>
+<span class="tag-chip tag-note"><span class="tag-square" style="background: var(--tag-blue);"></span>note</span>
+<span class="tag-chip tag-expense"><span class="tag-square" style="background: var(--tag-yellow);"></span>expense</span>
+<span class="tag-chip tag-ideas"><span class="tag-square" style="background: var(--tag-green);"></span>ideas</span>
+</div>
+</section>
+<!-- Thoughtful features -->
+<section class="features-section container" id="features">
+<h2 class="section-title">Thoughtful features.</h2>
+<p class="section-sub">Notesnook is packed with features to help you take better notes.</p>
+<div class="bento-grid">
+<div class="bento-row row-1">
+<div class="bento-card reveal-card">
+<h3 class="card-title">Seamless markdown</h3>
+<p class="card-body">Write in plain text and format as you go. No more switching between editing and formatting modes. Just start typing and let Notesnook handle the rest.</p>
+</div>
+<div class="bento-card bento-mobile reveal-card" data-delay="80">
+<h3 class="card-title">Mobile app</h3>
+<div aria-hidden="true" class="mini-phone">
+<div class="mini-phone-bar"></div>
+<div class="mini-phone-item" style="width: 65%;"></div>
+<div class="mini-phone-item" style="width: 90%;"></div>
+<div class="mini-phone-item" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+<div class="bento-row row-2">
+<div class="bento-card reveal-card">
+<h3 class="card-title">Fast and lightning search</h3>
+<p class="card-body">Find your notes in no time, with our lightning-fast search feature. Instantly locate what you need, no matter how large your note collection grows.</p>
+<div class="search-fields">
+<div class="note-field">Search or jump to...</div>
+<div class="note-field offset">
+<span class="field-pill"><span class="tag-square" style="background: var(--tag-blue);"></span>note</span>
+<span class="field-pill"><span class="tag-square" style="background: var(--tag-green);"></span>ideas</span>
+<span class="field-pill outline">design</span>
+</div>
+</div>
+</div>
+<div class="bento-card reveal-card" data-delay="80">
+<div class="tag-map-kicker">Tag mapping</div>
+<h3 class="card-title">Tag mapping</h3>
+<p class="card-body">Visualise how your notes connect, using tags. Create clusters of related notes by mapping them to different tags.</p>
+<div aria-hidden="true" class="tag-map-diagram">
+<div class="map-stem"></div>
+<div class="map-branch"></div>
+<div class="map-nodes">
+<span class="map-node primary">LLM</span>
+<span class="map-node secondary">AI</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bento-row row-3">
+<div class="bento-card reveal-card">
+<h3 class="card-title">Documents</h3>
+<p class="card-body">Easily attach relevant documents to your notes, keeping everything organised in one place. Whether it's research papers, reports, or inspiration images, attach them directly to your notes for easy reference and context.</p>
+<div class="doc-preview-inline">
+<h4 class="doc-title">August 2024</h4>
+<ol class="doc-list">
+<li>1. Team offsite: Completed</li>
+<li>2. Product launch: Successful</li>
+<li>3. New feature release: Dashboard</li>
+<li>4. Customer support training</li>
+<li>5. Q3 planning meeting</li>
+</ol>
+</div>
+</div>
+<div class="bento-card reveal-card" data-delay="80">
+<h3 class="card-title">Local storage</h3>
+<p class="card-body">Your scratchpad saves as you type. Return to it in this browser to continue where you left off.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Community -->
+<section class="community-section" id="community">
+<div class="container">
+<h2 class="section-title">A visual notebook.</h2>
+<p class="section-sub">Keep the places, details and images you want to remember.</p>
+</div>
+<div class="community-strip-wrap">
+<div class="community-strip">
+<div class="community-photo-wrap"><img alt="Pale mountain ridge falling into deep blue shadow" class="community-photo" data-img="1" src="/designs/images/5/0.jpg"/></div>
+<div class="community-photo-wrap"><img alt="Warm domestic interior with person at wooden table" class="community-photo" data-img="1" src="/designs/images/5/1.jpg"/></div>
+<div class="community-photo-wrap"><img alt="Steep green hillside with pale buildings" class="community-photo" data-img="1" src="/designs/images/5/2.jpg"/></div>
+<div class="community-photo-wrap"><img alt="Low white building under broad overcast sky" class="community-photo" data-img="1" src="/designs/images/5/3.jpg"/></div>
+<div class="community-photo-wrap"><img alt="Rocky green mountainside with small dwelling" class="community-photo" data-img="1" loading="lazy" src="/designs/images/5/4.jpg"/></div>
+<div class="community-photo-wrap"><img alt="Warmly lit indoor detail of seated figure beside window" class="community-photo" data-img="1" loading="lazy" src="/designs/images/5/5.jpg"/></div>
+</div>
+</div>
+</section>
+<!-- Feature List -->
+<section class="feature-list-section container">
+<div>
+<div class="kicker">Everything you need.</div>
+<h2 class="section-title">All in one,<br/>privacy focused app.</h2>
+<p class="feature-list-copy">Notesnook is packed with features to help you take better notes. Explore a notebook with tags, backlinks, and a place for a quick thought.</p>
+<a class="btn-pill-dark" href="#quick-note">Try a note</a>
+</div>
+<div class="feature-rows">
+<div class="feature-row active">
+<span class="icon-square green">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><line x1="5" x2="19" y1="12" y2="12"></line></svg>
+</span>
+<span class="feature-row-title">Quick capture</span>
+</div>
+<div class="feature-row">
+<span class="icon-square yellow">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><line x1="4" x2="20" y1="9" y2="9"></line><line x1="4" x2="20" y1="15" y2="15"></line><line x1="10" x2="8" y1="3" y2="21"></line><line x1="16" x2="14" y1="3" y2="21"></line></svg>
+</span>
+<span class="feature-row-title">Fast search</span>
+</div>
+<div class="feature-row">
+<span class="icon-square yellow">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><line x1="4" x2="20" y1="9" y2="9"></line><line x1="4" x2="20" y1="15" y2="15"></line><line x1="10" x2="8" y1="3" y2="21"></line><line x1="16" x2="14" y1="3" y2="21"></line></svg>
+</span>
+<span class="feature-row-title">Markdown editor</span>
+</div>
+<div class="feature-row">
+<span class="icon-square yellow">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><line x1="4" x2="20" y1="9" y2="9"></line><line x1="4" x2="20" y1="15" y2="15"></line><line x1="10" x2="8" y1="3" y2="21"></line><line x1="16" x2="14" y1="3" y2="21"></line></svg>
+</span>
+<span class="feature-row-title">Custom themes</span>
+</div>
+<div class="feature-row">
+<span class="icon-square yellow">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><line x1="4" x2="20" y1="9" y2="9"></line><line x1="4" x2="20" y1="15" y2="15"></line><line x1="10" x2="8" y1="3" y2="21"></line><line x1="16" x2="14" y1="3" y2="21"></line></svg>
+</span>
+<span class="feature-row-title">Documents</span>
+</div>
+<div class="feature-row">
+<span class="icon-square yellow">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><line x1="4" x2="20" y1="9" y2="9"></line><line x1="4" x2="20" y1="15" y2="15"></line><line x1="10" x2="8" y1="3" y2="21"></line><line x1="16" x2="14" y1="3" y2="21"></line></svg>
+</span>
+<span class="feature-row-title">Backlinks</span>
+</div>
+<div class="feature-row">
+<span class="icon-square yellow">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><line x1="4" x2="20" y1="9" y2="9"></line><line x1="4" x2="20" y1="15" y2="15"></line><line x1="10" x2="8" y1="3" y2="21"></line><line x1="16" x2="14" y1="3" y2="21"></line></svg>
+</span>
+<span class="feature-row-title">Tags</span>
+</div>
+<div class="feature-row">
+<span class="icon-square yellow">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><line x1="4" x2="20" y1="9" y2="9"></line><line x1="4" x2="20" y1="15" y2="15"></line><line x1="10" x2="8" y1="3" y2="21"></line><line x1="16" x2="14" y1="3" y2="21"></line></svg>
+</span>
+<span class="feature-row-title">Local storage</span>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="faq-section container" id="faq">
+<div>
+<h2 class="section-title">Frequently<br/>asked questions.</h2>
+</div>
+<div class="faq-list">
+<div class="faq-item">
+<button aria-expanded="false" class="faq-btn" type="button">
+<span>How do I capture a thought?</span>
+<span aria-hidden="true" class="faq-plus">+</span>
+</button>
+<div class="faq-answer">Select Try a note, then write in the scratchpad. Your text saves as you type.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-btn" type="button">
+<span>Where is my note saved?</span>
+<span aria-hidden="true" class="faq-plus">+</span>
+</button>
+<div class="faq-answer">The scratchpad stores your text in this browser on this device.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-btn" type="button">
+<span>How do I return to my note?</span>
+<span aria-hidden="true" class="faq-plus">+</span>
+</button>
+<div class="faq-answer">Choose Try a note again to reopen your scratchpad.</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-btn" type="button">
+<span>Can I use the notebook on my phone?</span>
+<span aria-hidden="true" class="faq-plus">+</span>
+</button>
+<div class="faq-answer">Open the page in your mobile browser to view the notebook and write in the scratchpad.</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="footer container" id="footer">
+<div class="closing-cta">
+<h2 class="closing-title">Get started with Notesnook.</h2>
+<p class="closing-sub">Explore your personal notebook.</p>
+<div class="store-badges" style="opacity: 1; animation: none; margin-top: 0;">
+<a class="store-badge apple" href="#workspace">
+<svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24">
+<path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"></path>
+</svg>
+<span class="badge-text">
+<span class="badge-sub">Explore the</span>
+<span class="badge-name">Mobile view</span>
+</span>
+</a>
+<a class="store-badge" href="#features">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<polygon fill="#32d896" points="3,2 14,12 3,22"></polygon>
+<polygon fill="#4bc8f5" points="3,2 18,9 14,12"></polygon>
+<polygon fill="#ffcf33" points="14,12 18,9 21,12 18,15"></polygon>
+<polygon fill="#f55356" points="3,22 14,12 18,15"></polygon>
+</svg>
+<span class="badge-text">
+<span class="badge-sub">Explore the</span>
+<span class="badge-name">Notebook view</span>
+</span>
+</a>
+<a class="store-badge" href="#workspace">
+<svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24">
+<rect height="9" width="9" x="2" y="2"></rect>
+<rect height="9" width="9" x="13" y="2"></rect>
+<rect height="9" width="9" x="2" y="13"></rect>
+<rect height="9" width="9" x="13" y="13"></rect>
+</svg>
+<span class="badge-text">
+<span class="badge-sub">Explore the</span>
+<span class="badge-name">Desktop view</span>
+</span>
+</a>
+</div>
+</div>
+<div class="footer-links">
+<div>
+<a class="wordmark" href="#">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24">
+<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 3 14 8 19 8"></polyline>
+<line x1="9" x2="15" y1="13" y2="13"></line>
+</svg>
+<span>notesnook</span>
+</a>
+</div>
+<div class="footer-col">
+<a href="#">Home</a>
+<a href="#features">Features</a>
+<a href="#community">Gallery</a>
+<a href="#faq">FAQ</a>
+</div>
+<div class="footer-col">
+<a href="#workspace">Workspace</a>
+<a href="#quick-note">Quick note</a>
+</div>
+</div>
+</footer>
+<!-- Iteration Switcher -->
+<nav aria-label="Design iterations" class="iteration-switcher">
+<a aria-label="Design 1 — Chat notes" class="iter-btn" href="/1" title="Design 1 — Chat notes">1</a>
+<a aria-label="Design 2 — Connected workspace" class="iter-btn" href="/2" title="Design 2 — Connected workspace">2</a>
+<a aria-label="Design 3 — AI notebook" class="iter-btn" href="/3" title="Design 3 — AI notebook">3</a>
+<a aria-label="Design 4 — Knowledge graph" class="iter-btn" href="/4" title="Design 4 — Knowledge graph">4</a>
+<a aria-current="page" aria-label="Design 5 — Personal notebook" class="iter-btn active" href="/5" title="Design 5 — Personal notebook">5</a>
+</nav>
+<script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = btn.closest('.faq-item');
+            var isOpen = item.classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(isOpen));
+          });
+        });
+
+        // Mark active iteration button based on pathname
+        var path = window.location.pathname;
+        document.querySelectorAll('.iter-btn').forEach(function (link) {
+          if (path === link.getAttribute('href')) {
+            document.querySelectorAll('.iter-btn').forEach(function (l) { l.classList.remove('active'); l.removeAttribute('aria-current'); });
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+          }
+        });
+
+        if (reduced) return;
+
+        // Scroll-driven Statement Collage fanning
+        var collage = document.getElementById('statementCollage');
+        var docTop = collage ? collage.querySelector('[data-fan="top"]') : null;
+        var docLeft = collage ? collage.querySelector('[data-fan="left"]') : null;
+        var docRight = collage ? collage.querySelector('[data-fan="right"]') : null;
+        var tags = collage ? collage.querySelectorAll('.tag-chip') : [];
+        var tagsTriggered = false;
+
+        function updateCollageFan() {
+          if (!collage || !docTop || !docLeft || !docRight) return;
+          var rect = collage.getBoundingClientRect();
+          var vh = window.innerHeight || 800;
+          var progress = Math.min(1, Math.max(0, (vh - rect.top) / 400));
+          var inv = 1 - progress;
+
+          docTop.style.transform = 'translateY(' + (inv * 240) + 'px)';
+          docLeft.style.transform = 'translate(' + (inv * 220) + 'px, ' + (inv * 120) + 'px)';
+          docRight.style.transform = 'translate(' + (-inv * 220) + 'px, ' + (inv * 120) + 'px)';
+
+          if (progress > 0.45 && !tagsTriggered) {
+            tagsTriggered = true;
+            tags.forEach(function (tag, idx) {
+              setTimeout(function () {
+                tag.classList.add('visible');
+              }, idx * 80);
+            });
+          }
+        }
+
+        window.addEventListener('scroll', updateCollageFan, { passive: true });
+        updateCollageFan();
+
+        // Intersection Observer for cards, photos, testimonials, and feature rules
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            var delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+            setTimeout(function () {
+              el.classList.add('revealed');
+              el.classList.add('ruled');
+            }, delay);
+            observer.unobserve(el);
+          });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal-card, .reveal-fade').forEach(function (el) {
+          observer.observe(el);
+        });
+
+        document.querySelectorAll('.community-photo').forEach(function (el, idx) {
+          el.setAttribute('data-delay', String(idx * 60));
+          observer.observe(el);
+        });
+
+        document.querySelectorAll('.feature-row').forEach(function (el, idx) {
+          el.setAttribute('data-delay', String(idx * 50));
+          observer.observe(el);
+        });
+      } catch (e) {
+        // Fallback: ensure everything is visible if script fails
+        document.querySelectorAll('.reveal-card, .reveal-fade, .tag-chip, .community-photo').forEach(function (el) {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+      }
+    })();
+  </script>
+<dialog aria-labelledby="note-label" id="quick-note"><form method="dialog"><label for="note-text" id="note-label">Quick note</label><textarea id="note-text" placeholder="What’s on your mind?"></textarea><div class="note-actions"><span role="status">Your scratchpad in this browser.</span><button type="submit">Done</button></div></form></dialog><script src="/designs/quick-note.js"></script></body>
+</html>
+

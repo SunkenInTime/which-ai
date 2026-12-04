@@ -1,0 +1,66 @@
+:where(.gallery-generation[data-gallery-group="with-juice"][data-gallery-model="gpt-6.2-astra"]) #quick-note {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 24px;
+  border: 1px solid #dedede;
+  border-radius: 16px;
+  color: #111;
+  background: white;
+  font-family: inherit;
+  box-shadow: 0 16px 64px rgb(0 0 0 / 14%);
+}
+
+:where(.gallery-generation[data-gallery-group="with-juice"][data-gallery-model="gpt-6.2-astra"]) #quick-note::backdrop {
+  background: rgb(0 0 0 / 26%);
+}
+
+:where(.gallery-generation[data-gallery-group="with-juice"][data-gallery-model="gpt-6.2-astra"]) #quick-note label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+:where(.gallery-generation[data-gallery-group="with-juice"][data-gallery-model="gpt-6.2-astra"]) #quick-note textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 164px;
+  padding: 12px;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: #fafafa;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+:where(.gallery-generation[data-gallery-group="with-juice"][data-gallery-model="gpt-6.2-astra"]) #quick-note .note-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-juice"][data-gallery-model="gpt-6.2-astra"]) #quick-note [role="status"] {
+  color: #666;
+  font-size: 12px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-juice"][data-gallery-model="gpt-6.2-astra"]) #quick-note button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 18px;
+  background: #111;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}

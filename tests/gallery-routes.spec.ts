@@ -8,6 +8,7 @@ const HOME_GALLERY_GROUPS = [
   "without-design-skill",
   "with-taste-skill",
   "with-gemini-design-skill",
+  "with-juice",
   "miscellaneous",
 ] as const;
 
@@ -172,6 +173,21 @@ const sampleRouteSmokeCases = [
   { group: "with-taste-skill", model: "gemini-4-argon", iteration: "4" },
   { group: "with-taste-skill", model: "gemini-4-argon", iteration: "5" },
 
+  { group: "with-juice", model: "fable-5.2", iteration: "1" },
+  { group: "with-juice", model: "fable-5.2", iteration: "2" },
+  { group: "with-juice", model: "fable-5.2", iteration: "3" },
+  { group: "with-juice", model: "fable-5.2", iteration: "4" },
+  { group: "with-juice", model: "fable-5.2", iteration: "5" },
+  { group: "with-juice", model: "opus-5.5", iteration: "1" },
+  { group: "with-juice", model: "opus-5.5", iteration: "2" },
+  { group: "with-juice", model: "opus-5.5", iteration: "3" },
+  { group: "with-juice", model: "opus-5.5", iteration: "4" },
+  { group: "with-juice", model: "opus-5.5", iteration: "5" },
+  { group: "with-juice", model: "gpt-6.2-astra", iteration: "1" },
+  { group: "with-juice", model: "gpt-6.2-astra", iteration: "2" },
+  { group: "with-juice", model: "gpt-6.2-astra", iteration: "3" },
+  { group: "with-juice", model: "gpt-6.2-astra", iteration: "4" },
+  { group: "with-juice", model: "gpt-6.2-astra", iteration: "5" },
   { group: "without-design-skill", model: "juice-1", iteration: "1" },
   { group: "without-design-skill", model: "juice-1", iteration: "2" },
   { group: "without-design-skill", model: "juice-1", iteration: "3" },
@@ -523,8 +539,8 @@ test("home page hides superseded-generation cards until Show Archived", async ({
   );
   await expect(page.getByTestId("gallery-card").filter({ hasText: "GPT 5.5 low" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Opus 5", exact: true })).toHaveCount(0);
-  // One card per section, With Gemini Design Skill included; the With Taste Skill card carries "v2" in its heading.
-  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(4);
+  // One card per section, With Gemini Design Skill and With Juice included; the With Taste Skill card carries "v2".
+  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(5);
   for (const { label } of forceArchivedModels) {
     await expect(page.getByTestId("gallery-card").filter({ hasText: label })).toHaveCount(0);
   }
@@ -557,8 +573,8 @@ test("home search surfaces archived rows and syncs the URL", async ({ page }) =>
   await expect(lowCards).toHaveCount(2);
   await expect(lowCards.first()).toContainText("Archived");
   await expect(page.getByRole("heading", { name: "Opus 5", exact: true })).toHaveCount(0);
-  // One card per section, With Gemini Design Skill included; the With Taste Skill card carries "v2" in its heading.
-  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(4);
+  // One card per section, With Gemini Design Skill and With Juice included; the With Taste Skill card carries "v2".
+  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(5);
   await expect(page.getByRole("button", { name: "Show Archived" })).toHaveCount(0);
   await expect(page).toHaveURL(/\?q=5\.5$/);
 
@@ -567,8 +583,8 @@ test("home search surfaces archived rows and syncs the URL", async ({ page }) =>
   await expect(page.getByText("No models match")).toBeVisible();
 
   await page.getByRole("button", { name: "Clear search" }).last().click();
-  // One card per section, With Gemini Design Skill included; the With Taste Skill card carries "v2" in its heading.
-  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(4);
+  // One card per section, With Gemini Design Skill and With Juice included; the With Taste Skill card carries "v2".
+  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(5);
   await expect(page).toHaveURL(/\/$/);
 });
 
@@ -905,6 +921,32 @@ test("Juice-1 pages run their scripts on their own root and clean up when they g
   await expect(page.locator('[data-source-html="3"]')).toBeVisible();
   await expect(page.locator('[data-source-html="2"]')).toHaveCount(0);
   expect(await windowListeners("resize")).toBe(withPage2 - 1);
+});
+
+test("With Juice has its own home section linking to Juice's agent plugin", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('a[href="https://tryjuice.ai/platform/docs/agents"]')).toHaveText("Juice");
+  for (const model of ["fable-5.2", "opus-5.5", "gpt-6.2-astra"]) {
+    await expect(page.locator(`a[href^="/with-juice/${model}"]`).first()).toBeVisible();
+  }
+});
+
+test("With Juice pages keep their motion on their own root, their fonts and their scripts", async ({ page }) => {
+  // Fable's React port marked <html> with js-anim; in the gallery its root div gets it, where page.css put the rules.
+  await page.goto("/with-juice/fable-5.2/4");
+  await expect(page.locator('[data-source-html="4"]')).toHaveClass(/\bjs-anim\b/);
+  await expect(page.locator("html")).not.toHaveClass(/\bjs-anim\b/);
+  await expect(page.locator('[data-source-html="4"] .hero-title')).toHaveCSS("font-family", /^"Fable Juice 4 Roboto"/);
+
+  // Opus serves Juice's HTML; its script and bundled fonts run on the page's own divs.
+  await page.goto("/with-juice/opus-5.5/2");
+  await expect(page.locator('[data-source-html="2"] h1')).toHaveCSS("font-family", /^"Opus Juice 2 Inter"/);
+
+  // Astra added a scratchpad shared by its five pages (quick-note.js, a <dialog>): it still opens in the gallery.
+  await page.goto("/with-juice/gpt-6.2-astra/3");
+  await page.locator('[data-source-html="3"] a[href="#quick-note"]').first().click();
+  await expect(page.locator("#quick-note")).toBeVisible();
+  await expect(page.locator("#quick-note textarea")).toBeFocused();
 });
 
 test("Ergo 1.0 With Design Skill logos stay in the compare pane", async ({ page }) => {

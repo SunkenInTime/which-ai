@@ -32,6 +32,9 @@ import withTasteSwe21 from "@/variants/with-taste-skill/swe-2.1";
 import withoutErgo10 from "@/variants/without-design-skill/ergo-1.0";
 import withErgo10 from "@/variants/with-design-skill/ergo-1.0";
 import withoutJuice1 from "@/variants/without-design-skill/juice-1";
+import withJuiceFable52 from "@/variants/with-juice/fable-5.2";
+import withJuiceOpus55 from "@/variants/with-juice/opus-5.5";
+import withJuiceAstra62 from "@/variants/with-juice/gpt-6.2-astra";
 import withoutMuseWonder10 from "@/variants/without-design-skill/muse-wonder-1.0";
 import withTasteMuseWonder10 from "@/variants/with-taste-skill/muse-wonder-1.0";
 import withMuseWonder10 from "@/variants/with-design-skill/muse-wonder-1.0";
@@ -200,6 +203,9 @@ const registry: Partial<Record<RegistryKey, VariantModule>> = {
   "without-design-skill:ergo-1.0": withoutErgo10,
   "with-design-skill:ergo-1.0": withErgo10,
   "without-design-skill:juice-1": withoutJuice1,
+  "with-juice:fable-5.2": withJuiceFable52,
+  "with-juice:opus-5.5": withJuiceOpus55,
+  "with-juice:gpt-6.2-astra": withJuiceAstra62,
   "with-taste-skill:muse-wonder-1.0": withTasteMuseWonder10,
   "without-design-skill:muse-wonder-1.0": withoutMuseWonder10,
   "with-design-skill:haiku-5-5": withHaiku55,
