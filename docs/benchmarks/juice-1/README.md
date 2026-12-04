@@ -4,7 +4,7 @@ Five pages from Juice-1 (`juice-1`, the only model the API lists), made on 2026-
 
 ## How this differs from the other runs
 
-- **One page per call.** The gallery prompt asks a coding agent for five designs at `/1`–`/5` with a switcher between them. Juice makes a single page per job, so the brief is the gallery prompt's first sentence, with nothing else ([prompt.txt](prompt.txt)):
+- **One page per job.** The gallery prompt asks a coding agent for five designs at `/1`–`/5` with a switcher between them. Juice makes a single page per job, so the brief is the gallery prompt's first sentence, with nothing else ([prompt.txt](prompt.txt)):
 
   > I want you to design the landing page for a note-taking application as essentially a second brain.
 
@@ -43,11 +43,28 @@ Each page has its own product name, palette and type, and every one is built aro
 - saves the HTML exactly as the API returned it in `src/variants/without-design-skill/juice-1/source/originals/<n>.html`;
 - moves the `<style>` block into `source/<n>/page.css`, with `:root` and `html` rules on the page's `[data-source-html="<n>"]` div, `body` rules on its `[data-source-body]` child, and every other rule nested under that page's div, so the five pages' styles can't reach each other. The gallery's usual scoping then nests them under the Juice-1 entry;
 - copies the images from `images.tryjuice.ai` into `public/variants/without-design-skill/juice-1/<n>/`, so the pages don't depend on Juice keeping them;
-- bundles the Google Fonts the page linked (the same woff2 files Google sends Chrome, with their unicode ranges) into `public/variants/without-design-skill/juice-1/fonts/`, renamed `Juice-1 <family>` so they can't stand in for another page's font of the same name;
+- bundles the Google Fonts the page linked (the same woff2 files Google sends Chrome, with their unicode ranges) into `public/variants/without-design-skill/juice-1/fonts/`, renamed `Juice-1 <n> <family>` per page, so one page can't pick up a weight that only another page loaded;
 - puts the `<body>` markup and inline script in `source/<n>/page.ts`.
 
-[`static-html-page.tsx`](../../../src/variants/without-design-skill/juice-1/static-html-page.tsx) renders the markup and runs the script once the page is on screen. The scripts were written for a fresh document. In the gallery a design can come and go without a page load, so they run with `document.body` and `document.documentElement` pointing at the page's two divs, where page.css put the body and root rules. Listeners they add to `window` and `document`, timers and animation frames are removed when the design leaves. Nothing in the markup or scripts was edited by hand. None of the pages links anywhere but `#` anchors and a `mailto:` link, so no link needed changing.
+[`static-html-page.tsx`](../../../src/variants/without-design-skill/juice-1/static-html-page.tsx) renders the markup and runs the script once the page is on screen. The scripts were written for a fresh document. In the gallery a design can come and go without a page load, so they run with `document.body` and `document.documentElement` pointing at the page's two divs, where page.css put the body and root rules. Listeners they add to `window` and `document`, timers, animation frames and observers are removed when the design leaves. Where an original rule could match `<html>` itself (`.page-loaded .hero-h1` after the script marks `<html>`), it is also tried on the page's root div. Tailwind's preflight, which the rest of the gallery relies on, would change lists, headings, images and borders the pages left to the browser (Memorize's numbered lists lost their numbers). So each page.css starts with a CSS layer, generated from Tailwind's own preflight.css, that sets each property preflight touches back to the browser's default. The page's own rules still win over it. Nothing in the markup or scripts was edited by hand. None of the pages links anywhere but `#` anchors and a `mailto:` link, so no link needed changing.
 
 Juice is the first model from its maker in the gallery, so this also adds a Juice lab with its logo (the orange mark from tryjuice.ai), search aliases and a Lab Guess option.
 
 Hashes of each original, image and font file are in [source-sha256.json](source-sha256.json).
+
+## Gallery verification
+
+The originals were loaded as files and the gallery pages from the preview route of a production build (`next start`) on t3os, both at 1440×1000 and 390×844 with reduced motion. In all 10 pairs:
+
+- the page height and the first heading's and paragraph's box, size, weight, line height and letter spacing match;
+- every text element uses the same font family as the original, apart from the renamed families;
+- the gallery side has no page errors, failed requests, broken images or horizontal overflow.
+
+Full-page screenshots are pixel-identical for 8 of the 10. The other two are Turtlemind (3), whose "↗" arrows differ by a few hundred pixels. Google's Inter files don't have that glyph, so the browser falls back to another font: the original found a copy of Inter installed on t3os, while the renamed family can't match a local font and falls back to DejaVu Sans. A visitor without Inter installed gets the system fallback in both. Turtlemind's phone screenshot of the original is also 10 px wider, because two cards run 10 px past the screen; the page clips them with `overflow: hidden`, and inside the 390 px screen only the arrows differ.
+
+With motion on, after scrolling through each page, the same elements are left invisible in the original and the gallery: none, apart from Mindspark's off-screen testimonial slides. Brain's hero entrance and Memorize's reveals run in the gallery.
+
+This checks that the embed is faithful. It is not an aesthetic score.
+
+The new tests check that the scripts mark the page's own divs and not `<html>` or `<body>`, that the headings use the bundled fonts, and that switching from Brain to Turtlemind removes Brain's resize listener from `window`.
+

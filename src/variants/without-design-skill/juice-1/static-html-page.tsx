@@ -12,7 +12,7 @@ import { useLayoutEffect, useRef } from "react";
 // - `document.body` is the page's [data-source-body] div and `document.documentElement` its [data-source-html] div,
 //   which is where page.css moved the page's html and body rules;
 // - `document.readyState` is "complete", as by the time the original's end-of-body script waited on load;
-// - listeners added to window or document, timers and animation frames are removed when the design goes.
+// - listeners added to window or document, timers, animation frames and observers are removed when the design goes.
 // Everything else (scroll position, viewport size, matchMedia, observers) is the real window, as in the original.
 
 export interface StaticHtmlPage {
@@ -77,6 +77,28 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
     },
   };
 
+  // Observers the scripts make are disconnected with the design, so a reveal can't fire on a page that has gone.
+  const observers = {
+    IntersectionObserver: class extends IntersectionObserver {
+      constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        super(callback, options);
+        cleanups.push(() => this.disconnect());
+      }
+    },
+    ResizeObserver: class extends ResizeObserver {
+      constructor(callback: ResizeObserverCallback) {
+        super(callback);
+        cleanups.push(() => this.disconnect());
+      }
+    },
+    MutationObserver: class extends MutationObserver {
+      constructor(callback: MutationCallback) {
+        super(callback);
+        cleanups.push(() => this.disconnect());
+      }
+    },
+  };
+
   const doc = bindTarget(document, {
     body,
     documentElement: html,
@@ -85,6 +107,7 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
   });
   const win: Window = bindTarget(window, {
     ...timers,
+    ...observers,
     document: doc,
     addEventListener: listen(window),
   });
@@ -101,8 +124,24 @@ function runScripts(scripts: string[], html: HTMLElement, body: HTMLElement): Cl
         "setTimeout",
         "setInterval",
         "requestAnimationFrame",
+        "IntersectionObserver",
+        "ResizeObserver",
+        "MutationObserver",
         code,
-      ).call(win, win, win, win, doc, listen(window), timers.setTimeout, timers.setInterval, timers.requestAnimationFrame);
+      ).call(
+        win,
+        win,
+        win,
+        win,
+        doc,
+        listen(window),
+        timers.setTimeout,
+        timers.setInterval,
+        timers.requestAnimationFrame,
+        observers.IntersectionObserver,
+        observers.ResizeObserver,
+        observers.MutationObserver,
+      );
     } catch (error) {
       // A throwing script stops only itself, as in a browser; report it the way the browser would.
       window.reportError?.(error);

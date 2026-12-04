@@ -1,7 +1,215 @@
+@layer juice-1-browser-defaults {
+  [data-source-html="4"] { all: initial; display: block; }
+[data-source-html="4"] *,
+[data-source-html="4"] ::after,
+[data-source-html="4"] ::before,
+[data-source-html="4"] ::backdrop,
+[data-source-html="4"] ::file-selector-button {
+  box-sizing: revert;
+  margin: revert;
+  padding: revert;
+  border: revert;
+}
+
+[data-source-html="4"] hr {
+  height: revert;
+  color: revert;
+  border-top-width: revert;
+}
+
+[data-source-html="4"] abbr:where([title]) {
+  -webkit-text-decoration: revert;
+  text-decoration: revert;
+}
+
+[data-source-html="4"] h1,
+[data-source-html="4"] h2,
+[data-source-html="4"] h3,
+[data-source-html="4"] h4,
+[data-source-html="4"] h5,
+[data-source-html="4"] h6 {
+  font-size: revert;
+  font-weight: revert;
+}
+
+[data-source-html="4"] a {
+  color: revert;
+  -webkit-text-decoration: revert;
+  text-decoration: revert;
+}
+
+[data-source-html="4"] b,
+[data-source-html="4"] strong {
+  font-weight: revert;
+}
+
+[data-source-html="4"] code,
+[data-source-html="4"] kbd,
+[data-source-html="4"] samp,
+[data-source-html="4"] pre {
+  font-family: revert;
+  font-feature-settings: revert;
+  font-variation-settings: revert;
+  font-size: revert;
+}
+
+[data-source-html="4"] small {
+  font-size: revert;
+}
+
+[data-source-html="4"] sub,
+[data-source-html="4"] sup {
+  font-size: revert;
+  line-height: revert;
+  position: revert;
+  vertical-align: revert;
+}
+
+[data-source-html="4"] sub {
+  bottom: revert;
+}
+
+[data-source-html="4"] sup {
+  top: revert;
+}
+
+[data-source-html="4"] table {
+  text-indent: revert;
+  border-color: revert;
+  border-collapse: revert;
+}
+
+[data-source-html="4"] :-moz-focusring {
+  outline: revert;
+}
+
+[data-source-html="4"] progress {
+  vertical-align: revert;
+}
+
+[data-source-html="4"] summary {
+  display: revert;
+}
+
+[data-source-html="4"] ol,
+[data-source-html="4"] ul,
+[data-source-html="4"] menu {
+  list-style: revert;
+}
+
+[data-source-html="4"] img,
+[data-source-html="4"] svg,
+[data-source-html="4"] video,
+[data-source-html="4"] canvas,
+[data-source-html="4"] audio,
+[data-source-html="4"] iframe,
+[data-source-html="4"] embed,
+[data-source-html="4"] object {
+  display: revert;
+  vertical-align: revert;
+}
+
+[data-source-html="4"] img,
+[data-source-html="4"] video {
+  max-width: revert;
+  height: revert;
+}
+
+[data-source-html="4"] button,
+[data-source-html="4"] input,
+[data-source-html="4"] select,
+[data-source-html="4"] optgroup,
+[data-source-html="4"] textarea,
+[data-source-html="4"] ::file-selector-button {
+  font: revert;
+  font-feature-settings: revert;
+  font-variation-settings: revert;
+  letter-spacing: revert;
+  color: revert;
+  border-radius: revert;
+  background-color: revert;
+  opacity: revert;
+}
+
+[data-source-html="4"] :where(select:is([multiple], [size])) optgroup {
+  font-weight: revert;
+}
+
+[data-source-html="4"] :where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: revert;
+}
+
+[data-source-html="4"] ::file-selector-button {
+  margin-inline-end: revert;
+}
+
+[data-source-html="4"] ::placeholder {
+  opacity: revert;
+}
+
+@supports (not (-webkit-appearance: -apple-pay-button)) /* Not Safari */ or
+  (contain-intrinsic-size: 1px) /* Safari 17+ */ {
+  [data-source-html="4"] ::placeholder {
+    color: revert;
+  }
+}
+
+[data-source-html="4"] textarea {
+  resize: revert;
+}
+
+[data-source-html="4"] ::-webkit-search-decoration {
+  -webkit-appearance: revert;
+}
+
+[data-source-html="4"] ::-webkit-date-and-time-value {
+  min-height: revert;
+  text-align: revert;
+}
+
+[data-source-html="4"] ::-webkit-datetime-edit {
+  display: revert;
+}
+
+[data-source-html="4"] ::-webkit-datetime-edit-fields-wrapper {
+  padding: revert;
+}
+
+[data-source-html="4"] ::-webkit-datetime-edit,
+[data-source-html="4"] ::-webkit-datetime-edit-year-field,
+[data-source-html="4"] ::-webkit-datetime-edit-month-field,
+[data-source-html="4"] ::-webkit-datetime-edit-day-field,
+[data-source-html="4"] ::-webkit-datetime-edit-hour-field,
+[data-source-html="4"] ::-webkit-datetime-edit-minute-field,
+[data-source-html="4"] ::-webkit-datetime-edit-second-field,
+[data-source-html="4"] ::-webkit-datetime-edit-millisecond-field,
+[data-source-html="4"] ::-webkit-datetime-edit-meridiem-field {
+  padding-block: revert;
+}
+
+[data-source-html="4"] ::-webkit-calendar-picker-indicator {
+  line-height: revert;
+}
+
+[data-source-html="4"] :-moz-ui-invalid {
+  box-shadow: revert;
+}
+
+[data-source-html="4"] button,
+[data-source-html="4"] input:where([type='button'], [type='reset'], [type='submit']),
+[data-source-html="4"] ::file-selector-button {
+  appearance: revert;
+}
+
+[data-source-html="4"] ::-webkit-inner-spin-button,
+[data-source-html="4"] ::-webkit-outer-spin-button {
+  height: revert;
+}
+}
 /* https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Tinos:wght@400&display=swap, bundled */
 /* cyrillic-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -10,7 +218,7 @@
 }
 /* cyrillic */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -19,7 +227,7 @@
 }
 /* greek-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -28,7 +236,7 @@
 }
 /* greek */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -37,7 +245,7 @@
 }
 /* hebrew */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -46,7 +254,7 @@
 }
 /* vietnamese */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -55,7 +263,7 @@
 }
 /* latin-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -64,7 +272,7 @@
 }
 /* latin */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -73,7 +281,7 @@
 }
 /* cyrillic-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -82,7 +290,7 @@
 }
 /* cyrillic */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -91,7 +299,7 @@
 }
 /* greek-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -100,7 +308,7 @@
 }
 /* greek */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -109,7 +317,7 @@
 }
 /* hebrew */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -118,7 +326,7 @@
 }
 /* vietnamese */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -127,7 +335,7 @@
 }
 /* latin-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -136,7 +344,7 @@
 }
 /* latin */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 4 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -145,7 +353,7 @@
 }
 /* cyrillic-ext */
 @font-face {
-  font-family: 'Juice-1 Tinos';
+  font-family: 'Juice-1 4 Tinos';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -154,7 +362,7 @@
 }
 /* cyrillic */
 @font-face {
-  font-family: 'Juice-1 Tinos';
+  font-family: 'Juice-1 4 Tinos';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -163,7 +371,7 @@
 }
 /* greek-ext */
 @font-face {
-  font-family: 'Juice-1 Tinos';
+  font-family: 'Juice-1 4 Tinos';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -172,7 +380,7 @@
 }
 /* greek */
 @font-face {
-  font-family: 'Juice-1 Tinos';
+  font-family: 'Juice-1 4 Tinos';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -181,7 +389,7 @@
 }
 /* hebrew */
 @font-face {
-  font-family: 'Juice-1 Tinos';
+  font-family: 'Juice-1 4 Tinos';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -190,7 +398,7 @@
 }
 /* vietnamese */
 @font-face {
-  font-family: 'Juice-1 Tinos';
+  font-family: 'Juice-1 4 Tinos';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -199,7 +407,7 @@
 }
 /* latin-ext */
 @font-face {
-  font-family: 'Juice-1 Tinos';
+  font-family: 'Juice-1 4 Tinos';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -208,7 +416,7 @@
 }
 /* latin */
 @font-face {
-  font-family: 'Juice-1 Tinos';
+  font-family: 'Juice-1 4 Tinos';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -268,8 +476,8 @@
       --dot-yellow: #f5bd4f;
       --dot-green: #61c554;
       --badge-new: #e96d5f;
-      --font-serif: 'Juice-1 Tinos', Georgia, serif;
-      --font-sans: 'Juice-1 Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Juice-1 4 Tinos', Georgia, serif;
+      --font-sans: 'Juice-1 4 Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     [data-source-html="4"] *,[data-source-html="4"]  *::before,[data-source-html="4"]  *::after {
@@ -857,7 +1065,7 @@
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
     }
 
-    [data-source-html="4"] .app-window-stage.is-visible .app-pointer-cursor {
+    [data-source-html="4"] .app-window-stage.is-visible .app-pointer-cursor,[data-source-html="4"].app-window-stage.is-visible .app-pointer-cursor {
       transform: translateX(40px);
     }
 
@@ -966,7 +1174,7 @@
       transition: transform 250ms ease;
     }
 
-    [data-source-html="4"] .feature-card:hover .feature-visual {
+    [data-source-html="4"] .feature-card:hover .feature-visual,[data-source-html="4"].feature-card:hover .feature-visual {
       transform: scale(1.02);
     }
 
@@ -1013,15 +1221,15 @@
       z-index: 3;
     }
 
-    [data-source-html="4"] .feature-card.is-visible .notebook-cover--yellow {
+    [data-source-html="4"] .feature-card.is-visible .notebook-cover--yellow,[data-source-html="4"].feature-card.is-visible .notebook-cover--yellow {
       transform: translate(-52px, -4px) rotate(-12deg);
     }
 
-    [data-source-html="4"] .feature-card.is-visible .notebook-cover--teal {
+    [data-source-html="4"] .feature-card.is-visible .notebook-cover--teal,[data-source-html="4"].feature-card.is-visible .notebook-cover--teal {
       transform: translate(56px, 4px) rotate(8deg);
     }
 
-    [data-source-html="4"] .feature-card.is-visible .notebook-cover--pink {
+    [data-source-html="4"] .feature-card.is-visible .notebook-cover--pink,[data-source-html="4"].feature-card.is-visible .notebook-cover--pink {
       transform: translate(4px, 12px) rotate(18deg);
     }
 
@@ -1130,7 +1338,7 @@
       width: 100%;
     }
 
-    [data-source-html="4"] .chat-bubble--ai p + p {
+    [data-source-html="4"] .chat-bubble--ai p + p,[data-source-html="4"].chat-bubble--ai p + p {
       margin-top: 4px;
     }
 

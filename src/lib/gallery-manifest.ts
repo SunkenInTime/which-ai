@@ -332,7 +332,7 @@ export const galleryManifest: GalleryEntry[] = [
     sourceDir: "juice-1",
     sourceAppType: "html",
     defaultIteration: "1",
-    summary: "Five Juice-1 second-brain landing pages, each a single HTML page from its own call to the Juice API with the gallery brief.",
+    summary: "Five Juice-1 second-brain landing pages, each a single HTML page from a separate Juice API job given the gallery brief.",
     iterations: iterations(["1", "2", "3", "4", "5"], "without-design-skill", "juice-1"),
   },
   {

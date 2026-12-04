@@ -5,11 +5,12 @@
 // For each page n it writes, under src/variants/without-design-skill/juice-1/source:
 //   originals/n.html  the HTML exactly as the API returned it (artifacts.html)
 //   n/page.css        the page's <style>, with :root/html moved onto [data-source-html="n"], body onto its
-//                     [data-source-body] child, and every other rule nested under [data-source-html="n"]
+//                     [data-source-body] child, and every other rule nested under [data-source-html="n"] (and also
+//                     tried on that div itself where the original rule could have matched <html>)
 //   n/page.ts         the <body> markup and the inline scripts
 // It copies the images each page uses from images.tryjuice.ai into public/variants/without-design-skill/juice-1/n, and
-// bundles the Google Fonts each page links in <head> (into …/juice-1/fonts, under "Juice-1 <family>" names, with the
-// faces at the top of page.css).
+// bundles the Google Fonts each page links in <head> (into …/juice-1/fonts, under "Juice-1 <n> <family>" names, with
+// the faces at the top of page.css). page.css also starts with a layer that restores browser defaults under Tailwind.
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -29,6 +30,7 @@ const pageRootNode = (n) => selectorParser().astSync(`[data-source-html="${n}"]`
 
 function remapSelectors(selector, n) {
   return selectorParser((selectors) => {
+    const additions = [];
     selectors.each((sel) => {
       let touchedRoot = false;
       sel.walk((node) => {
@@ -44,12 +46,63 @@ function remapSelectors(selector, n) {
       });
       const first = sel.nodes.find((node) => node.type !== "combinator" && node.type !== "comment");
       const startsAtRoot = first?.type === "attribute" && first.attribute === "data-source-html";
-      if (!startsAtRoot && !touchedRoot) {
-        sel.prepend(selectorParser.combinator({ value: " " }));
-        sel.prepend(pageRootNode(n));
+      if (startsAtRoot || touchedRoot) return;
+
+      // In the original, a selector's first compound could match <html> itself: scripts mark it (`.page-loaded
+      // .hero-h1`, `.js-motion [data-reveal]`), and those marks now land on the page's root div. So a first compound
+      // that only has classes, attributes, ids or pseudo-classes is also tried on the root div.
+      const firstCompound = [];
+      for (const node of sel.nodes) {
+        if (node.type === "combinator") break;
+        firstCompound.push(node);
       }
+      const couldMatchRoot =
+        firstCompound.length > 0 &&
+        firstCompound.every((node) => ["class", "attribute", "id"].includes(node.type) || (node.type === "pseudo" && !node.value.startsWith("::"))) &&
+        sel.nodes.length > firstCompound.length;
+      if (couldMatchRoot) {
+        const onRoot = sel.clone();
+        onRoot.prepend(pageRootNode(n));
+        additions.push([sel, onRoot]);
+      }
+      sel.prepend(selectorParser.combinator({ value: " " }));
+      sel.prepend(pageRootNode(n));
     });
+    for (const [after, node] of additions) selectors.insertAfter(after, node);
   }).processSync(selector);
+}
+
+// Juice's pages were written for a fresh document, but the gallery's Tailwind preflight resets lists, headings,
+// images, borders and buttons everywhere. This layer undoes exactly what preflight sets: the same rules, inside the
+// page, with each property set to `revert` (the browser's default). It comes after Tailwind's layers, so it beats
+// preflight, and the page's own rules, which aren't in a layer, still beat it. Only preflight's properties are
+// reverted, so presentational attributes such as an SVG's fill keep working.
+// The root div starts from initial values, as <html> does, instead of inheriting the gallery's font and colour.
+const preflight = postcss.parse(await fs.readFile(path.join(root, "node_modules/tailwindcss/preflight.css"), "utf8"));
+
+function browserDefaults(n) {
+  const layer = preflight.clone();
+  layer.walkComments((comment) => comment.remove());
+  layer.walkRules((rule) => {
+    // html/:host is the root div's rule below; [hidden] is display: none in the browser too.
+    if (/(^|[\s,(])(html|:host)\b|\[hidden\]/.test(rule.selector)) {
+      rule.remove();
+      return;
+    }
+    rule.selectors = rule.selectors.map((sel) => `[data-source-html="${n}"] ${sel}`);
+    rule.walkDecls((decl) => {
+      decl.value = "revert";
+      decl.important = false;
+    });
+  });
+  layer.walkAtRules((atRule) => {
+    if (!atRule.nodes?.length) atRule.remove();
+  });
+  return `@layer juice-1-browser-defaults {
+  [data-source-html="${n}"] { all: initial; display: block; }
+${layer.toString().trim()}
+}
+`;
 }
 
 function transformCss(css, n) {
@@ -76,11 +129,13 @@ const manifest = [];
 // Google Fonts sends woff2 with unicode-range subsets to a current Chrome, as the original pages got.
 const CHROME_UA =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
-const FAMILY_PREFIX = "Juice-1 ";
+// Each page gets its own names ("Juice-1 2 Inter"): with one shared name, a page would pick up weights that only
+// another page loaded, where the original fell back to the nearest weight it had.
+const familyPrefix = (n) => `Juice-1 ${n} `;
 
-// Bundles a Google Fonts stylesheet: its faces are renamed "Juice-1 <family>" so they can't stand in for another
+// Bundles a Google Fonts stylesheet: its faces are renamed "Juice-1 <n> <family>" so they can't stand in for another
 // generation's fonts of the same name, and their files are copied into public/…/fonts.
-async function bundleGoogleFonts(href) {
+async function bundleGoogleFonts(href, n) {
   const res = await fetch(href, { headers: { "user-agent": CHROME_UA } });
   if (!res.ok) throw new Error(`${href} → ${res.status}`);
   const ast = postcss.parse(await res.text());
@@ -93,7 +148,7 @@ async function bundleGoogleFonts(href) {
       if (decl.prop === "font-family") {
         const family = decl.value.replace(/^['"]|['"]$/g, "");
         families.add(family);
-        decl.value = `'${FAMILY_PREFIX}${family}'`;
+        decl.value = `'${familyPrefix(n)}${family}'`;
       }
       if (decl.prop === "src") {
         const url = decl.value.match(/url\(([^)]+)\)/)[1].replace(/^['"]|['"]$/g, "");
@@ -115,13 +170,13 @@ async function bundleGoogleFonts(href) {
   return { css: ast.toString(), families: [...families], files };
 }
 
-function renameFamilies(css, families) {
+function renameFamilies(css, families, n) {
   const ast = postcss.parse(css);
   ast.walkDecls((decl) => {
     if (!(decl.prop === "font-family" || decl.prop === "font" || decl.prop.startsWith("--"))) return;
     for (const family of families) {
       const escaped = family.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      decl.value = decl.value.replace(new RegExp(`(['"])${escaped}\\1|(?<![-\\w'"])${escaped}(?![-\\w'"])`, "g"), `'${FAMILY_PREFIX}${family}'`);
+      decl.value = decl.value.replace(new RegExp(`(['"])${escaped}\\1|(?<![-\\w'"])${escaped}(?![-\\w'"])`, "g"), `'${familyPrefix(n)}${family}'`);
     }
   });
   return ast.toString();
@@ -165,8 +220,8 @@ for (const n of ["1", "2", "3", "4", "5"]) {
   const fonts = [];
   for (const href of stylesheets) {
     if (!href.startsWith("https://fonts.googleapis.com/")) throw new Error(`${n}: stylesheet isn't Google Fonts: ${href}`);
-    const bundled = await bundleGoogleFonts(href);
-    css = `/* ${href}, bundled */\n${bundled.css}\n${renameFamilies(css, bundled.families)}`;
+    const bundled = await bundleGoogleFonts(href, n);
+    css = `/* ${href}, bundled */\n${bundled.css}\n${renameFamilies(css, bundled.families, n)}`;
     fonts.push({ href, families: bundled.families, files: bundled.files });
   }
 
@@ -188,7 +243,7 @@ for (const n of ["1", "2", "3", "4", "5"]) {
   }
 
   await fs.mkdir(path.join(sourceDir, n), { recursive: true });
-  await fs.writeFile(path.join(sourceDir, n, "page.css"), css);
+  await fs.writeFile(path.join(sourceDir, n, "page.css"), browserDefaults(n) + css);
   const data = {
     title: gen.title,
     htmlAttributes: attrs(htmlTag),

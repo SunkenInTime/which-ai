@@ -1,7 +1,215 @@
+@layer juice-1-browser-defaults {
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] { all: initial; display: block; }
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] *,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::after,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::before,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::backdrop,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::file-selector-button {
+  box-sizing: revert;
+  margin: revert;
+  padding: revert;
+  border: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] hr {
+  height: revert;
+  color: revert;
+  border-top-width: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] abbr:where([title]) {
+  -webkit-text-decoration: revert;
+  text-decoration: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] h1,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] h2,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] h3,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] h4,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] h5,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] h6 {
+  font-size: revert;
+  font-weight: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] a {
+  color: revert;
+  -webkit-text-decoration: revert;
+  text-decoration: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] b,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] strong {
+  font-weight: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] code,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] kbd,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] samp,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] pre {
+  font-family: revert;
+  font-feature-settings: revert;
+  font-variation-settings: revert;
+  font-size: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] small {
+  font-size: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] sub,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] sup {
+  font-size: revert;
+  line-height: revert;
+  position: revert;
+  vertical-align: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] sub {
+  bottom: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] sup {
+  top: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] table {
+  text-indent: revert;
+  border-color: revert;
+  border-collapse: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] :-moz-focusring {
+  outline: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] progress {
+  vertical-align: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] summary {
+  display: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ol,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ul,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] menu {
+  list-style: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] img,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] video,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] canvas,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] audio,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] iframe,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] embed,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] object {
+  display: revert;
+  vertical-align: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] img,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] video {
+  max-width: revert;
+  height: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] button,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] input,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] select,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] optgroup,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] textarea,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::file-selector-button {
+  font: revert;
+  font-feature-settings: revert;
+  font-variation-settings: revert;
+  letter-spacing: revert;
+  color: revert;
+  border-radius: revert;
+  background-color: revert;
+  opacity: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] :where(select:is([multiple], [size])) optgroup {
+  font-weight: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] :where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::file-selector-button {
+  margin-inline-end: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::placeholder {
+  opacity: revert;
+}
+
+@supports (not (-webkit-appearance: -apple-pay-button)) /* Not Safari */ or
+  (contain-intrinsic-size: 1px) /* Safari 17+ */ {
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::placeholder {
+    color: revert;
+  }
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] textarea {
+  resize: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::-webkit-search-decoration {
+  -webkit-appearance: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::-webkit-date-and-time-value {
+  min-height: revert;
+  text-align: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::-webkit-datetime-edit {
+  display: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::-webkit-datetime-edit-fields-wrapper {
+  padding: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::-webkit-datetime-edit,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::-webkit-datetime-edit-year-field,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::-webkit-datetime-edit-month-field,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::-webkit-datetime-edit-day-field,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::-webkit-datetime-edit-hour-field,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::-webkit-datetime-edit-minute-field,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::-webkit-datetime-edit-second-field,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::-webkit-datetime-edit-millisecond-field,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::-webkit-datetime-edit-meridiem-field {
+  padding-block: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::-webkit-calendar-picker-indicator {
+  line-height: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] :-moz-ui-invalid {
+  box-shadow: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] button,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] input:where([type='button'], [type='reset'], [type='submit']),:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::file-selector-button {
+  appearance: revert;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] ::-webkit-inner-spin-button,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) 
+[data-source-html="5"] ::-webkit-outer-spin-button {
+  height: revert;
+}
+}
 /* https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap, bundled */
 /* cyrillic-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -10,7 +218,7 @@
 }
 /* cyrillic */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -19,7 +227,7 @@
 }
 /* greek-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -28,7 +236,7 @@
 }
 /* greek */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -37,7 +245,7 @@
 }
 /* hebrew */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -46,7 +254,7 @@
 }
 /* vietnamese */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -55,7 +263,7 @@
 }
 /* latin-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -64,7 +272,7 @@
 }
 /* latin */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -73,7 +281,7 @@
 }
 /* cyrillic-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -82,7 +290,7 @@
 }
 /* cyrillic */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -91,7 +299,7 @@
 }
 /* greek-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -100,7 +308,7 @@
 }
 /* greek */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -109,7 +317,7 @@
 }
 /* hebrew */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -118,7 +326,7 @@
 }
 /* vietnamese */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -127,7 +335,7 @@
 }
 /* latin-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -136,7 +344,7 @@
 }
 /* latin */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -145,7 +353,7 @@
 }
 /* cyrillic-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -154,7 +362,7 @@
 }
 /* cyrillic */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -163,7 +371,7 @@
 }
 /* greek-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -172,7 +380,7 @@
 }
 /* greek */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -181,7 +389,7 @@
 }
 /* hebrew */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -190,7 +398,7 @@
 }
 /* vietnamese */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -199,7 +407,7 @@
 }
 /* latin-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -208,7 +416,7 @@
 }
 /* latin */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -217,7 +425,7 @@
 }
 /* cyrillic-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -226,7 +434,7 @@
 }
 /* cyrillic */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -235,7 +443,7 @@
 }
 /* greek-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -244,7 +452,7 @@
 }
 /* greek */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -253,7 +461,7 @@
 }
 /* hebrew */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -262,7 +470,7 @@
 }
 /* vietnamese */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -271,7 +479,7 @@
 }
 /* latin-ext */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -280,7 +488,7 @@
 }
 /* latin */
 @font-face {
-  font-family: 'Juice-1 Arimo';
+  font-family: 'Juice-1 5 Arimo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -339,7 +547,7 @@
     }
 
     :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] {
-      font-family: 'Juice-1 Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Juice-1 5 Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--ink-primary);
       -webkit-font-smoothing: antialiased;
@@ -382,7 +590,7 @@
       transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .brand:hover .brand-mark-arc {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .brand:hover .brand-mark-arc,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].brand:hover .brand-mark-arc {
       transform: rotate(90deg);
     }
 
@@ -492,7 +700,7 @@
       gap: 8px;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .nav-actions .btn-primary {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .nav-actions .btn-primary,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].nav-actions .btn-primary {
       padding: 8px 10px;
     }
 
@@ -610,12 +818,12 @@
       padding: 2px 6px 12px;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-sidebar-brand .brand-mark {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-sidebar-brand .brand-mark,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-sidebar-brand .brand-mark {
       width: 16px;
       height: 16px;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-sidebar-brand span {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-sidebar-brand span,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-sidebar-brand span {
       font-size: 12px;
       font-weight: 700;
       letter-spacing: -0.5px;
@@ -633,7 +841,7 @@
       line-height: 1.2;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-nav-item svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-nav-item svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-nav-item svg {
       width: 14px;
       height: 14px;
       color: var(--app-clock);
@@ -652,7 +860,7 @@
       font-weight: 500;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-nav-item.is-selected svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-nav-item.is-selected svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-nav-item.is-selected svg {
       color: var(--ink-active);
     }
 
@@ -706,7 +914,7 @@
       color: var(--app-glyph);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-recent-icon svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-recent-icon svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-recent-icon svg {
       width: 13px;
       height: 13px;
     }
@@ -788,7 +996,7 @@
       gap: 14px;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-toolbar svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-toolbar svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-toolbar svg {
       width: 14px;
       height: 14px;
       display: block;
@@ -802,12 +1010,12 @@
       flex: 1;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-body p {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-body p,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-body p {
       margin-bottom: 12px;
       max-width: 540px;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-body ol {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-body ol,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-body ol {
       margin: 0 0 18px 16px;
       display: flex;
       flex-direction: column;
@@ -847,7 +1055,7 @@
       color: var(--app-task-ink);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-task-row svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-task-row svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-task-row svg {
       width: 14px;
       height: 14px;
       color: var(--app-clock);
@@ -871,7 +1079,7 @@
       color: var(--app-field-ink);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-assistant-field svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-assistant-field svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-assistant-field svg {
       width: 15px;
       height: 15px;
       color: var(--app-glyph);
@@ -984,7 +1192,7 @@
       flex-shrink: 0;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .add-task-circle svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .add-task-circle svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].add-task-circle svg {
       width: 15px;
       height: 15px;
     }
@@ -1016,7 +1224,7 @@
       width: 100%;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sync-stack .chat-bubble {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sync-stack .chat-bubble,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].sync-stack .chat-bubble {
       width: 100%;
       max-width: 320px;
     }
@@ -1052,7 +1260,7 @@
       flex-shrink: 0;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .chat-header .chat-avatar {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .chat-header .chat-avatar,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].chat-header .chat-avatar {
       width: 32px;
       height: 32px;
     }
@@ -1070,7 +1278,7 @@
       color: var(--ink-muted);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .chat-header-icons svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .chat-header-icons svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].chat-header-icons svg {
       width: 17px;
       height: 17px;
       display: block;
@@ -1161,7 +1369,7 @@
       color: var(--chat-react);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .chat-react-pill svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .chat-react-pill svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].chat-react-pill svg {
       width: 12px;
       height: 12px;
     }
@@ -1309,7 +1517,7 @@
       gap: 12px;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-app-tools svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-app-tools svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].sanctuary-app-tools svg {
       width: 14px;
       height: 14px;
     }
@@ -1325,7 +1533,7 @@
       justify-content: center;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-send-btn svg {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-send-btn svg,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].sanctuary-send-btn svg {
       width: 12px;
       height: 12px;
     }
@@ -1339,11 +1547,11 @@
       overflow: hidden;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-app-body p {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-app-body p,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].sanctuary-app-body p {
       margin-bottom: 10px;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-app-body ol {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-app-body ol,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].sanctuary-app-body ol {
       margin-left: 16px;
       display: flex;
       flex-direction: column;
@@ -1379,12 +1587,12 @@
       line-height: 14px;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-caption strong {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-caption strong,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].sanctuary-caption strong {
       font-weight: 700;
       color: #ffffff;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-caption span {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .sanctuary-caption span,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].sanctuary-caption span {
       color: #e4e4e7;
     }
 
@@ -1437,7 +1645,7 @@
       border-color: var(--ink-muted);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .closing-form .btn-primary {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .closing-form .btn-primary,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].closing-form .btn-primary {
       height: 40px;
       padding: 0 16px;
     }
@@ -1481,12 +1689,12 @@
       margin-bottom: 2px;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .footer-col a {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .footer-col a,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].footer-col a {
       color: var(--ink-muted);
       transition: color 150ms ease;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .footer-col a:hover {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .footer-col a:hover,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].footer-col a:hover {
       color: var(--ink-primary);
     }
 
@@ -1508,77 +1716,77 @@
     }
 
     /* Motion states (enabled only when JS adds .js-motion) */
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .hero-line {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .hero-line,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .hero-line {
       transform: translateY(105%);
       opacity: 0;
       transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .hero-line--1 {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .hero-line--1,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion.is-loaded .hero-line--1 {
       transform: translateY(0);
       opacity: 1;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .hero-line--2 {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .hero-line--2,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion.is-loaded .hero-line--2 {
       transform: translateY(0);
       opacity: 1;
       transition-delay: 120ms;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .hero-fade {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .hero-fade,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .hero-fade {
       opacity: 0;
       transition: opacity 400ms ease;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .hero-fade {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .hero-fade,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion.is-loaded .hero-fade {
       opacity: 1;
       transition-delay: 320ms;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .hero-stage {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .hero-stage,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .hero-stage {
       transform: scale(1.03);
       transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .hero-stage {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .hero-stage,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion.is-loaded .hero-stage {
       transform: scale(1);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .app-window {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .app-window,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .app-window {
       transform: translateY(24px);
       opacity: 0;
       transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .app-window {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion.is-loaded .app-window,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion.is-loaded .app-window {
       transform: translateY(0);
       opacity: 1;
       transition-delay: 620ms;
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .reveal-item {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .reveal-item,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .reveal-item {
       opacity: 0;
       transform: translateY(12px);
       transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-item {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-item,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .is-inview .reveal-item {
       opacity: 1;
       transform: translateY(0);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-1 { transition-delay: 350ms; }
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-sync { transition-delay: 600ms; }
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-k1 { transition-delay: 250ms; }
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-k2 { transition-delay: 500ms; }
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-k3 { transition-delay: 750ms; }
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-1,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .is-inview .reveal-delay-1 { transition-delay: 350ms; }
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-sync,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .is-inview .reveal-delay-sync { transition-delay: 600ms; }
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-k1,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .is-inview .reveal-delay-k1 { transition-delay: 250ms; }
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-k2,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .is-inview .reveal-delay-k2 { transition-delay: 500ms; }
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .reveal-delay-k3,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .is-inview .reveal-delay-k3 { transition-delay: 750ms; }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .testimonial-portrait {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .testimonial-portrait,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .testimonial-portrait {
       clip-path: inset(100% 0 0 0);
       transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .testimonial-portrait {
+    :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .is-inview .testimonial-portrait,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .is-inview .testimonial-portrait {
       clip-path: inset(0 0 0 0);
     }
 
@@ -1666,7 +1874,7 @@
         font-size: 8px;
       }
 
-      :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-sidebar-brand span {
+      :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .app-sidebar-brand span,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].app-sidebar-brand span {
         font-size: 9px;
       }
 
@@ -1708,7 +1916,7 @@
         min-height: 0;
       }
 
-      :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .feature-row--reverse .art-panel {
+      :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .feature-row--reverse .art-panel,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].feature-row--reverse .art-panel {
         order: -1;
       }
 
@@ -1760,6 +1968,7 @@
       }
 
       :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .email-input,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .closing-form .btn-primary,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
       .closing-form .btn-primary {
         width: 100%;
       }
@@ -1786,11 +1995,16 @@
 
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
-      :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .hero-line,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] .js-motion .hero-line,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"].js-motion .hero-line,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .js-motion .hero-fade,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
       .js-motion .hero-fade,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .js-motion .hero-stage,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
       .js-motion .hero-stage,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .js-motion .app-window,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
       .js-motion .app-window,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .js-motion .reveal-item,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
       .js-motion .reveal-item,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"] 
+      .js-motion .testimonial-portrait,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="juice-1"]) [data-source-html="5"]
       .js-motion .testimonial-portrait {
         opacity: 1 !important;
         transform: none !important;

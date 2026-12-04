@@ -884,12 +884,12 @@ test("Juice-1 pages run their scripts on their own root and clean up when they g
   const root = page.locator('[data-source-html="5"]');
   await expect(root).toHaveClass(/\bis-loaded\b/);
   await expect(page.locator("html")).not.toHaveClass(/\bis-loaded\b/);
-  await expect(page.locator('[data-source-html="5"] h1')).toHaveCSS("font-family", /^"Juice-1 Arimo"/);
+  await expect(page.locator('[data-source-html="5"] h1')).toHaveCSS("font-family", /^"Juice-1 5 Arimo"/);
 
   await page.goto("/without-design-skill/juice-1/1");
   await expect(page.locator('[data-source-html="1"] [data-source-body]')).toHaveClass(/\bloaded\b/);
   await expect(page.locator("body")).not.toHaveClass(/\bloaded\b/);
-  await expect(page.locator('[data-source-html="1"] h1')).toHaveCSS("font-family", /^"Juice-1 STIX Two Text"/);
+  await expect(page.locator('[data-source-html="1"] h1')).toHaveCSS("font-family", /^"Juice-1 1 STIX Two Text"/);
 
   // Page 2 listens to window resize (page 3 doesn't); switching designs without a page load must remove its listener.
   const cdp = await page.context().newCDPSession(page);
