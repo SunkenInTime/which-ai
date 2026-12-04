@@ -941,6 +941,8 @@ test("With Juice pages keep their motion on their own root, their fonts and thei
   // Opus serves Juice's HTML; its script and bundled fonts run on the page's own divs.
   await page.goto("/with-juice/opus-5.5/2");
   await expect(page.locator('[data-source-html="2"] h1')).toHaveCSS("font-family", /^"Opus Juice 2 Inter"/);
+  // Its SVG wordmarks name the font in markup (font-family="Inter"); they get the page's Inter, not another page's.
+  await expect(page.locator('[data-source-html="2"] svg [font-family]').first()).toHaveCSS("font-family", /^"Opus Juice 2 Inter"/);
 
   // Astra added a scratchpad shared by its five pages (quick-note.js, a <dialog>): it still opens in the gallery.
   await page.goto("/with-juice/gpt-6.2-astra/3");

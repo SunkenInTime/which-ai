@@ -209,6 +209,24 @@ function renameFamilies(css, families, n) {
   return ast.toString();
 }
 
+// Fonts named in markup (an SVG's font-family attribute, an inline style, JSX fontFamily) get the same names as in the
+// CSS; left alone, "Inter" there would resolve to whichever page or generation last defined an Inter face. A value that
+// already has the page's prefix (a React file rewritten by an earlier run) is left as it is.
+function renameMarkupFamilies(text, families, n) {
+  const renameList = (value) => {
+    if (value.includes(familyPrefix(n).trim())) return value;
+    for (const family of families) {
+      const escaped = family.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      value = value.replace(new RegExp(`(['"]|&quot;)${escaped}\\1|(?<![-\\w'"])${escaped}(?![-\\w'"])`, "g"), `'${familyPrefix(n)}${family}'`);
+    }
+    return value;
+  };
+  return text
+    .replace(/\b(font-family|fontFamily)(\s*=\s*)(["'])([^"']*)\3/g, (_, attr, eq, q, value) => `${attr}${eq}${q}${renameList(value).replaceAll(q, q === '"' ? "'" : '"')}${q}`)
+    .replace(/\b(fontFamily\s*:\s*)(["'])([^"']*)\2/g, (_, key, q, value) => `${key}${q}${renameList(value).replaceAll(q, q === '"' ? "'" : '"')}${q}`)
+    .replace(/(style\s*=\s*"[^"]*?font-family\s*:\s*)([^;"]+)/g, (_, head, value) => `${head}${renameList(value).replaceAll('"', "'")}`);
+}
+
 // Copies what a page names by URL into public/…: images from images.tryjuice.ai (into <n>/) and, with a root, local
 // files named by absolute path (keeping their path), and points the page at the copies.
 const LOCAL_ASSET = /(?<=["'(\s,=])\/(?!\/)[A-Za-z0-9._~\/-]+\.(?:png|jpe?g|webp|gif|svg|avif|ico|woff2?|ttf|otf|mp4|webm)(?=["')\s,?#])/g;
@@ -248,6 +266,14 @@ async function hostAssets(texts, n, pageRoot) {
 }
 
 const manifest = [];
+const previous = new Map();
+if (config.hashes) {
+  try {
+    for (const entry of JSON.parse(await fs.readFile(fromConfig(config.hashes), "utf8"))) previous.set(entry.iteration, entry);
+  } catch {
+    // First run: nothing to keep.
+  }
+}
 for (const [n, page] of Object.entries(config.pages)) {
   const pageRoot = page.root ? fromConfig(page.root) : null;
   let styles = []; // in document order: { css } for <style> and local sheets, { google: href } for Google Fonts
@@ -340,8 +366,11 @@ for (const [n, page] of Object.entries(config.pages)) {
   // css mode: the page's React files ("rewrite") can name images too; they're hosted and rewritten in place.
   const rewrite = (page.rewrite ?? []).map(fromConfig);
   const rewritten = await Promise.all(rewrite.map((file) => fs.readFile(file, "utf8")));
-  const texts = [css, body ?? "", ...rewritten, ...scripts];
-  const assets = await hostAssets(texts, n, pageRoot);
+  const texts = [css, body ?? "", ...rewritten.map((text) => renameMarkupFamilies(text, families, n)), ...scripts];
+  if (body) texts[1] = renameMarkupFamilies(body, families, n);
+  let assets = await hostAssets(texts, n, pageRoot);
+  // A React file rewritten by an earlier run names only local copies now; keep that run's record of where they came from.
+  if (rewrite.length && assets.length === 0) assets = previous.get(n)?.assets ?? [];
   [css, body] = texts;
   await Promise.all(rewrite.map((file, i) => fs.writeFile(file, texts[2 + i])));
   scripts = texts.slice(2 + rewrite.length);

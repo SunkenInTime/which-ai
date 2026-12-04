@@ -265,7 +265,8 @@ test("the With Juice cards are new on December 4 and only there", () => {
     expect(getGalleryEntryNewArrival(juice, entry, now)).toBe("2026-12-04");
     expect(getGalleryEntryNewArrival(juice, entry, isoDateToUtcMs("2026-12-18"))).toBeNull();
   }
-  for (const group of ["with-design-skill", "with-taste-skill", "without-design-skill", "with-gemini-design-skill"] as const) {
+  // With Gemini Design Skill is left out: its own November 24 window still runs on December 4.
+  for (const group of ["with-design-skill", "with-taste-skill", "without-design-skill"] as const) {
     const entries = groupEntries(group);
     for (const model of ["opus-5.5", "fable-5.2", "gpt-6.2-astra"]) {
       const entry = entries.find((e) => e.model === model);

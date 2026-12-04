@@ -369,7 +369,7 @@ export default function Page() {
                       <circle cx="152" cy="334" r="3" />
                       <circle cx="274" cy="342" r="3" />
                     </g>
-                    <g fill="#aaaaaa" fontFamily="Roboto, sans-serif" fontSize="8">
+                    <g fill="#aaaaaa" fontFamily="'Fable Juice 4 Roboto', sans-serif" fontSize="8">
                       <text x="64" y="64">Insight</text>
                       <text x="160" y="98">Idea</text>
                       <text x="260" y="72">Concept</text>
