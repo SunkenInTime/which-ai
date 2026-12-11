@@ -1,0 +1,108 @@
+## 1. Available skills
+
+- `design-taste-frontend`
+
+## 2. Available MCP servers and tools
+
+**MCP server — `browser`** (25 tools)
+
+```text
+browser_click
+browser_close
+browser_console_messages
+browser_drag
+browser_drop
+browser_emulate_media
+browser_evaluate
+browser_file_upload
+browser_fill_form
+browser_find
+browser_handle_dialog
+browser_hover
+browser_navigate
+browser_navigate_back
+browser_network_request
+browser_network_requests
+browser_press_key
+browser_resize
+browser_run_code_unsafe
+browser_select_option
+browser_snapshot
+browser_tabs
+browser_take_screenshot
+browser_type
+browser_wait_for
+```
+
+**Additional exposed tool namespaces and utilities**
+
+```text
+apply_patch
+clock__curr_time
+exec_command
+image_gen__imagegen
+list_mcp_resource_templates
+list_mcp_resources
+message_user__request_user_input
+read_mcp_resource
+view_image
+web__run
+write_stdin
+```
+
+**Orchestration tools**
+
+```text
+functions.exec
+functions.wait
+functions.request_user_input_async
+functions.send_message_to_user_async
+functions.list_agent_models
+clock.sleep
+collaboration.spawn_agent
+collaboration.send_message
+collaboration.followup_task
+collaboration.interrupt_agent
+collaboration.list_agents
+collaboration.wait_agent
+```
+
+## 3. Loaded instructions
+
+| Instruction source | Status |
+|---|---|
+| Project `AGENTS.md` | Loaded |
+| System instructions | Loaded |
+| Developer instructions | Loaded |
+| Separate personal instructions | None apparent |
+| Additional user-level `AGENTS.md` | None apparent |
+| `CLAUDE.md` | None apparent |
+| Personal memories | None apparent |
+
+I can confirm that developer instructions are present, but I can’t quote private developer messages verbatim.
+
+## 4. Browser screenshot
+
+**Successfully captured and visually inspected.**
+
+- A dark navy-blue background.
+- A solid golden-yellow circle on the left.
+- A solid bright cyan square to its right.
+- White text reading **ORCHID 47** below the shapes.
+- The remaining area is empty navy-blue background.
+
+I inspected the screenshot pixels without reading page source or DOM text.
+
+## 5. Shell command output
+
+```text
+.
+..
+.codex
+design-taste-frontend
+/home/dara/Code/bench-astra-6-3/ms-playwright/chromium-1247/chrome-linux64/chrome
+```
+
+Exit code `0`.
+
+**No files were edited.**

@@ -1,0 +1,322 @@
+@font-face {
+  font-family: "Astra63 Design Bricolage";
+  src: url("/variants/with-design-skill/gpt-6.3-astra/fonts/bricolage-grotesque-latin-standard-normal.woff2")
+    format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 {
+  --ink: #32101f;
+  --accent: var(--ink);
+  --paper: #ffd1e2;
+  --width: 1370px;
+  --gutter: 5.4%;
+  --display: "Astra63 Design Bricolage", sans-serif;
+  position: relative;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='165' height='165' filter='url(%23f)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 2;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .site-header {
+  border-bottom: 2px solid var(--ink);
+  height: 94px;
+  font-size: 16px;
+  font-weight: 610;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .ponder-brand {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 37px;
+  letter-spacing: -0.07em;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .ponder-mark {
+  width: 32px;
+  height: 32px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .open-app {
+  border-radius: 5px;
+  background: none;
+  color: var(--ink);
+  border: 2px solid;
+  padding: 10px 17px;
+  font-size: 16px;
+  font-weight: 650;
+  gap: 16px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .open-app:hover {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .open-app svg {
+  stroke-width: 2.5;
+  width: 19px;
+  height: 19px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-intro,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.poster-more {
+  width: min(calc(100% - 2 * var(--gutter)), var(--width));
+  margin: auto;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-intro {
+  min-height: clamp(570px, calc(100svh - 184px), 850px);
+  padding: 2.4vw 0;
+  position: relative;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-copy {
+  position: relative;
+  z-index: 1;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-copy h1 {
+  font: 800 min(10.35vw, 159px)/0.9 var(--display);
+  letter-spacing: -0.036em;
+  word-spacing: 0.025em;
+  margin-left: -0.05em;
+  font-variation-settings:
+    "opsz" 22,
+    "wdth" 100;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-copy p {
+  margin: 34px 0;
+  max-width: 20em;
+  text-wrap: pretty;
+  font-size: clamp(20px, 1.63vw, 26px);
+  line-height: 1.36;
+  font-weight: 490;
+  letter-spacing: -0.035em;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta {
+  display: flex;
+  align-items: center;
+  gap: 33px;
+  font-weight: 640;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta .hero-button {
+  border-radius: 5px;
+  height: 60px;
+  padding: 0 26px;
+  font-size: 19px;
+  font-weight: 640;
+  color: #fff6ef;
+  gap: 22px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta button:last-child {
+  border-bottom: 1.6px solid;
+  padding-bottom: 1px;
+  letter-spacing: -0.03em;
+  font-size: 17px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta button:last-child:hover {
+  border-color: transparent;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-intro img {
+  width: 100%;
+  margin: auto;
+  max-height: min(780px, max(69svh, 45vw));
+  object-fit: contain;
+  height: auto;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip {
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2.9vw;
+  min-height: 90px;
+  padding: 12px 2.6vw;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip button {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 2.8vw;
+  font: 620 1.83vw/1 var(--display);
+  letter-spacing: -0.05em;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip .ponder-mark {
+  color: var(--paper);
+  width: 1.65vw;
+  height: 1.65vw;
+  transition: rotate 0.3s;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip button:hover svg {
+  rotate: 90deg;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip button:hover {
+  color: white;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more {
+  padding: 115px 0;
+  align-items: start;
+  grid-template-columns: 45% 55%;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more h2 {
+  display: flex;
+  align-items: center;
+  font: 735 min(4.45vw, 68px)/1 var(--display);
+  letter-spacing: -0.065em;
+  gap: 15px;
+  padding-top: 17px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more h2 svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more details {
+  border-top: 2px solid;
+  padding: 24px 0;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  font: 600 clamp(25px, 2.5vw, 38px)/1.2 var(--display);
+  letter-spacing: -0.04em;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more summary::-webkit-details-marker {
+  display: none;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more details[open] summary svg {
+  rotate: 45deg;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more details p {
+  font-size: 19px;
+  line-height: 1.48;
+  margin: 18px 0;
+  max-width: 520px;
+  letter-spacing: -0.02em;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more details button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  font-size: 18px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .site-footer {
+  border-color: var(--ink);
+}
+@media (max-width: 1100px) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-copy p {
+    font-size: 19px;
+    max-width: 21em;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-intro {
+    min-height: clamp(510px, calc(100svh - 168px), 66vw);
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip {
+    min-height: 74px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta {
+    gap: 24px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta .hero-button {
+    font-size: 17px;
+    height: 54px;
+    gap: 14px;
+    padding: 0 20px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .site-links {
+    gap: 22px;
+  }
+}
+@media (max-width: 800px) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .site-header {
+    height: 77px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .ponder-brand {
+    font-size: 30px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .ponder-brand svg {
+    width: 26px;
+    height: 26px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .open-app {
+    padding: 8px 11px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-intro {
+    grid-template-columns: 1fr;
+    padding: 51px 0 25px;
+    gap: 30px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-copy h1 {
+    font-size: min(19vw, 110px);
+    line-height: 0.9;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-copy p {
+    font-size: 18px;
+    margin: 23px 0;
+    max-width: 24em;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta .hero-button {
+    height: 49px;
+    padding: 0 17px;
+    font-size: 16px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta button:last-child {
+    font-size: 15px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-intro img {
+    max-height: none;
+    width: min(90%, 420px);
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 23px 5%;
+    gap: 22px 5px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip button {
+    font-size: 3.55vw;
+    gap: 1.2vw;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip .ponder-mark {
+    width: 2.8vw;
+    height: 2.8vw;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more {
+    padding: 60px 0;
+    display: block;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-more h2 {
+    font-size: 10vw;
+    margin-bottom: 33px;
+  }
+}
+@media (max-width: 370px) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta {
+    gap: 14px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-cta .hero-button {
+    padding: 0 14px;
+    gap: 7px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .design-4 .open-app svg {
+    display: none;
+  }
+}
+@media (min-width: 801px) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip {
+    justify-content: space-between;
+    gap: 1vw;
+    padding-right: 165px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .poster-strip button:last-child {
+    display: none;
+  }
+}

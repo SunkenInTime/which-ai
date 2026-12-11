@@ -1,0 +1,198 @@
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  height: min(76dvh, 620px);
+  font-size: 14px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook aside,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.notebook section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook aside {
+  padding: 12px;
+  background: #f6f6f5;
+  border-right: 1px solid #eaeaea;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook header,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.notebook label,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.notebook button,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.nb-links,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.nb-links span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook header {
+  justify-content: space-between;
+  min-height: 40px;
+  gap: 5px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook aside header {
+  margin: 0 4px 16px;
+  font-size: 16px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook label {
+  color: #757575;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook :is(input, textarea) {
+  border: 0;
+  resize: none;
+  outline: none;
+  min-width: 0;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook label input {
+  width: 100%;
+  color: #222;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook label:focus-within {
+  border-color: #425ff1;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-list {
+  overflow-y: auto;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-list button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 7px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-list span,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.nb-links span button:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-list button:hover,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.notebook header :is(a, button):hover {
+  background: #eaeaea;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-list .is-active,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.nb-new,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.nb-links span {
+  background: #e5ebff;
+  color: #2246ce;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-new {
+  font-size: 14px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook section {
+  padding: 12px 32px 24px;
+  position: relative;
+  gap: 18px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook section > header {
+  padding-right: 30px;
+  margin-right: -16px;
+  font-size: 12px;
+  color: #636363;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook header span {
+  flex: 1;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook header :is(button, a) {
+  padding: 8px;
+  border-radius: 8px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook section > input {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook textarea {
+  line-height: 1.65;
+  flex: 1;
+  padding: 0;
+  font-size: 16px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-links {
+  flex-wrap: wrap;
+  overflow: auto;
+  max-height: 110px;
+  padding: 4px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-links span,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.nb-links > button {
+  max-width: 100%;
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 13px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-links > button {
+  border: 1px solid #ddd;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-action {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  padding: 12px 16px;
+  box-shadow: 0 4px 28px #0002;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-action header {
+  font-size: 16px;
+  font-weight: 650;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-action .nb-list {
+  max-height: 160px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-action p,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+.nb-list p {
+  color: #666;
+  margin: 8px 4px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .nb-delete {
+  color: #be2828;
+  font-weight: 650;
+  padding: 6px 0;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook .nb-mobile {
+  display: none;
+}
+@media (max-width: 660px) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook {
+    grid-template-columns: minmax(0, 1fr);
+    height: min(85dvh, 720px);
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook aside,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+  .notebook[data-view="list"] section {
+    display: none;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook .nb-mobile,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) 
+  .notebook[data-view="list"] aside {
+    display: flex;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook section {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook section > header {
+    padding-right: 34px;
+    margin: 0 -5px;
+    gap: 0;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook aside header {
+    margin-right: 45px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook section > input {
+    font-size: 26px;
+  }
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook section > :is(input, textarea):focus-visible {
+  outline: 2px solid #e0e9ff;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="gpt-6.3-astra"]) .notebook :is(input, textarea) {
+  caret-color: #3155ec;
+}

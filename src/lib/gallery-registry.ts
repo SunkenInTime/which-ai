@@ -14,8 +14,10 @@ import withSol62 from "@/variants/with-design-skill/sol-6-2";
 import withTasteSol62 from "@/variants/with-taste-skill/sol-6-2";
 import withoutSol62 from "@/variants/without-design-skill/sol-6-2";
 import withAstra62 from "@/variants/with-design-skill/gpt-6.2-astra";
+import withAstra63 from "@/variants/with-design-skill/gpt-6.3-astra";
 import withTasteAstra62 from "@/variants/with-taste-skill/gpt-6.2-astra";
 import withoutAstra62 from "@/variants/without-design-skill/gpt-6.2-astra";
+import withoutAstra63 from "@/variants/without-design-skill/gpt-6.3-astra";
 import withTasteArgon from "@/variants/with-taste-skill/gemini-4-argon";
 import withArgon from "@/variants/with-design-skill/gemini-4-argon";
 import withoutArgon from "@/variants/without-design-skill/gemini-4-argon";
@@ -176,6 +178,8 @@ const registry: Partial<Record<RegistryKey, VariantModule>> = {
   "with-design-skill:sol-6-2": withSol62,
   "with-taste-skill:sol-6-2": withTasteSol62,
   "without-design-skill:sol-6-2": withoutSol62,
+  "with-design-skill:gpt-6.3-astra": withAstra63,
+  "without-design-skill:gpt-6.3-astra": withoutAstra63,
   "with-design-skill:gpt-6.2-astra": withAstra62,
   "with-taste-skill:gpt-6.2-astra": withTasteAstra62,
   "without-design-skill:gpt-6.2-astra": withoutAstra62,

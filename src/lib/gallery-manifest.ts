@@ -23,6 +23,28 @@ function iterations(
 
 export const galleryManifest: GalleryEntry[] = [
   {
+    group: "without-design-skill",
+    groupLabel: "Without Design Skill",
+    model: "gpt-6.3-astra",
+    modelLabel: "GPT-6.3 Astra",
+    sourceDir: "gpt-6-3-astra/no-skills",
+    sourceAppType: "next",
+    defaultIteration: "1",
+    summary: "Five GPT-6.3 Astra second-brain landing pages, without design skill, at xhigh reasoning in the Codex CLI.",
+    iterations: iterations(["1", "2", "3", "4", "5"], "without-design-skill", "gpt-6.3-astra"),
+  },
+  {
+    group: "with-design-skill",
+    groupLabel: "With Design Skill",
+    model: "gpt-6.3-astra",
+    modelLabel: "GPT-6.3 Astra",
+    sourceDir: "gpt-6-3-astra/frontend-design",
+    sourceAppType: "next",
+    defaultIteration: "1",
+    summary: "Five GPT-6.3 Astra second-brain landing pages, with design skill, at xhigh reasoning in the Codex CLI.",
+    iterations: iterations(["1", "2", "3", "4", "5"], "with-design-skill", "gpt-6.3-astra"),
+  },
+  {
     group: "with-juice",
     groupLabel: "With Juice",
     model: "fable-5.2",

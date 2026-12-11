@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-12-11",
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "method": "Per request, from each rollout's token_usage_record entries (one per response_id; repeated token_count events not double-counted): uncached input = input - cached input; output includes reasoning. A request whose input exceeds 272K tokens is priced at the long-context rates; all others at the short-context rates. The session's context window was 258,400 tokens, so no request could reach 272K. No cache writes were reported. Codex ran on a ChatGPT sign-in, so these are estimates, not charges. Image generation is billed separately and is not included.",
+  "records": [
+    {
+      "model": "gpt-6.3-astra",
+      "modelId": "gpt-6.3-astra",
+      "condition": "no-skills",
+      "rolloutFiles": 1,
+      "ratesUsdPerMillion": {
+        "shortContext": {
+          "input": 8,
+          "cachedInput": 0.4,
+          "output": 40
+        },
+        "longContext": {
+          "input": 16,
+          "cachedInput": 0.8,
+          "output": 60
+        }
+      },
+      "tiers": {
+        "shortContext": {
+          "requests": 51,
+          "uncachedInput": 84621,
+          "cachedInput": 3937152,
+          "output": 42806,
+          "usd": 3.9640688
+        },
+        "longContext": {
+          "requests": 0,
+          "uncachedInput": 0,
+          "cachedInput": 0,
+          "output": 0,
+          "usd": 0
+        }
+      },
+      "totals": {
+        "requests": 51,
+        "inputTokens": 4021773,
+        "cachedInputTokens": 3937152,
+        "outputTokens": 42806,
+        "reasoningOutputTokens": 5901
+      },
+      "largestRequestInputTokens": 130696,
+      "apiEquivalentUsd": 3.9640688,
+      "cardUsd": 3.96,
+      "allShortContextUsd": 3.9640688
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "modelId": "gpt-6.3-astra",
+      "condition": "frontend-design",
+      "rolloutFiles": 1,
+      "ratesUsdPerMillion": {
+        "shortContext": {
+          "input": 8,
+          "cachedInput": 0.4,
+          "output": 40
+        },
+        "longContext": {
+          "input": 16,
+          "cachedInput": 0.8,
+          "output": 60
+        }
+      },
+      "tiers": {
+        "shortContext": {
+          "requests": 59,
+          "uncachedInput": 94473,
+          "cachedInput": 4761216,
+          "output": 43274,
+          "usd": 4.3912304
+        },
+        "longContext": {
+          "requests": 0,
+          "uncachedInput": 0,
+          "cachedInput": 0,
+          "output": 0,
+          "usd": 0
+        }
+      },
+      "totals": {
+        "requests": 59,
+        "inputTokens": 4855689,
+        "cachedInputTokens": 4761216,
+        "outputTokens": 43274,
+        "reasoningOutputTokens": 6429
+      },
+      "largestRequestInputTokens": 138276,
+      "apiEquivalentUsd": 4.3912304,
+      "cardUsd": 4.39,
+      "allShortContextUsd": 4.3912304
+    }
+  ]
+}

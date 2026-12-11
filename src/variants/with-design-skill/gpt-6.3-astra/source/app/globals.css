@@ -1,0 +1,133 @@
+/* Gallery adaptation: the html/body rules sit on the wrapper divs that stand in for <html>/<body>. */
+/* Gallery adaptation: fonts load from /variants/with-design-skill/gpt-6.3-astra/fonts (the same @fontsource files)
+   under "Astra63 Design"-prefixed family names, so other entries' faces with the same names can't stand in for them. */
+/* Gallery adaptation: the gallery's Tailwind base (in @layer base) resets browser defaults this page relied on
+   (line-height normal, margins and padding, box sizing and border style on ::before/::after, list markers, heading
+   sizes and bold, media display and alignment, form controls, placeholder colour). These unlayered lines revert those
+   properties to the browser's defaults, as on the original page, at zero specificity (pseudo-elements at a single
+   type's), so any rule of the source's own still wins. Pseudo-elements can't go inside :where(), so they get their own
+   selectors, and SVGs keep their width/height attributes (reverting height would drop them). */
+:root {
+  line-height: normal;
+  tab-size: 8;
+}
+:where(*),
+:where(*)::before,
+:where(*)::after,
+:where(*)::backdrop {
+  margin: revert;
+  padding: revert;
+  border-style: revert;
+  box-sizing: revert;
+}
+:where(h1, h2, h3, h4, h5, h6) {
+  font-size: revert;
+  font-weight: revert;
+}
+:where(ol, ul, menu) {
+  list-style: revert;
+}
+:where(img, svg, video, canvas, audio, iframe, embed, object) {
+  display: revert;
+  vertical-align: revert;
+}
+:where(img, video) {
+  max-width: revert;
+  height: revert;
+}
+:where(button, input, select, optgroup, textarea) {
+  font: revert;
+  letter-spacing: revert;
+  color: revert;
+  background-color: revert;
+  border-radius: revert;
+  line-height: revert;
+  appearance: revert;
+}
+:where(a) {
+  color: revert;
+  text-decoration: revert;
+}
+:where(hr) {
+  height: revert;
+  color: revert;
+  border-top-width: revert;
+}
+:where(*)::placeholder {
+  opacity: revert;
+  color: revert;
+}
+@font-face {
+  font-family: "Astra63 Design DM Sans";
+  src: url("/variants/with-design-skill/gpt-6.3-astra/fonts/dm-sans-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+[data-source-html] {
+  scroll-behavior: smooth;
+}
+[data-source-body] {
+  margin: 0;
+  font-family: "Astra63 Design DM Sans", sans-serif;
+  color: #1c1c1c;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+svg,
+img {
+  display: block;
+}
+svg {
+  flex-shrink: 0;
+}
+:focus-visible {
+  outline: 3px solid #678bf9;
+  outline-offset: 4px;
+}
+::selection {
+  background: #c1d3ff;
+  color: #121931;
+}
+[data-source-body]:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

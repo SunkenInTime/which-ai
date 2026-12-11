@@ -7,6 +7,8 @@ import sharp from "sharp";
 import { chromium } from "@playwright/test";
 
 const entries = [
+  { group: "without-design-skill", model: "gpt-6.3-astra", iterations: ["1", "2", "3", "4", "5"] },
+  { group: "with-design-skill", model: "gpt-6.3-astra", iterations: ["1", "2", "3", "4", "5"] },
   { group: "with-gemini-design-skill", model: "fable-5.2", iterations: ["1", "2", "3", "4", "5"] },
   { group: "with-gemini-design-skill", model: "opus-5.5", iterations: ["1", "2", "3", "4", "5"] },
   { group: "with-gemini-design-skill", model: "gpt-6.2-astra", iterations: ["1", "2", "3", "4", "5"] },

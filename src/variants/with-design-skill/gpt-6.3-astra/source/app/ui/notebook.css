@@ -1,0 +1,198 @@
+.notebook {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  height: min(76dvh, 620px);
+  font-size: 14px;
+}
+.notebook aside,
+.notebook section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.notebook aside {
+  padding: 12px;
+  background: #f6f6f5;
+  border-right: 1px solid #eaeaea;
+}
+.notebook header,
+.notebook label,
+.notebook button,
+.nb-links,
+.nb-links span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.notebook header {
+  justify-content: space-between;
+  min-height: 40px;
+  gap: 5px;
+}
+.notebook aside header {
+  margin: 0 4px 16px;
+  font-size: 16px;
+}
+.notebook label {
+  color: #757575;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.notebook :is(input, textarea) {
+  border: 0;
+  resize: none;
+  outline: none;
+  min-width: 0;
+}
+.notebook label input {
+  width: 100%;
+  color: #222;
+}
+.notebook label:focus-within {
+  border-color: #425ff1;
+}
+.nb-list {
+  overflow-y: auto;
+}
+.nb-list button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 7px;
+}
+.nb-list span,
+.nb-links span button:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.nb-list button:hover,
+.notebook header :is(a, button):hover {
+  background: #eaeaea;
+}
+.nb-list .is-active,
+.nb-new,
+.nb-links span {
+  background: #e5ebff;
+  color: #2246ce;
+}
+.nb-new {
+  font-size: 14px;
+}
+.notebook section {
+  padding: 12px 32px 24px;
+  position: relative;
+  gap: 18px;
+}
+.notebook section > header {
+  padding-right: 30px;
+  margin-right: -16px;
+  font-size: 12px;
+  color: #636363;
+}
+.notebook header span {
+  flex: 1;
+}
+.notebook header :is(button, a) {
+  padding: 8px;
+  border-radius: 8px;
+}
+.notebook section > input {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.notebook textarea {
+  line-height: 1.65;
+  flex: 1;
+  padding: 0;
+  font-size: 16px;
+}
+.nb-links {
+  flex-wrap: wrap;
+  overflow: auto;
+  max-height: 110px;
+  padding: 4px;
+}
+.nb-links span,
+.nb-links > button {
+  max-width: 100%;
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 13px;
+}
+.nb-links > button {
+  border: 1px solid #ddd;
+}
+.nb-action {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  padding: 12px 16px;
+  box-shadow: 0 4px 28px #0002;
+}
+.nb-action header {
+  font-size: 16px;
+  font-weight: 650;
+}
+.nb-action .nb-list {
+  max-height: 160px;
+}
+.nb-action p,
+.nb-list p {
+  color: #666;
+  margin: 8px 4px;
+}
+.nb-delete {
+  color: #be2828;
+  font-weight: 650;
+  padding: 6px 0;
+}
+.notebook .nb-mobile {
+  display: none;
+}
+@media (max-width: 660px) {
+  .notebook {
+    grid-template-columns: minmax(0, 1fr);
+    height: min(85dvh, 720px);
+  }
+  .notebook aside,
+  .notebook[data-view="list"] section {
+    display: none;
+  }
+  .notebook .nb-mobile,
+  .notebook[data-view="list"] aside {
+    display: flex;
+  }
+  .notebook section {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .notebook section > header {
+    padding-right: 34px;
+    margin: 0 -5px;
+    gap: 0;
+  }
+  .notebook aside header {
+    margin-right: 45px;
+  }
+  .notebook section > input {
+    font-size: 26px;
+  }
+}
+.notebook section > :is(input, textarea):focus-visible {
+  outline: 2px solid #e0e9ff;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.notebook :is(input, textarea) {
+  caret-color: #3155ec;
+}
