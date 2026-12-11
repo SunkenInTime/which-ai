@@ -37,6 +37,103 @@ const WRONG_GUESS_SHAKE_MS = 420;
 const CORRECT_GUESS_POP_MS = 620;
 const SHARE_URL = "whichai.dev";
 const SCORE_IMAGE_MARGIN_PX = 32;
+const MASKED_PREVIEW_PATH = "/lab-guess/preview";
+const LINK_SELECTOR = "a[href], area[href]";
+
+function isElementNode(value: unknown): value is Element {
+  return Boolean(value && typeof value === "object" && (value as Node).nodeType === Node.ELEMENT_NODE);
+}
+
+function maskPreviewIframe(iframe: HTMLIFrameElement): (() => void) | null {
+  let win: Window | null;
+  let doc: Document | null;
+  try {
+    win = iframe.contentWindow;
+    doc = iframe.contentDocument;
+  } catch {
+    return null;
+  }
+  if (!win || !doc) return null;
+
+  const origReplaceState = win.history.replaceState.bind(win.history);
+  try {
+    win.history.replaceState = (data, unused, url) => {
+      if (url != null) {
+        try {
+          const parsed = new URL(String(url), win.location.href);
+          if (parsed.origin === win.location.origin) {
+            return origReplaceState(data, unused, `${MASKED_PREVIEW_PATH}${parsed.hash}`);
+          }
+        } catch {
+          // Fall through with original url if unparseable.
+        }
+      }
+      return origReplaceState(data, unused, url);
+    };
+    win.history.replaceState(win.history.state, "", MASKED_PREVIEW_PATH);
+  } catch {
+    // Ignore if history replacement is blocked.
+  }
+
+  const scrubLink = (el: Element) => {
+    const raw = el.getAttribute("href")?.trim();
+    if (!raw || raw.startsWith("#")) return;
+    try {
+      const url = new URL(raw, win.location.href);
+      if (url.origin !== win.location.origin) return;
+      const hash = url.hash && url.hash !== "#" ? url.hash : "#";
+      el.setAttribute("href", hash);
+      el.setAttribute("data-lab-guess-scrubbed", hash === "#" ? "noop" : "hash");
+    } catch {
+      el.setAttribute("href", "#");
+      el.setAttribute("data-lab-guess-scrubbed", "noop");
+    }
+  };
+
+  doc.querySelectorAll(LINK_SELECTOR).forEach(scrubLink);
+
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type === "attributes" && isElementNode(m.target) && m.target.matches(LINK_SELECTOR)) {
+        scrubLink(m.target);
+      } else {
+        for (const node of m.addedNodes) {
+          if (!isElementNode(node)) continue;
+          if (node.matches(LINK_SELECTOR)) scrubLink(node);
+          node.querySelectorAll(LINK_SELECTOR).forEach(scrubLink);
+        }
+      }
+    }
+  });
+  if (doc.body) {
+    observer.observe(doc.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["href"],
+    });
+  }
+
+  const onClick = (event: MouseEvent) => {
+    const anchor = isElementNode(event.target) ? event.target.closest(LINK_SELECTOR) : null;
+    if (!anchor) return;
+    scrubLink(anchor);
+    const mode = anchor.getAttribute("data-lab-guess-scrubbed");
+    if (!mode) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (mode === "hash") {
+      const id = anchor.getAttribute("href")?.slice(1);
+      if (id) doc.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+  win.addEventListener("click", onClick, true);
+
+  return () => {
+    observer.disconnect();
+    win.removeEventListener("click", onClick, true);
+  };
+}
 
 const pickerTriggerClass =
   "flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-[var(--gallery-border)] bg-[var(--gallery-nav-bg)] px-3 py-2.5 text-left text-sm font-medium text-[var(--gallery-text-primary)] shadow-[var(--gallery-shadow-sm)] backdrop-blur-[12px] transition outline-none hover:border-[var(--gallery-divider-strong)] hover:bg-[var(--gallery-surface)] focus-visible:border-[var(--gallery-accent)] focus-visible:ring-1 focus-visible:ring-[var(--gallery-accent)]";
@@ -230,6 +327,7 @@ export function ModelLabWordle() {
   const imageShareTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const resultCardRef = useRef<HTMLElement | null>(null);
+  const iframeCleanupRef = useRef<(() => void) | null>(null);
 
   const activeRound = rounds[currentRound];
   const gameOver = currentRound >= rounds.length;
@@ -304,6 +402,7 @@ export function ModelLabWordle() {
 
   useEffect(() => {
     return () => {
+      iframeCleanupRef.current?.();
       if (advanceTimerRef.current !== null) {
         clearTimeout(advanceTimerRef.current);
       }
@@ -607,6 +706,10 @@ export function ModelLabWordle() {
                 key={activeRound.id}
                 title={`Unknown model iteration, round ${currentRound + 1}`}
                 src={activeRound.previewHref}
+                onLoad={(event) => {
+                  iframeCleanupRef.current?.();
+                  iframeCleanupRef.current = maskPreviewIframe(event.currentTarget);
+                }}
                 className="block h-[calc(100dvh-11rem)] min-h-[640px] w-full bg-white sm:h-[calc(100dvh-13rem)]"
               />
 
