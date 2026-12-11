@@ -59,7 +59,13 @@ function VoiceNote() {
       </div>
       <button
         aria-label={playing ? "Pause voice memo" : "Play voice memo"}
-        onClick={() => (playing ? audio.current?.pause() : audio.current?.play())}
+        onClick={() => {
+          if (playing) {
+            audio.current?.pause();
+          } else {
+            void audio.current?.play()?.catch(() => {});
+          }
+        }}
       >
         <span>
           {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}

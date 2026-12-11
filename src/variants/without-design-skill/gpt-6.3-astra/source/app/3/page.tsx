@@ -35,7 +35,13 @@ function Ambience() {
       <button
         className="sound"
         aria-pressed={playing}
-        onClick={() => (playing ? audio.current?.pause() : audio.current?.play())}
+        onClick={() => {
+          if (playing) {
+            audio.current?.pause();
+          } else {
+            void audio.current?.play()?.catch(() => {});
+          }
+        }}
       >
         <span aria-hidden>
           <i />

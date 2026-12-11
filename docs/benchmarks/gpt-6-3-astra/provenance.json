@@ -41,14 +41,14 @@
     "--skip-git-repo-check",
     "--json",
     "-C",
-    "/home/dara/Code/bench-astra-6-3/no-skills/work",
+    "/home/dara/Code/bench-astra-6-3/<condition>/work",
     "-"
   ],
   "wrapper": "sudo unshare --mount (private mount namespace, no user namespace): an empty folder bound over /etc/codex and the run's own tmp folder over /tmp, then setpriv back to the normal user with env -i and the listed environment",
   "environment": {
-    "HOME": "/home/dara/Code/bench-astra-6-3/no-skills/home",
-    "CODEX_HOME": "/home/dara/Code/bench-astra-6-3/no-skills/home/.codex",
-    "TMPDIR": "/home/dara/Code/bench-astra-6-3/no-skills/tmp",
+    "HOME": "/home/dara/Code/bench-astra-6-3/<condition>/home",
+    "CODEX_HOME": "/home/dara/Code/bench-astra-6-3/<condition>/home/.codex",
+    "TMPDIR": "/home/dara/Code/bench-astra-6-3/<condition>/tmp",
     "PATH": "/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
     "LANG": "C.UTF-8",
     "TERM": "dumb",

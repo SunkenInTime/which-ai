@@ -1,6 +1,18 @@
 // Gallery adaptation: the run installed lucide-react 1.90.0; the gallery has an older lucide-react whose artwork
 // differs for some of these icons. This file holds the exact 1.90.0 icon data for the icons the source uses,
-// drawn through the gallery's own lucide-react Icon component with the same classes. lucide-react is ISC licensed.
+// drawn through the gallery's own lucide-react Icon component with the same classes.
+/*
+ * ISC License — Copyright (c) 2026 Lucide Icons and Contributors
+ * Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
+ * granted, provided that the above copyright notice and this permission notice appear in all copies.
+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE.
+ *
+ * Portions derived from Feather (MIT License) — Copyright (c) 2013-present Cole Bemis
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+ * documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+ * the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
+ * subject to the above copyright notice and this permission notice appearing in all copies or substantial portions.
+ */
 import { createElement, forwardRef } from "react";
 import { Icon, type IconNode, type LucideIcon, type LucideProps } from "lucide-react";
 
