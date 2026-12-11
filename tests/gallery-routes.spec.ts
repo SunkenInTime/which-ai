@@ -188,6 +188,16 @@ const sampleRouteSmokeCases = [
   { group: "with-juice", model: "gpt-6.2-astra", iteration: "3" },
   { group: "with-juice", model: "gpt-6.2-astra", iteration: "4" },
   { group: "with-juice", model: "gpt-6.2-astra", iteration: "5" },
+  { group: "without-design-skill", model: "gpt-6.3-astra", iteration: "1" },
+  { group: "without-design-skill", model: "gpt-6.3-astra", iteration: "2" },
+  { group: "without-design-skill", model: "gpt-6.3-astra", iteration: "3" },
+  { group: "without-design-skill", model: "gpt-6.3-astra", iteration: "4" },
+  { group: "without-design-skill", model: "gpt-6.3-astra", iteration: "5" },
+  { group: "with-design-skill", model: "gpt-6.3-astra", iteration: "1" },
+  { group: "with-design-skill", model: "gpt-6.3-astra", iteration: "2" },
+  { group: "with-design-skill", model: "gpt-6.3-astra", iteration: "3" },
+  { group: "with-design-skill", model: "gpt-6.3-astra", iteration: "4" },
+  { group: "with-design-skill", model: "gpt-6.3-astra", iteration: "5" },
   { group: "without-design-skill", model: "juice-1", iteration: "1" },
   { group: "without-design-skill", model: "juice-1", iteration: "2" },
   { group: "without-design-skill", model: "juice-1", iteration: "3" },
@@ -969,4 +979,45 @@ test("SWE-2.1 Without Design Skill logos stay in the compare pane", async ({ pag
     await page.getByRole("link", { name: "Engram home" }).click();
     await expect(page).toHaveURL(new RegExp(`/preview/without-design-skill/swe-2\\.1/${iteration}#top$`));
   }
+});
+
+test("GPT-6.3 Astra pages draw in their own prefixed fonts, render cleanly and keep logo links in the pane", async ({ page }) => {
+  // Both runs installed @fontsource packages; the gallery serves the same files under "Astra63 Base"/"Astra63 Design"
+  // family names so no other entry's faces can stand in for them, or theirs for another entry's.
+  const headingFonts = {
+    "without-design-skill": ["Astra63 Base DM Sans", "Astra63 Base Inter", "Astra63 Base Instrument Serif", "Astra63 Base Anton", "Astra63 Base Manrope"],
+    "with-design-skill": ["Astra63 Design DM Sans", "Astra63 Design Manrope", "Astra63 Design Fraunces", "Astra63 Design Bricolage", "Astra63 Design Instrument"],
+  } as const;
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("requestfailed", (request) => {
+    if (request.url().includes("/variants/")) errors.push(`${request.url()} ${request.failure()?.errorText}`);
+  });
+  for (const [group, fonts] of Object.entries(headingFonts)) {
+    for (const [index, font] of fonts.entries()) {
+      const iteration = String(index + 1);
+      await page.goto(`/preview/${group}/gpt-6.3-astra/${iteration}`);
+      const heading = page.locator("[data-source-html] h1").first();
+      await expect(heading).toBeVisible();
+      await expect(heading).toHaveCSS("font-family", new RegExp(`^"${font}"`));
+      await expect
+        .poll(() =>
+          page.evaluate(
+            (family) => [...document.fonts].some((face) => face.family.replace(/"/g, "") === family && face.status === "loaded"),
+            font,
+          ),
+        )
+        .toBe(true);
+      const brokenImages = await page.locator("[data-source-html] img").evaluateAll((images) =>
+        (images as HTMLImageElement[]).filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.src),
+      );
+      expect(brokenImages).toEqual([]);
+      // The models' own design switchers aren't rendered; the gallery has its own.
+      await expect(page.locator(".switcher, .design-switch")).toHaveCount(0);
+      // Logos link to the top of the design, so they don't load a gallery page inside a compare or Lab Guess pane.
+      await page.locator('[data-source-html] header a[href="#top"]').first().click();
+      await expect(page).toHaveURL(new RegExp(`/preview/${group}/gpt-6\\.3-astra/${iteration}#top$`));
+    }
+  }
+  expect(errors).toEqual([]);
 });

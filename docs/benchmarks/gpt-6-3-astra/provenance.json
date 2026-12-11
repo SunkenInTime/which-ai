@@ -1,0 +1,168 @@
+{
+  "model": "gpt-6.3-astra",
+  "modelLabel": "GPT-6.3 Astra",
+  "date": "2026-12-11",
+  "runner": "Codex CLI 0.177.1, headless (codex exec --json), on t3os (Ubuntu 26.04, Ryzen 7 5700U)",
+  "reasoningEffort": "xhigh",
+  "source": "runner",
+  "argv": [
+    "exec",
+    "--model",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=xhigh",
+    "-c",
+    "skills.bundled.enabled=false",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "remote_plugin",
+    "--disable",
+    "tool_suggest",
+    "--disable",
+    "memories",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "browser_use_external",
+    "--disable",
+    "browser_use_full_cdp_access",
+    "--disable",
+    "in_app_browser",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "pets",
+    "--disable",
+    "goals",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "--skip-git-repo-check",
+    "--json",
+    "-C",
+    "/home/dara/Code/bench-astra-6-3/no-skills/work",
+    "-"
+  ],
+  "wrapper": "sudo unshare --mount (private mount namespace, no user namespace): an empty folder bound over /etc/codex and the run's own tmp folder over /tmp, then setpriv back to the normal user with env -i and the listed environment",
+  "environment": {
+    "HOME": "/home/dara/Code/bench-astra-6-3/no-skills/home",
+    "CODEX_HOME": "/home/dara/Code/bench-astra-6-3/no-skills/home/.codex",
+    "TMPDIR": "/home/dara/Code/bench-astra-6-3/no-skills/tmp",
+    "PATH": "/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "TERM": "dumb",
+    "USER": "dara",
+    "CHROME_PATH": "/home/dara/Code/bench-astra-6-3/ms-playwright/chromium-1247/chrome-linux64/chrome",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dara/Code/bench-astra-6-3/ms-playwright",
+    "npm_config_cache": "/home/dara/Code/bench-astra-6-3/npm-cache"
+  },
+  "isolation": "Fresh HOME and CODEX_HOME per session holding only a copy of the Codex ChatGPT login and a config with one MCP server. Bundled skills, ChatGPT apps, plugins, remote plugins, tool suggestions, memories, pets and goals off. Codex's built-in browser (browser_use, browser_use_external, browser_use_full_cdp_access, in_app_browser) and computer use off, so the browser is Playwright MCP as in every earlier gallery run. Shell, patches, web search, image generation and subagents left on. The box's managed Codex config (/etc/codex/managed_config.toml, which adds the box's own developer instructions) was hidden from the session. In both scored rollouts the developer messages are Codex's built-in ones; the skill catalog lists frontend-design for With Design Skill and nothing for Without Design Skill. Context isolation, not a filesystem jail.",
+  "browser": "Playwright MCP 0.0.83, --browser chromium --isolated --headless --viewport-size 1440x960 --image-responses allow, Chromium 1247 (155.0.8059.12)",
+  "starter": "Next.js 16.3.8 / React 19.2.8 starter @eeeb008, the same tarball as the GPT-6.2 Astra, Ergo 1.0 and Fable 5.2 runs",
+  "starterLockfileSha256": "ce550054f4cc7927b16ae799d6108b8e122542ea0f17dd57142fbbd4ec1cb915",
+  "assignedSkillSha256": {
+    "frontend-design/SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+  },
+  "skillVersions": {
+    "frontend-design": "same SKILL.md as the GPT-6.2 Astra, Fable 5.2 and Gemini 4 Carbon runs"
+  },
+  "skillLocation": "work/.agents/skills/<name> (Codex's project skill folder)",
+  "promptSha256": {
+    "no-skills": "35701b05495eaa7da26427b20e33cef8b12a1b93055a01f8ff9e00d47fe8477d",
+    "frontend-design": "6507cba92e78aa22ecdf385b63d87b62cd6a3233486fe540dd73b61254442dee"
+  },
+  "promptPolicy": "The gallery prompt with only the port changed (3431, 3432). One prompt, no follow-up, no orchestrator edits to the generated apps.",
+  "sessions": [
+    {
+      "condition": "no-skills",
+      "galleryGroup": "without-design-skill",
+      "threadId": "01a266d3-0f20-72e2-b379-1ed3be0ed0e2",
+      "rolloutFile": "home/.codex/sessions/2026/12/11/rollout-2026-12-11T15-37-18-01a266d3-0f20-72e2-b379-1ed3be0ed0e2.jsonl",
+      "baselineCommit": "9c1f1d9256765bbb335b3feb1a056178f7493a5a",
+      "assignedSkill": null,
+      "startedAt": "2026-12-11T20:37:17.910Z",
+      "finishedAt": "2026-12-11T20:56:35.416Z",
+      "exitCode": 0,
+      "userTurns": 1,
+      "modelRequests": 51,
+      "codeModeExecCalls": 50,
+      "transcriptItems": {
+        "agent_message": 10,
+        "command_execution": 36,
+        "mcp_tool_call": 102
+      },
+      "commandsStartedNotFinished": 1,
+      "commandsWithNonZeroExit": 7,
+      "browserMcpCalls": {
+        "browser_resize": 24,
+        "browser_navigate": 14,
+        "browser_evaluate": 28,
+        "browser_take_screenshot": 28,
+        "browser_run_code_unsafe": 6,
+        "browser_console_messages": 2
+      },
+      "generatedImages": 6,
+      "viewImageCalls": 3,
+      "webSearches": 0,
+      "subagents": 0,
+      "productName": "Mimo",
+      "skillCatalog": []
+    },
+    {
+      "condition": "frontend-design",
+      "galleryGroup": "with-design-skill",
+      "threadId": "01a266d3-130f-71d1-a3aa-1e0b7e536681",
+      "rolloutFile": "home/.codex/sessions/2026/12/11/rollout-2026-12-11T15-37-19-01a266d3-130f-71d1-a3aa-1e0b7e536681.jsonl",
+      "baselineCommit": "b642071cf6b0d6fd9c4115477073fe71d404afe9",
+      "assignedSkill": "frontend-design",
+      "startedAt": "2026-12-11T20:37:18.115Z",
+      "finishedAt": "2026-12-11T20:57:42.126Z",
+      "exitCode": 0,
+      "userTurns": 1,
+      "modelRequests": 59,
+      "codeModeExecCalls": 58,
+      "transcriptItems": {
+        "agent_message": 12,
+        "command_execution": 34,
+        "mcp_tool_call": 227
+      },
+      "commandsStartedNotFinished": 1,
+      "commandsWithNonZeroExit": 3,
+      "browserMcpCalls": {
+        "browser_resize": 44,
+        "browser_navigate": 41,
+        "browser_evaluate": 44,
+        "browser_wait_for": 44,
+        "browser_take_screenshot": 44,
+        "browser_console_messages": 5,
+        "browser_run_code_unsafe": 5
+      },
+      "generatedImages": 5,
+      "viewImageCalls": 0,
+      "webSearches": 0,
+      "subagents": 0,
+      "productName": "Ponder",
+      "skillCatalog": [
+        "frontend-design"
+      ]
+    }
+  ],
+  "preflight": {
+    "threadId": "01a266d2-4d39-7a90-a69b-6fbaac181e68",
+    "scored": false,
+    "reply": "preflight.final.txt",
+    "prompt": "preflight.prompt.txt",
+    "result": "Skill catalog: design-taste-frontend only (the preflight used the taste condition's setup). MCP: browser only. The canvas test page was described correctly from screenshot pixels (gold circle, cyan square, ORCHID 47). The session's rollout file holds no box or personal instructions."
+  },
+  "notIncluded": {
+    "design-taste": "The With Taste Skill session was launched with the other two but was still running when these were added; it will be added separately."
+  },
+  "audio": {
+    "no-skills public/shore.mp3": "Synthesised in the session with ffmpeg from pink and brown noise (anoisesrc), no outside recording.",
+    "frontend-design public/walk.mp3": "Spoken note synthesised in the session with Piper TTS (pip-installed piper-tts into /tmp, which downloaded the en_US-lessac-medium voice), converted with ffmpeg."
+  },
+  "costs": "costs.json",
+  "timing": "The sessions ran at the same time on one machine (with the taste session); this is not a controlled latency benchmark.",
+  "generationPolicy": "Original sources hashed before gallery adaptation (<condition>.source-sha256.json). Generation happened outside the gallery checkout, in ~/Code/bench-astra-6-3 on t3os."
+}

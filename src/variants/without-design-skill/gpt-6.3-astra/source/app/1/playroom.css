@@ -1,0 +1,600 @@
+.playroom {
+  isolation: isolate;
+  background: #fdfcf8;
+  color: #141414;
+  --width: 1232px;
+}
+.play-stage {
+  position: relative;
+}
+.play-hero {
+  position: relative;
+  width: min(100%, 1440px);
+  margin: auto;
+  padding: clamp(52px, 4.7vw, 73px) 0 clamp(68px, 5.5vw, 84px);
+  text-align: center;
+}
+.play-hero h1 {
+  font-size: clamp(58px, 6.65vw, 98px);
+  letter-spacing: -0.073em;
+  line-height: 1.005;
+  font-weight: 700;
+  padding-right: 0.052em;
+}
+.play-hero h1 span {
+  position: relative;
+  white-space: nowrap;
+}
+.play-hero h1 svg {
+  position: absolute;
+  height: 0.28em;
+  width: 104%;
+  bottom: 0.015em;
+  left: 0;
+  z-index: -1;
+  transform: rotate(-1deg);
+}
+.play-hero > p {
+  font-size: clamp(18px, 1.52vw, 22px);
+  color: #50504f;
+  max-width: 26em;
+  line-height: 1.45;
+  margin: 30px auto 0;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.play-hero .action-row {
+  justify-content: center;
+  margin-top: 32px;
+}
+.play-hero .secondary {
+  border: 1.45px solid #252525;
+  padding: 0 24px;
+  gap: 9px;
+}
+.play-hero .secondary:hover {
+  background: white;
+}
+.doodles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  mix-blend-mode: multiply;
+}
+.doodles > * {
+  position: absolute;
+  width: auto;
+  height: auto;
+}
+.doodles .writer {
+  width: 19.5%;
+  top: 28%;
+  left: 6%;
+  transform: rotate(-6deg);
+}
+.doodles .reader {
+  width: 20%;
+  top: 31%;
+  right: 6%;
+  transform: rotate(5deg);
+}
+.doodles .glints {
+  width: 3.1%;
+  top: 9%;
+  right: 20.8%;
+}
+.doodles .loopy {
+  width: 6.4%;
+  top: 81%;
+  right: 24.5%;
+  transform: rotate(-8deg);
+}
+.doodles .lilac-star {
+  width: 3.1%;
+  top: 19%;
+  left: 19.5%;
+}
+.doodles .butter-star {
+  width: 2.3%;
+  top: 74%;
+  left: 24%;
+  transform: rotate(-9deg);
+}
+.dashboard-wrap {
+  width: min(78%, 1080px);
+  margin: auto;
+  position: relative;
+}
+.dashboard-wrap::before {
+  content: "";
+  width: 100vw;
+  background-image: radial-gradient(#d5d3cd 1px, transparent 1.1px);
+  background-size: 20px 20px;
+  position: absolute;
+  inset: -140px auto -64px 50%;
+  transform: translateX(-50%);
+  z-index: -2;
+  mask-image: linear-gradient(transparent, #000 34%, #000 70%, transparent);
+  opacity: 0.7;
+}
+.dashboard {
+  display: flex;
+  border-radius: 22px;
+  border: 1px solid #d7d6d1;
+  background: white;
+  box-shadow:
+    0 24px 70px #493f2410,
+    0 5px 14px #423a2209,
+    0 0 0 7px #15151206;
+  overflow: hidden;
+  letter-spacing: -0.025em;
+}
+.dashboard aside {
+  width: 22%;
+  padding: 24px 16px;
+  background: #f7f7f5;
+  border-right: 1px solid #e8e7e2;
+  font-size: 15px;
+  flex-shrink: 0;
+  font-weight: 500;
+  color: #535351;
+}
+.profile,
+.dashboard aside > button,
+.favorites,
+.greeting,
+.greeting h2,
+.new-note,
+.view-tools,
+.view-tools button,
+.recent,
+.recent-note {
+  display: flex;
+  align-items: center;
+}
+.profile {
+  gap: 9px;
+  color: #171716;
+  padding: 0 7px;
+  margin-bottom: 24px;
+  white-space: nowrap;
+  font-size: 16px;
+}
+.profile button {
+  margin-left: auto;
+  color: #73736e;
+}
+.profile button:hover {
+  color: black;
+}
+.dashboard aside > button {
+  height: 39px;
+  width: 100%;
+  gap: 12px;
+  padding: 0 13px;
+  border-radius: 9px;
+  white-space: nowrap;
+  margin-bottom: 3px;
+  overflow: hidden;
+}
+.dashboard aside > button svg {
+  width: 18px;
+  height: 18px;
+}
+.dashboard aside > button:hover,
+.dashboard aside .home-link {
+  color: #181816;
+  background: #eaeae7;
+}
+.dashboard aside .home-link {
+  font-weight: 650;
+}
+.favorites {
+  padding: 30px 14px 11px;
+  font-size: 13px;
+  gap: 9px;
+  color: #777773;
+}
+.dashboard.compact aside {
+  width: 70px;
+  padding-inline: 12px;
+}
+.dashboard.compact .profile > :not(button),
+.dashboard.compact .favorites {
+  display: none;
+}
+.dashboard.compact .profile button {
+  margin: 8px auto;
+}
+.dashboard.compact aside > button {
+  font-size: 0;
+  gap: 0;
+}
+.desk {
+  flex: 1;
+  min-width: 0;
+  padding: 31px 3.7% 28px;
+}
+.greeting {
+  justify-content: space-between;
+}
+.greeting h2 {
+  font-size: clamp(24px, 2.25vw, 33px);
+  font-weight: 680;
+  letter-spacing: -0.055em;
+  gap: 10px;
+}
+.sun {
+  width: 1.16em;
+  transform: rotate(9deg);
+}
+.new-note {
+  background: #181818;
+  color: white;
+  border-radius: 10px;
+  font-weight: 550;
+  gap: 6px;
+  padding: 10px 15px;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+.new-note:hover {
+  background: #424242;
+}
+.view-tools {
+  margin: 29px 0 14px;
+  gap: 3px;
+}
+.view-tools button:not(.pinned-link) {
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  color: #858583;
+  border-radius: 6px;
+}
+.view-tools button:is([aria-pressed="true"], :hover):not(.pinned-link) {
+  color: #171717;
+  background: #f0f0ee;
+}
+.pinned-link,
+.recent {
+  margin-right: auto;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 650;
+}
+.pinned-link svg {
+  transform: rotate(36deg);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.tile {
+  background: #ede7ff;
+  border-radius: 15px;
+  padding: 19px;
+  min-height: 165px;
+  text-align: left;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #16161606;
+}
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 10px #0001;
+}
+.tile:nth-of-type(2) {
+  background: #fff2c5;
+}
+.tile:nth-of-type(3) {
+  background: #dff2ff;
+}
+.tile .sketch {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 13px;
+  transform: rotate(-10deg);
+}
+.tile strong,
+.tile p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.tile strong {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+.tile p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #0009;
+}
+.tiles.lines {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.lines .tile {
+  min-height: 0;
+  align-items: center;
+  flex-direction: row;
+  gap: 12px;
+  padding: 10px 18px;
+}
+.lines .sketch {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+}
+.lines strong {
+  flex-shrink: 0;
+  font-size: 16px;
+  max-width: 60%;
+}
+.lines p {
+  margin: 0;
+}
+.recent {
+  margin: 29px 0 11px;
+}
+.recent-note {
+  justify-content: space-between;
+  height: 42px;
+  border-top: 1px solid #eee;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 550;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.recent-note span {
+  font-size: 13px;
+  color: #777;
+  font-weight: 400;
+}
+.recent-note:hover {
+  color: #805ac7;
+}
+.play-features {
+  padding: 135px 0 108px;
+}
+.play-features h2 {
+  font-size: clamp(42px, 4.9vw, 70px);
+  letter-spacing: -0.062em;
+  margin: 0 auto 46px;
+  max-width: 90%;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}
+.playroom .tool-row button {
+  background: #ede7ff;
+  padding: 36px;
+}
+.playroom .tool-row button:nth-child(2) {
+  background: #fff2c5;
+}
+.playroom .tool-row button:nth-child(3) {
+  background: #dff2ff;
+}
+.playroom .closing {
+  background: #e4dbff;
+}
+@media (min-width: 881px) and (max-width: 1100px) {
+  .doodles .loopy {
+    right: 15%;
+    top: 81%;
+  }
+  .doodles .butter-star {
+    left: 18%;
+  }
+}
+@media (min-width: 641px) and (max-width: 880px) {
+  .play-hero .action-row button {
+    font-size: 15px;
+    padding-inline: 19px;
+    height: 49px;
+  }
+}
+@media (max-width: 1100px) {
+  .dashboard-wrap {
+    width: 88%;
+  }
+  .dashboard aside {
+    padding-inline: 10px;
+  }
+  .profile {
+    font-size: 14px;
+  }
+  .doodles .writer {
+    left: 3.5%;
+  }
+  .doodles .reader {
+    right: 3.5%;
+  }
+}
+@media (max-width: 880px) {
+  .play-hero h1 {
+    font-size: 7.4vw;
+  }
+  .play-hero > p {
+    max-width: 56%;
+    text-wrap: pretty;
+  }
+  .doodles .writer {
+    left: 1%;
+    top: 37%;
+  }
+  .doodles .reader {
+    right: 1%;
+    top: 35%;
+  }
+  .doodles .loopy {
+    right: 8%;
+    top: 81%;
+  }
+  .doodles .glints {
+    right: 13%;
+  }
+  .doodles .lilac-star {
+    left: 10%;
+    top: 18%;
+  }
+  .doodles .butter-star {
+    left: 9%;
+    top: 80%;
+  }
+  .dashboard aside {
+    display: none;
+  }
+  .dashboard-wrap {
+    width: 90%;
+  }
+  .desk {
+    padding: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .play-hero {
+    padding: 31px 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .play-hero h1 {
+    font-size: 10.8vw;
+  }
+  .play-hero > p {
+    font-size: 16.5px;
+    width: 89%;
+    max-width: 390px;
+    margin-top: 22px;
+    text-wrap: balance;
+  }
+  .play-hero .action-row {
+    gap: 9px;
+    margin-top: 23px;
+  }
+  .play-hero .action-row button {
+    font-size: clamp(12px, 3.4vw, 15px);
+    padding: 0 3.55vw;
+    height: 46px;
+    gap: 6px;
+  }
+  .play-hero .action-row svg {
+    width: 15px;
+  }
+  .play-hero .secondary svg {
+    width: 12px;
+  }
+  .doodles {
+    order: 4;
+    position: relative;
+    height: clamp(148px, 40vw, 197px);
+    width: min(100%, 492px);
+    margin: 15px auto 9px;
+  }
+  .doodles .writer {
+    left: 12%;
+    top: 6%;
+    width: 33%;
+  }
+  .doodles .reader {
+    right: 11%;
+    top: 3%;
+    width: 34%;
+  }
+  .doodles .glints {
+    top: 10%;
+    right: 6%;
+    width: 5.5%;
+  }
+  .doodles .lilac-star {
+    top: 50%;
+    left: 4%;
+    width: 6%;
+  }
+  .doodles .butter-star {
+    top: 65%;
+    left: 89%;
+    width: 5%;
+  }
+  .doodles .loopy {
+    top: 29%;
+    right: 42%;
+    width: 13%;
+    transform: rotate(-45deg);
+  }
+  .dashboard-wrap::before {
+    inset-block-start: -63px;
+  }
+  .dashboard {
+    border-radius: 16px;
+    box-shadow:
+      0 15px 52px #37322110,
+      0 0 0 4px #15151206;
+  }
+  .desk {
+    padding: 18px 14px;
+  }
+  .greeting h2 {
+    font-size: clamp(15px, 4.65vw, 23px);
+    gap: 4px;
+  }
+  .new-note {
+    font-size: 11px;
+    border-radius: 7px;
+    gap: 4px;
+    padding: 7px 8px;
+  }
+  .new-note svg {
+    width: 13px;
+    height: 13px;
+  }
+  .view-tools {
+    margin: 14px 0 8px;
+  }
+  .pinned-link,
+  .recent {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .tiles {
+    gap: 7px;
+  }
+  .tile {
+    border-radius: 10px;
+    min-height: 86px;
+    padding: 10px 6px;
+  }
+  .tile .sketch {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 9px;
+  }
+  .tile strong {
+    font-size: clamp(11px, 3vw, 15px);
+  }
+  .tile p {
+    display: none;
+  }
+  .recent {
+    margin: 18px 0 7px;
+  }
+  .recent-note {
+    height: 36px;
+    font-size: 13px;
+  }
+  .play-features {
+    padding: 84px 0 62px;
+  }
+  .playroom .tool-row button {
+    padding: 26px;
+  }
+}

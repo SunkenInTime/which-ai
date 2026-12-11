@@ -1,0 +1,250 @@
+@font-face {
+  font-family: "Astra63 Design Fraunces";
+  src: url("/variants/with-design-skill/gpt-6.3-astra/fonts/fraunces-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.design-3 {
+  --ink: #193d2c;
+  --accent: #1e452e;
+  --paper: #fffaeb;
+  --title: "Astra63 Design Fraunces", serif;
+}
+.countryside {
+  position: relative;
+  isolation: isolate;
+  height: max(100svh, 55vw, 735px);
+  max-height: max(63vw, 1030px);
+  background: #fff0cf;
+  padding: 27px 0;
+}
+.countryside > img {
+  z-index: -1;
+}
+.design-3 .site-header {
+  width: min(90%, 1000px);
+  height: 68px;
+  padding: 0 10px 0 25px;
+  border-radius: 99px;
+  background: #fffbeeef;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px #33220309;
+  gap: 20px;
+}
+.design-3 .ponder-brand {
+  font: 570 30px/1 var(--title);
+  letter-spacing: -0.06em;
+}
+.design-3 .open-app {
+  background: var(--accent);
+  height: 48px;
+  padding: 0 22px;
+  color: var(--paper);
+}
+.meadow-writing {
+  position: absolute;
+  top: 38.5%;
+  left: 34.4%;
+  transform: translate(-50%, -50%);
+  width: 65%;
+  text-align: center;
+}
+.meadow-writing h1,
+.meadow-prompts h2 {
+  font: 475 clamp(65px, min(7.6vw, 11.45svh), 138px)/0.97 var(--title);
+  font-variation-settings:
+    "opsz" 65,
+    "SOFT" 36;
+  letter-spacing: -0.043em;
+}
+.meadow-writing p {
+  margin: 24px auto 28px;
+  width: min(90%, 23em);
+  text-wrap: balance;
+  font-size: clamp(18px, 1.42vw, 23px);
+  font-weight: 440;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+}
+.design-3 .hero-button {
+  padding: 0 26px;
+  gap: 12px;
+  background: var(--accent);
+  color: #fffbec;
+  box-shadow: 0 3px 6px #34440b12;
+}
+.design-3 .hero-button:hover {
+  background: #346047;
+}
+.soundscape {
+  position: absolute;
+  bottom: 34px;
+  left: 3.4%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 35px;
+  color: #1f351d;
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  background: #fffbeded;
+  padding: 11px 18px;
+  backdrop-filter: blur(10px);
+}
+.meadow-prompts {
+  padding: 125px 6%;
+  text-align: center;
+}
+.meadow-prompts > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.meadow-prompts > div:first-child {
+  font-size: 18px;
+  font-weight: 550;
+  gap: 7px;
+}
+.meadow-prompts h2 {
+  max-width: 15em;
+  margin: 33px auto 50px;
+  font-size: clamp(39px, 5vw, 72px);
+  text-wrap: balance;
+  line-height: 1.08;
+}
+.meadow-prompts button:not(.hero-button) {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  border: 1px solid #2a452c52;
+}
+.meadow-prompts button:not(.hero-button):hover {
+  background: #143b2610;
+}
+@media (min-width: 801px) and (max-aspect-ratio: 6/5) {
+  .countryside > img {
+    object-fit: cover;
+    object-position: 72% bottom;
+    mask-image: linear-gradient(transparent, #000 38%);
+    max-height: 58%;
+    margin-top: auto;
+  }
+  .meadow-writing {
+    left: 50%;
+    top: max(31%, 270px);
+  }
+  .meadow-writing h1 {
+    font-size: min(8vw, 95px);
+  }
+}
+@media (max-width: 800px) {
+  .countryside {
+    padding: 18px 0 0;
+    height: max(100svh, 775px);
+    max-height: 1080px;
+    background: linear-gradient(#ecedd8, #fff0cf 37%, #ffefca);
+  }
+  .countryside > img {
+    margin-top: auto;
+    max-height: 61%;
+    object-fit: cover;
+    object-position: 80% bottom;
+    mask-image: linear-gradient(transparent, #000 33%);
+  }
+  .design-3 .site-header {
+    height: 60px;
+    padding: 0 12px 0 17px;
+    gap: 5px;
+  }
+  .design-3 .ponder-brand {
+    font-size: 24px;
+  }
+  .design-3 .open-app {
+    height: 39px;
+    font-size: 13px;
+    padding: 0 14px;
+  }
+  .meadow-writing {
+    width: 96%;
+    top: 32.5%;
+    left: 50%;
+  }
+  .meadow-writing h1 {
+    font-size: clamp(45px, min(13vw, 8.4svh), 77px);
+  }
+  .meadow-writing p {
+    font-size: 17px;
+    margin: 19px auto 24px;
+  }
+  .soundscape {
+    bottom: 14px;
+    left: 14px;
+    font-size: 13px;
+    padding: 10px 15px;
+  }
+  .meadow-prompts {
+    padding: 90px 5%;
+  }
+  .meadow-prompts > div {
+    gap: 10px;
+  }
+  .meadow-prompts .hero-button {
+    padding: 0 18px;
+  }
+}
+@media (max-width: 520px) {
+  .countryside > img {
+    max-height: 54%;
+    object-position: 85% bottom;
+  }
+  .meadow-writing h1 {
+    font-size: 13.5vw;
+  }
+}
+@media (max-width: 375px) {
+  .design-3 .open-app {
+    padding: 0 10px;
+  }
+  .design-3 .open-app svg {
+    display: none;
+  }
+  .design-3 .ponder-brand {
+    font-size: 22px;
+  }
+}
+@media (min-width: 801px) and (aspect-ratio > 6/5) {
+  .countryside > img {
+    mask-image: radial-gradient(ellipse 26% 26% at 38% 26%, transparent 43%, #000 99%);
+  }
+}
+@media (min-width: 801px) and (max-height: 780px) {
+  .countryside {
+    padding: 20px 0;
+  }
+  .meadow-writing p {
+    margin: 20px auto 22px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 520px) and (max-height: 760px) {
+  .countryside {
+    height: max(665px, 100svh);
+  }
+  .meadow-writing {
+    top: 34%;
+  }
+  .meadow-writing h1 {
+    font-size: min(12vw, 52px);
+  }
+  .meadow-writing p {
+    margin: 15px auto 19px;
+    font-size: 16px;
+  }
+  .countryside > img {
+    max-height: 49%;
+  }
+}

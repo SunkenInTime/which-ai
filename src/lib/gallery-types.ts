@@ -43,6 +43,7 @@ export type ModelSlug =
   | "grok-4.7"
   | "gpt-6-astra"
   | "gpt-6.2-astra"
+  | "gpt-6.3-astra"
   | "gpt-5.4"
   | "gpt-5.5-low"
   | "gpt-5.5-high"

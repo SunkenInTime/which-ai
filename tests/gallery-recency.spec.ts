@@ -160,7 +160,7 @@ test("Sonnet 5.5 no longer has a new badge", () => {
 });
 
 test("all previous models stay unbadged even on their addition dates", () => {
-  for (const entry of galleryManifest.filter(entry => !(["muse-wonder-1.0", "gemini-4-argon", "kimi-k3-1-pro", "deepseek-v4-1-flash", "gpt-6.2-astra", "sol-6-2", "gemini-4-neon", "glm-5.4", "opus-5.5", "fable-5.2", "swe-2.1", "ergo-1.0", "juice-1"] as string[]).includes(entry.model))) {
+  for (const entry of galleryManifest.filter(entry => !(["muse-wonder-1.0", "gemini-4-argon", "kimi-k3-1-pro", "deepseek-v4-1-flash", "gpt-6.2-astra", "sol-6-2", "gemini-4-neon", "glm-5.4", "opus-5.5", "fable-5.2", "swe-2.1", "ergo-1.0", "juice-1", "gpt-6.3-astra"] as string[]).includes(entry.model))) {
     const date = getGalleryEntryAddedAt(entry)!;
     expect(getGalleryEntryNewArrival(groupEntries(entry.group), entry, isoDateToUtcMs(date))).toBeNull();
   }
@@ -255,6 +255,31 @@ test("Juice-1 leads Without Design Skill on December 4 and its badge expires", (
   expect(getGalleryEntryNewArrival(entries, juice, now)).not.toBeNull();
   expect(sortGalleryEntriesForHome(entries, { now })[0].model).toBe("juice-1");
   expect(getGalleryEntryNewArrival(entries, juice, isoDateToUtcMs("2026-12-18"))).toBeNull();
+});
+
+test("GPT-6.3 Astra leads its two groups on December 11 and its badge expires", () => {
+  for (const group of ["with-design-skill", "without-design-skill"] as const) {
+    const entries = groupEntries(group);
+    const astra = entries.find(entry => entry.model === "gpt-6.3-astra")!;
+    const now = isoDateToUtcMs("2026-12-11");
+    expect(getGalleryEntryNewArrival(entries, astra, now)).toBe("2026-12-11");
+    expect(sortGalleryEntriesForHome(entries, { now })[0].model).toBe("gpt-6.3-astra");
+    expect(getGalleryEntryNewArrival(entries, astra, isoDateToUtcMs("2026-12-25"))).toBeNull();
+  }
+});
+
+test("GPT-6.3 Astra archives GPT-6.2 Astra only in the sections where 6.3 has a card", () => {
+  for (const group of ["with-design-skill", "without-design-skill"] as const) {
+    const entries = groupEntries(group);
+    expect(isGalleryModelArchivedWithinGroup(entries, entries.find(entry => entry.model === "gpt-6.2-astra")!)).toBe(true);
+    expect(isGalleryModelArchivedWithinGroup(entries, entries.find(entry => entry.model === "gpt-6.3-astra")!)).toBe(false);
+  }
+  // With Taste Skill, With Gemini Design Skill and With Juice have no GPT-6.3 Astra card yet, so 6.2 stays visible.
+  for (const group of ["with-taste-skill", "with-gemini-design-skill", "with-juice"] as const) {
+    const entries = groupEntries(group);
+    expect(entries.some(entry => entry.model === "gpt-6.3-astra")).toBe(false);
+    expect(isGalleryModelArchivedWithinGroup(entries, entries.find(entry => entry.model === "gpt-6.2-astra")!)).toBe(false);
+  }
 });
 
 test("the With Juice cards are new on December 4 and only there", () => {

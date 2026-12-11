@@ -24,6 +24,7 @@ const MODEL_HOME_ORDER: Record<ModelSlug, { familyOrder: number; tier: number }>
   "gpt-5.5-high": { familyOrder: 2, tier: 56 },
   "gpt-6-astra": { familyOrder: 2, tier: 60 },
   "gpt-6.2-astra": { familyOrder: 2, tier: 62 },
+  "gpt-6.3-astra": { familyOrder: 2, tier: 63 },
   sol: { familyOrder: 2, tier: 59 },
   "sol-6": { familyOrder: 2, tier: 60 },
   "luna-6": { familyOrder: 2, tier: 60 },

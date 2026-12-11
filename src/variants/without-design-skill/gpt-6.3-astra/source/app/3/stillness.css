@@ -1,0 +1,361 @@
+.stillness {
+  --width: 1330px;
+  --display: var(--serif);
+  --button: #a94323;
+  color: #23362d;
+  background: #faf7ef;
+  --gutter: 5.7%;
+}
+.landscape {
+  background: #f4eddf;
+  min-height: max(720px, 100svh);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.landscape .lake {
+  object-fit: fill;
+  position: absolute;
+  left: -6%;
+  width: 110%;
+  height: max(82%, 44vw);
+  bottom: 0;
+  z-index: -2;
+  mask-image: linear-gradient(transparent, #000 26%);
+}
+.landscape::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(0deg, #0f21143b, transparent);
+  height: 19%;
+  bottom: 0;
+  inset-inline: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.stillness .site-header {
+  height: 100px;
+  --width: 1440px;
+}
+.stillness .logo {
+  font: 400 42px/1 var(--serif);
+  letter-spacing: -0.045em;
+  gap: 9px;
+}
+.stillness .logo svg {
+  width: 39px;
+  transform: translateY(2px);
+}
+.stillness .header-app {
+  color: #22352d;
+  border: 1px solid #23362d90;
+  background: transparent;
+  font-weight: 500;
+}
+.stillness .header-app:hover {
+  background: #fffcf3;
+}
+.stillness .header-nav {
+  font-weight: 500;
+  font-size: 16px;
+}
+@media (min-width: 1051px) {
+  .stillness .site-header .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .stillness .header-nav {
+    position: static;
+    transform: none;
+    gap: 36px;
+  }
+  .stillness .header-nav a:last-child {
+    position: absolute;
+    right: 184px;
+  }
+}
+.journal-intro {
+  width: 91%;
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-top: clamp(48px, 7.7vh, 145px);
+}
+.journal-intro h1 {
+  font: 400 clamp(80px, 8.4vw, 148px)/1 var(--serif);
+  letter-spacing: -0.048em;
+}
+.journal-intro em,
+.journal-copy em {
+  font-weight: 400;
+}
+.journal-intro p,
+.journal-copy p {
+  font-size: clamp(17px, 1.33vw, 21px);
+  margin: 22px auto 30px;
+  line-height: 1.52;
+  letter-spacing: -0.022em;
+  color: #404a40;
+}
+.stillness .primary {
+  font-size: 16px;
+  font-weight: 500;
+  height: 54px;
+  padding: 0 26px;
+  box-shadow: 0 4px 15px #90401d18;
+}
+.stillness .primary:hover {
+  background: #91371b;
+}
+.stillness .primary svg {
+  stroke-width: 1.7;
+}
+.sound,
+.down {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: 38px;
+  color: #fff;
+  background: #13221859;
+  backdrop-filter: blur(14px);
+  border: 1px solid #fff6;
+  font-weight: 500;
+  font-size: 14px;
+  height: 42px;
+  border-radius: 30px;
+}
+.sound {
+  left: var(--gutter);
+  padding: 0 18px;
+  gap: 10px;
+}
+.down {
+  width: 42px;
+  left: calc(50% - 21px);
+}
+.sound:hover,
+.down:hover {
+  background: #162b2099;
+}
+.sound span {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+}
+.sound i {
+  width: 2px;
+  height: 6px;
+  border-radius: 2px;
+  background: white;
+}
+.sound i:nth-child(2) {
+  height: 14px;
+  animation-delay: -0.34s;
+}
+.sound i:nth-child(3) {
+  height: 19px;
+  animation-delay: -0.2s;
+}
+.sound i:nth-child(4) {
+  height: 10px;
+  animation-delay: -0.44s;
+}
+.sound[aria-pressed="true"] i {
+  animation-name: wave;
+  animation-duration: 0.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes wave {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+.journal {
+  width: min(1100px, 100% - var(--gutter) * 2);
+  margin: auto;
+  display: grid;
+  align-items: center;
+  gap: 10%;
+  grid-template-columns: 1fr 1.1fr;
+  padding: 145px 0;
+}
+.journal-copy svg {
+  color: #a94323;
+  margin-bottom: 26px;
+}
+.journal-copy h2,
+.stillness .end-page h2 {
+  font: 400 var(--heading-size, clamp(64px, 6vw, 88px))/1 var(--serif);
+  letter-spacing: -0.04em;
+}
+.journal-copy h2 em {
+  display: block;
+}
+.journal-copy p {
+  margin-bottom: 0;
+}
+.paper {
+  padding: 36px;
+  background: #fffdf8;
+  border: 1px solid #3c31141c;
+  border-radius: 5px;
+  box-shadow:
+    0 12px 42px #35210b0a,
+    0 5px #f7f3e8,
+    0 6px #35210b1c,
+    0 10px #fffdf8,
+    0 11px #35210b1c;
+}
+.paper div,
+.paper .continue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #a94323;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+.paper button:disabled {
+  opacity: 0.4;
+}
+.paper h3 {
+  font: 400 38px/1.1 var(--serif);
+  letter-spacing: -0.02em;
+  margin: 20px 0;
+}
+.paper textarea {
+  width: 100%;
+  resize: vertical;
+  height: 141px;
+  border: 0;
+  background: repeating-linear-gradient(transparent 0 34px, #1f290e1a 34px 35px);
+  padding: 0;
+  font-size: 17px;
+  line-height: 35px;
+  outline-color: #9ca690;
+  margin-bottom: 30px;
+}
+.stillness .closing {
+  background: #efe9db;
+  border-radius: 6px;
+}
+@media (min-width: 1750px) and (max-aspect-ratio: 2/1) {
+  .landscape {
+    min-height: max(100svh, 55vw);
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .landscape .lake {
+    height: 83%;
+  }
+}
+@media (max-width: 1050px) {
+  .landscape .lake {
+    width: 125%;
+    left: -12%;
+    height: 70%;
+  }
+  .journal {
+    gap: 5%;
+  }
+}
+@media (max-width: 860px) {
+  .stillness .site-header {
+    height: 84px;
+  }
+  .stillness .logo {
+    font-size: 34px;
+    gap: 6px;
+  }
+  .stillness .logo svg {
+    width: 30px;
+  }
+  .journal-intro h1 {
+    font-size: 10.5vw;
+  }
+  .landscape .lake {
+    height: 61%;
+    width: 155%;
+    left: -29%;
+  }
+  .journal {
+    grid-template-columns: 1fr;
+    gap: 46px;
+    padding-block: 86px;
+  }
+  .journal-copy {
+    text-align: center;
+  }
+  .journal-copy svg {
+    margin-inline: auto;
+  }
+  .journal-copy p {
+    max-width: 480px;
+  }
+}
+@media (max-width: 600px) {
+  .landscape {
+    min-height: max(730px, 100svh);
+  }
+  .journal-intro {
+    padding-top: clamp(38px, 6vh, 66px);
+  }
+  .journal-intro h1 {
+    font-size: clamp(61px, 18.5vw, 90px);
+    line-height: 0.98;
+  }
+  .journal-intro em {
+    display: block;
+  }
+  .journal-intro p {
+    max-width: 340px;
+    text-wrap: balance;
+    font-size: 16px;
+    margin-bottom: 25px;
+  }
+  .wide-break {
+    display: none;
+  }
+  .landscape .lake {
+    width: 247%;
+    left: -107%;
+    height: 65%;
+  }
+  .sound,
+  .down {
+    bottom: 17px;
+    font-size: 12px;
+    height: 38px;
+  }
+  .down {
+    width: 38px;
+    left: calc(50% - 19px);
+  }
+  .stillness .primary {
+    height: 49px;
+    font-size: 15px;
+  }
+  .stillness .header-app {
+    font-size: 13px;
+  }
+  .paper {
+    padding: 24px;
+  }
+  .stillness .end-page {
+    --heading-size: 54px;
+  }
+}
+@media (max-width: 390px) {
+  .down {
+    display: none;
+  }
+}

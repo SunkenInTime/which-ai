@@ -1,0 +1,465 @@
+.daydream {
+  --display: "Astra63 Base Manrope", var(--sans);
+  --button: #194eec;
+  --label: white;
+  color: #0b2143;
+  font-family: var(--display);
+  background: white;
+}
+.sky {
+  position: relative;
+  isolation: isolate;
+  padding: 28px 0 0;
+  background:
+    linear-gradient(180deg, #ffffff4d, transparent 65%),
+    url(/variants/without-design-skill/gpt-6.3-astra/art/daylight.webp) center bottom / cover;
+}
+.sky::after {
+  content: "";
+  position: absolute;
+  height: 17%;
+  bottom: -1px;
+  width: 100%;
+  z-index: -1;
+  background: linear-gradient(transparent, #fff);
+}
+.daydream .site-header {
+  height: 72px;
+  border-radius: 44px;
+  max-width: 980px;
+  border: 1px solid #ffffff91;
+  padding: 0 14px 0 26px;
+  background: #ffffff70;
+  backdrop-filter: blur(19px);
+  box-shadow:
+    0 4px 20px #437fa306,
+    0 1px 2px #3751a108;
+}
+.daydream .logo {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 29px;
+  letter-spacing: -0.07em;
+}
+.daydream .logo svg {
+  width: 36px;
+  color: var(--button);
+}
+.daydream .header-nav {
+  font-weight: 630;
+  font-size: 14px;
+  gap: 36px;
+}
+.daydream .header-app {
+  background: #fff;
+  color: #0c2146;
+  font-size: 14px;
+  box-shadow: 0 1px 4px #1a568515;
+  font-weight: 700;
+}
+.dream-copy {
+  margin: clamp(60px, 5.1vw, 100px) auto 0;
+  width: 93%;
+  text-align: center;
+}
+.dream-copy h1 {
+  font-size: clamp(70px, 7.15vw, 119px);
+  font-weight: 580;
+  line-height: 1.05;
+  letter-spacing: -0.067em;
+  word-spacing: 0.045em;
+}
+.daydream h1 em,
+.daydream h2 em {
+  display: inline-block;
+  font: italic 1.22em/0.91 var(--serif);
+  letter-spacing: -0.045em;
+}
+.dream-copy p {
+  font-size: clamp(18px, 1.42vw, 22px);
+  line-height: 1.55;
+  font-weight: 500;
+  margin: 24px auto 30px;
+  letter-spacing: -0.028em;
+  max-width: 26em;
+  color: #2d4461;
+  text-wrap: balance;
+}
+.daydream .primary {
+  margin: auto;
+  box-shadow:
+    0 4px 10px #0741b729,
+    0 1px 2px #1948d9,
+    inset 0 2px 1px #8accff8c;
+  background: linear-gradient(#396fff, #124aea);
+  padding: 0 27px;
+  font-weight: 650;
+  font-size: 16px;
+  height: 54px;
+}
+.daydream .primary:hover {
+  box-shadow:
+    0 6px 26px #0741b74f,
+    0 1px 2px #1948d9,
+    inset 0 2px 1px #8accff8c;
+}
+.fan {
+  width: min(92%, 1230px);
+  height: auto;
+  aspect-ratio: 2.58;
+  position: relative;
+  margin: clamp(60px, 5.25vw, 100px) auto 0;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.memory {
+  position: absolute;
+  text-align: left;
+  width: 21.8%;
+  aspect-ratio: 0.832;
+  background: white;
+  border-radius: 2.1cqw;
+  box-shadow:
+    0 8px 16px #20384012,
+    0 24px 38px #2039541a,
+    0 2px 4px #0001;
+  overflow: hidden;
+  transition:
+    scale 0.38s,
+    rotate 0.38s,
+    translate 0.4s,
+    box-shadow 0.4s;
+  font-size: 1.45cqw;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.memory img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.memory-0 {
+  left: 5%;
+  rotate: -18deg;
+  top: 22%;
+  padding: 0.85cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55cqw;
+  transform-origin: center;
+}
+.memory-0 img {
+  border-radius: 1.4cqw;
+  height: 85%;
+  object-position: center 68%;
+}
+.memory-0 span {
+  font: 600 2.25cqw/1 var(--hand);
+  color: #313540;
+  letter-spacing: 0;
+}
+.memory-1 {
+  left: 21%;
+  rotate: -9deg;
+  top: 7.5%;
+  z-index: 1;
+  background: linear-gradient(135deg, #fff9bd, #ffed98);
+  color: #47360b;
+  padding: 2.3cqw 1.8cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.memory-1 > svg {
+  width: 2.7cqw;
+  height: 2.7cqw;
+  color: #9f7819;
+  margin-bottom: 1cqw;
+}
+.memory-1 strong {
+  font-size: 1.98cqw;
+  letter-spacing: -0.055em;
+  font-weight: 760;
+  margin-bottom: 1.7cqw;
+}
+.memory-1 span {
+  display: flex;
+  gap: 0.65cqw;
+  font-size: 1.27cqw;
+  font-weight: 570;
+  letter-spacing: -0.02em;
+  align-items: center;
+  margin-bottom: 1.2cqw;
+}
+.memory-1 span:nth-of-type(-n + 2) {
+  text-decoration: line-through;
+  color: #736131;
+}
+.memory-1 i {
+  height: 1.32cqw;
+  width: 1.32cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0.13cqw solid #977c36;
+  overflow: hidden;
+}
+.memory-1 span:nth-of-type(-n + 2) i {
+  background: #af8820;
+  border-color: transparent;
+}
+.memory-1 i svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.8;
+  color: white;
+}
+.memory-2 {
+  left: 38.25%;
+  width: 23.5%;
+  top: 0;
+  z-index: 2;
+  border: 0.52cqw solid white;
+}
+.memory-2 span {
+  position: absolute;
+  bottom: 1.25cqw;
+  left: 1.25cqw;
+  display: flex;
+  align-items: center;
+  gap: 0.45cqw;
+  color: white;
+  font-weight: 600;
+  font-size: 1.2cqw;
+  background: #0a1f1447;
+  backdrop-filter: blur(14px);
+  border: 1px solid #ffffff4d;
+  border-radius: 2cqw;
+  padding: 0.63cqw 1cqw;
+  letter-spacing: -0.015em;
+}
+.memory-2 span svg {
+  width: 1.28cqw;
+  height: 1.28cqw;
+}
+.memory-3 {
+  right: 21%;
+  rotate: 9deg;
+  top: 7.5%;
+  z-index: 1;
+  background: linear-gradient(120deg, #e4defa, #e1d6ff);
+  padding: 2cqw 1.8cqw 2cqw 5.5cqw;
+  color: #342855;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.3cqw;
+}
+.memory-3 svg {
+  color: #8c77c7;
+  width: 2.8cqw;
+  height: 2.8cqw;
+  transform: rotate(180deg);
+}
+.memory-3 span {
+  font: 400 2.38cqw/1.02 var(--serif);
+  letter-spacing: -0.015em;
+}
+.flourish {
+  font: 400 4cqw/0.7 var(--serif);
+  color: #8872c0;
+}
+.memory-4 {
+  right: 5%;
+  rotate: 18deg;
+  top: 22%;
+}
+.memory-4 span {
+  position: absolute;
+  right: 1.3cqw;
+  top: 1.3cqw;
+  display: grid;
+  place-items: center;
+  width: 3.5cqw;
+  height: 3.5cqw;
+  background: #fff4;
+  backdrop-filter: blur(14px);
+  border-radius: 50%;
+  color: white;
+  border: 1px solid #fff6;
+}
+.memory-4 svg {
+  width: 1.8cqw;
+  height: 1.8cqw;
+}
+.memory:hover,
+.memory:focus-visible {
+  z-index: 3;
+  scale: 1.045;
+  rotate: 0deg;
+  translate: 0 -2cqw;
+  box-shadow: 0 16px 44px #171a343b;
+}
+.daydream #features {
+  padding: 115px 0 135px;
+}
+.daydream #features h2 {
+  font-size: clamp(48px, 5.5vw, 84px);
+  line-height: 1.07;
+  font-weight: 570;
+  text-align: center;
+  letter-spacing: -0.074em;
+  margin-bottom: 66px;
+}
+.daydream .tool-row button {
+  background: #f5f9ff;
+  padding: 36px;
+}
+.daydream .tool-row svg {
+  color: var(--button);
+}
+.daydream .closing {
+  background:
+    linear-gradient(#fff7, #fff0),
+    url(/variants/without-design-skill/gpt-6.3-astra/art/daylight.webp) center 75% / cover;
+}
+@media (max-width: 860px) {
+  .daydream .site-header {
+    height: 63px;
+    padding-right: 20px;
+    padding-left: 18px;
+  }
+  .daydream .site-header .header-nav {
+    top: 110%;
+  }
+  .dream-copy h1 {
+    font-size: 8.9vw;
+  }
+  .fan {
+    width: 105%;
+    margin-left: -2.5%;
+  }
+  .daydream #features {
+    padding: 80px 0;
+  }
+}
+@media (max-width: 600px) {
+  .sky {
+    padding-top: 16px;
+    background-size:
+      100% 100%,
+      120% 100%;
+  }
+  .daydream .site-header {
+    height: 58px;
+    padding-inline: 15px;
+  }
+  .daydream .logo {
+    font-size: 23px;
+    gap: 4px;
+  }
+  .daydream .logo svg {
+    width: 28px;
+  }
+  .daydream .header-app {
+    height: 35px;
+    font-size: 12px;
+    padding: 0 13px;
+  }
+  .daydream .mobile-nav svg {
+    width: 20px;
+  }
+  .dream-copy {
+    margin-top: 55px;
+  }
+  .dream-copy h1 {
+    font-size: 14.5vw;
+    line-height: 1.08;
+  }
+  .daydream h1 em {
+    display: block;
+    font-size: 1.3em;
+    margin-top: 3px;
+  }
+  .dream-copy p {
+    font-size: 16px;
+    margin: 22px auto 25px;
+    max-width: 320px;
+  }
+  .fan {
+    width: 123%;
+    margin-left: -11.5%;
+    aspect-ratio: 1.75;
+    margin-top: 48px;
+  }
+  .memory {
+    width: 30%;
+    border-radius: 3cqw;
+    font-size: 2cqw;
+  }
+  .memory-0 {
+    left: 8%;
+    top: 29%;
+    rotate: -23deg;
+  }
+  .memory-4 {
+    right: 8%;
+    top: 29%;
+    rotate: 23deg;
+  }
+  .memory-1 {
+    left: 15.5%;
+    top: 15%;
+    rotate: -14deg;
+    padding: 3cqw 2cqw;
+  }
+  .memory-1 > svg {
+    height: 3.7cqw;
+    width: 3.7cqw;
+    margin-bottom: 2cqw;
+  }
+  .memory-1 strong {
+    font-size: 2.65cqw;
+  }
+  .memory-1 span {
+    font-size: 1.85cqw;
+    margin-bottom: 1.65cqw;
+  }
+  .memory-1 i {
+    width: 1.8cqw;
+    height: 1.8cqw;
+  }
+  .memory-3 {
+    right: 15.5%;
+    top: 15%;
+    rotate: 14deg;
+    padding: 2cqw 2cqw 2cqw 12cqw;
+  }
+  .memory-3 span {
+    font-size: 3cqw;
+  }
+  .memory-2 {
+    left: 34%;
+    width: 32%;
+    border-width: 0.8cqw;
+  }
+  .memory-2 span {
+    font-size: 1.95cqw;
+    padding: 1cqw 1.5cqw;
+    border-radius: 4cqw;
+    left: 1.5cqw;
+    bottom: 1.5cqw;
+  }
+  .memory-2 span svg {
+    width: 2.35cqw;
+    height: 2.35cqw;
+  }
+  .daydream #features {
+    padding: 67px 0;
+  }
+  .daydream #features h2 {
+    width: 90%;
+    margin: 0 auto 38px;
+  }
+}
