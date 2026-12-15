@@ -49,3 +49,11 @@ Running fresh model generations is the main cost behind WhichAI.dev. If the gall
 [Greptile's Open Source Program](https://www.greptile.com/open-source) provides AI code review for the project.
 
 **[OpenAI - Codex for Open Source](https://openai.com/form/codex-for-oss/)** provides tooling and credits that support open-source maintenance and benchmark development.
+
+## Vercel previews
+
+Vercel deploys `master` to production. Regular PR pushes skip the full gallery build.
+
+For a one-off preview, open the project's **Deployments** tab in Vercel. Choose **Deployments actions** (…) → **Create Deployment**, select your PR branch, and confirm **Create Preview Deployment**.
+
+For automatic previews, start your branch under `preview/` (for example, `preview/gallery-layout`). Vercel builds new commits pushed to that branch.
