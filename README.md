@@ -52,10 +52,8 @@ Running fresh model generations is the main cost behind WhichAI.dev. If the gall
 
 ## Vercel previews
 
-Vercel deploys `master` to production. Regular PR pushes skip the full gallery build. To preview a commit, push it to a dedicated branch under `preview/` using a unique name for your change.
+Vercel deploys `master` to production. Regular PR pushes skip the full gallery build.
 
-```sh
-git push origin HEAD:refs/heads/preview/my-change
-```
+For a one-off preview, open the project's **Deployments** tab in Vercel. Choose **Deployments actions** (…) → **Create Deployment**, select your PR branch, and confirm **Create Preview Deployment**.
 
-Repeat that push when you want to refresh the preview. If you open a PR from a `preview/` branch, every push to that branch builds automatically.
+For automatic previews, start your branch under `preview/` (for example, `preview/gallery-layout`). Vercel builds new commits pushed to that branch.
