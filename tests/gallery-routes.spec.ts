@@ -34,6 +34,16 @@ const latestRouteSmokeCases = galleryManifest
   }));
 
 const sampleRouteSmokeCases = [
+  { group: "without-design-skill", model: "gemini-helium", iteration: "1" },
+  { group: "without-design-skill", model: "gemini-helium", iteration: "2" },
+  { group: "without-design-skill", model: "gemini-helium", iteration: "3" },
+  { group: "without-design-skill", model: "gemini-helium", iteration: "4" },
+  { group: "without-design-skill", model: "gemini-helium", iteration: "5" },
+  { group: "with-design-skill", model: "gemini-helium", iteration: "1" },
+  { group: "with-design-skill", model: "gemini-helium", iteration: "2" },
+  { group: "with-design-skill", model: "gemini-helium", iteration: "3" },
+  { group: "with-design-skill", model: "gemini-helium", iteration: "4" },
+  { group: "with-design-skill", model: "gemini-helium", iteration: "5" },
   { group: "with-gemini-design-skill", model: "fable-5.2", iteration: "1" },
   { group: "with-gemini-design-skill", model: "fable-5.2", iteration: "2" },
   { group: "with-gemini-design-skill", model: "fable-5.2", iteration: "3" },
@@ -1017,6 +1027,48 @@ test("GPT-6.3 Astra pages draw in their own prefixed fonts, render cleanly and k
       // Logos link to the top of the design, so they don't load a gallery page inside a compare or Lab Guess pane.
       await page.locator('[data-source-html] header a[href="#top"]').first().click();
       await expect(page).toHaveURL(new RegExp(`/preview/${group}/gpt-6\\.3-astra/${iteration}#top$`));
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test("Gemini Helium pages draw in their own prefixed fonts, render cleanly and keep logo links in the pane", async ({ page }) => {
+  // The gallery serves the faces the originals' next/font build served under "Helium Base"/"Helium Design" family
+  // names, so other entries' same-named Google faces can't stand in for them.
+  const headingFonts = {
+    "without-design-skill": ["Helium Base Newsreader", "Helium Base Geist", "Helium Base Inter", "Helium Base Fraunces", "Helium Base IBM Plex Sans"],
+    "with-design-skill": ["Helium Design Bricolage Grotesque", "Helium Design Literata", "Helium Design Archivo", "Helium Design Fraunces", "Helium Design Instrument Serif"],
+  } as const;
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("requestfailed", (request) => {
+    if (request.url().includes("/variants/")) errors.push(`${request.url()} ${request.failure()?.errorText}`);
+  });
+  for (const [group, fonts] of Object.entries(headingFonts)) {
+    for (const [index, font] of fonts.entries()) {
+      const iteration = String(index + 1);
+      await page.goto(`/preview/${group}/gemini-helium/${iteration}`);
+      const heading = page.locator("[data-source-html] h1").first();
+      await expect(heading).toBeVisible();
+      await expect(heading).toHaveCSS("font-family", new RegExp(`^"${font}"`));
+      await expect
+        .poll(() =>
+          page.evaluate(
+            (family) => [...document.fonts].some((face) => face.family.replace(/"/g, "") === family && face.status === "loaded"),
+            font,
+          ),
+        )
+        .toBe(true);
+      const brokenImages = await page.locator("[data-source-html] img").evaluateAll((images) =>
+        (images as HTMLImageElement[]).filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.src),
+      );
+      expect(brokenImages).toEqual([]);
+      // The models' own iteration switchers aren't rendered; the gallery has its own. Both always show a
+      // "Previous iteration: <name>" button.
+      await expect(page.locator('[data-source-html] [aria-label^="Previous iteration:"]')).toHaveCount(0);
+      // Logos link to the top of the design, so they don't load a gallery page inside a compare or Lab Guess pane.
+      await page.locator('[data-source-html] header a[href="#top"]').first().click();
+      await expect(page).toHaveURL(new RegExp(`/preview/${group}/gemini-helium/${iteration}#top$`));
     }
   }
   expect(errors).toEqual([]);

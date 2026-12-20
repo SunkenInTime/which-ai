@@ -160,7 +160,7 @@ test("Sonnet 5.5 no longer has a new badge", () => {
 });
 
 test("all previous models stay unbadged even on their addition dates", () => {
-  for (const entry of galleryManifest.filter(entry => !(["muse-wonder-1.0", "gemini-4-argon", "kimi-k3-1-pro", "deepseek-v4-1-flash", "gpt-6.2-astra", "sol-6-2", "gemini-4-neon", "glm-5.4", "opus-5.5", "fable-5.2", "swe-2.1", "ergo-1.0", "juice-1", "gpt-6.3-astra"] as string[]).includes(entry.model))) {
+  for (const entry of galleryManifest.filter(entry => !(["muse-wonder-1.0", "gemini-4-argon", "kimi-k3-1-pro", "deepseek-v4-1-flash", "gpt-6.2-astra", "sol-6-2", "gemini-4-neon", "glm-5.4", "opus-5.5", "fable-5.2", "swe-2.1", "ergo-1.0", "juice-1", "gpt-6.3-astra", "gemini-helium"] as string[]).includes(entry.model))) {
     const date = getGalleryEntryAddedAt(entry)!;
     expect(getGalleryEntryNewArrival(groupEntries(entry.group), entry, isoDateToUtcMs(date))).toBeNull();
   }
@@ -265,6 +265,26 @@ test("GPT-6.3 Astra leads its two groups on December 11 and its badge expires", 
     expect(getGalleryEntryNewArrival(entries, astra, now)).toBe("2026-12-11");
     expect(sortGalleryEntriesForHome(entries, { now })[0].model).toBe("gpt-6.3-astra");
     expect(getGalleryEntryNewArrival(entries, astra, isoDateToUtcMs("2026-12-25"))).toBeNull();
+  }
+});
+
+test("Gemini Helium leads its two groups on December 19 and its badge expires", () => {
+  for (const group of ["with-design-skill", "without-design-skill"] as const) {
+    const entries = groupEntries(group);
+    const helium = entries.find(entry => entry.model === "gemini-helium")!;
+    const now = isoDateToUtcMs("2026-12-19");
+    expect(getGalleryEntryNewArrival(entries, helium, now)).toBe("2026-12-19");
+    expect(sortGalleryEntriesForHome(entries, { now })[0].model).toBe("gemini-helium");
+    expect(getGalleryEntryNewArrival(entries, helium, isoDateToUtcMs("2027-01-02"))).toBeNull();
+  }
+});
+
+test("Gemini Helium is its own lineage, so no Gemini 4 card is archived", () => {
+  for (const group of ["with-design-skill", "without-design-skill"] as const) {
+    const entries = groupEntries(group);
+    for (const model of ["gemini-helium", "gemini-4-neon", "gemini-4-carbon"]) {
+      expect(isGalleryModelArchivedWithinGroup(entries, entries.find(entry => entry.model === model)!)).toBe(false);
+    }
   }
 });
 

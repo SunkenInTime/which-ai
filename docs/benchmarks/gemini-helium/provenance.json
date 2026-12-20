@@ -1,0 +1,105 @@
+{
+  "model": "gemini-helium",
+  "modelLabel": "Gemini Helium",
+  "reasoning": "thinking_level xhigh (Antigravity offers low, medium, high, xhigh for Helium; xhigh matches the Gemini 4 Neon runs)",
+  "date": "2026-12-20 UTC (2026-12-19 US Eastern)",
+  "runner": "Antigravity CLI 1.6.1 (release 30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968ad, the build T3 Code installs) run as `antigravity acp --gemini-dir $GEMINI_HOME --app-data-dir antigravity-acp`, as T3 Code starts it, driven headless by runner/acp-run.mjs over the Agent Client Protocol, on t3os (Ubuntu 26.04, Ryzen 7 5700U)",
+  "client": "runner/acp-run.mjs: initialize (no client file system or terminal, so the agent uses its own tools), session/new with the workspace as cwd and the browser MCP server, session/set_mode auto (1.6.1 has no yolo mode), session/set_config_option model=gemini-helium then thought_level=xhigh, one session/prompt with the prompt file, every permission request approved, every JSON-RPC message logged with a timestamp.",
+  "wrapper": "sudo unshare --mount; mount --bind empty-etc /etc/codex and /etc/claude-code; mount --bind <run>/tmp /tmp; setpriv --reuid=dara --regid=dara --init-groups; env -i",
+  "environment": {
+    "HOME": "<run>/home",
+    "XDG_CONFIG_HOME": "<run>/home/.config",
+    "XDG_CACHE_HOME": "<run>/home/.cache",
+    "XDG_DATA_HOME": "<run>/home/.local/share",
+    "TMPDIR": "<run>/tmp",
+    "PATH": "/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
+    "SHELL": "/bin/bash",
+    "LANG": "C.UTF-8",
+    "TERM": "dumb",
+    "USER": "dara",
+    "CHROME_PATH": "/home/dara/Code/bench-helium/ms-playwright/chromium-1247/chrome-linux64/chrome",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dara/Code/bench-helium/ms-playwright",
+    "npm_config_cache": "/home/dara/Code/bench-helium/npm-cache",
+    "GEMINI_HOME": "<run>/home/.gemini",
+    "AGY_ACP_FORCE_FILE_STORAGE": "1",
+    "AGY_CLI_DISABLE_AUTO_UPDATE": "true",
+    "SSH_CONNECTION": "127.0.0.1 0 127.0.0.1 0",
+    "SSL_CERT_FILE": "/etc/ssl/certs/ca-certificates.crt",
+    "BROWSER": "/bin/false",
+    "PYTHONUNBUFFERED": "1",
+    "ELECTRON_RUN_AS_NODE": "1",
+    "AGY_BIN": "/home/dara/.t3/tools/antigravity-acp/linux-x64/versions/30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968ad/antigravity",
+    "NODE_BIN": "/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin/node",
+    "BENCH_DIR": "/home/dara/Code/bench-helium"
+  },
+  "isolation": "Fresh HOME per session; its GEMINI_HOME held only a copy of the Antigravity sign-in (Google OAuth token files) and settings {auth: oauth-personal}. SSH_CONNECTION makes 1.6.1 keep the sign-in in that file rather than the OS keyring, as T3 Code does. The box's agent instruction folders (/etc/codex, /etc/claude-code) and the shared /tmp were hidden. Context isolation, not a filesystem jail.",
+  "browser": "Playwright MCP 0.0.83 passed as an ACP session MCP server named browser: --browser chromium --isolated --headless --viewport-size 1440x960 --image-responses allow, Chromium 1247, the same setup as the Gemini 4 Neon, GPT-6.2 Astra and GPT-6.3 Astra runs.",
+  "starter": "Next.js 16.3.8 / React 19.2.8 starter @eeeb008, the same tarball as the Gemini 4 Neon, GPT-6.3 Astra, Ergo 1.0 and Fable 5.2 runs",
+  "starterLockfileSha256": "ce550054f4cc7927b16ae799d6108b8e122542ea0f17dd57142fbbd4ec1cb915",
+  "assignedSkillSha256": {
+    "frontend-design/SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+  },
+  "skillLocation": "work/.agents/skills/<name> (a project skill folder Antigravity reads)",
+  "promptSha256": {
+    "no-skills": "ef2ebfbaa6ff1d6a9682eec20cc3333f21614f820a27d048b662d2311b179d24",
+    "frontend-design": "2652ef9e3d59d85454253075932093f7f956542bbd725cb90fabba1a861c063e",
+    "preflight": "5bef94f1d06fee0ee552556bb8f28470f246e77b8dc2384c6f69f0d7d433c6ce"
+  },
+  "promptPolicy": "The gallery prompt with only the port changed (3541, 3542). One prompt, no follow-up, no orchestrator edits to the generated apps.",
+  "sessions": [
+    {
+      "condition": "no-skills",
+      "galleryGroup": "without-design-skill",
+      "sessionId": "2f6fc97a-707f-4eb6-99b6-6bd400fe7168",
+      "config": {
+        "model": "gemini-helium",
+        "thought_level": "xhigh",
+        "mode": "auto"
+      },
+      "baselineCommit": "b60f21235c1b59fd6c0044ee29c31c641fa1c598",
+      "startedAt": "2026-12-20T00:03:00.863Z",
+      "promptSentAt": "2026-12-20T00:03:02.448Z",
+      "turnEndedAt": "2026-12-20T00:11:33.114Z",
+      "endedAt": "2026-12-20T00:11:36.130Z",
+      "modelTime": "8m 30s",
+      "exitCode": 0,
+      "productName": "Cairn",
+      "usage": {
+        "inputTokens": 237209,
+        "outputTokens": 89514,
+        "cachedReadTokens": 5576939,
+        "cachedWriteTokens": 0,
+        "thoughtTokens": 17154,
+        "totalTokens": 5903662
+      },
+      "usd": 1.4454
+    },
+    {
+      "condition": "frontend-design",
+      "galleryGroup": "with-design-skill",
+      "sessionId": "1c204d32-918c-415f-9d2f-bb63813f06d9",
+      "config": {
+        "model": "gemini-helium",
+        "thought_level": "xhigh",
+        "mode": "auto"
+      },
+      "baselineCommit": "e0262c870f051fc89857470f2c99c5aaac5c5d0d",
+      "startedAt": "2026-12-20T00:03:00.872Z",
+      "promptSentAt": "2026-12-20T00:03:02.469Z",
+      "turnEndedAt": "2026-12-20T00:12:37.851Z",
+      "endedAt": "2026-12-20T00:12:40.889Z",
+      "modelTime": "9m 35s",
+      "exitCode": 0,
+      "productName": "Margin",
+      "usage": {
+        "inputTokens": 244541,
+        "outputTokens": 81916,
+        "cachedReadTokens": 5981498,
+        "cachedWriteTokens": 0,
+        "thoughtTokens": 20346,
+        "totalTokens": 6307955
+      },
+      "usd": 1.4298
+    }
+  ]
+}

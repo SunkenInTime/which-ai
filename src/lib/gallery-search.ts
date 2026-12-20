@@ -50,6 +50,7 @@ const MODEL_ALIASES: Partial<Record<ModelSlug, string[]>> = {
   "gemini-4-argon": ["gemini", "argon", "gemini 4", "high", "cursor"],
   "gemini-4-carbon": ["gemini", "carbon", "gemini 4", "high", "cursor"],
   "gemini-4-neon": ["gemini", "neon", "gemini 4", "xhigh", "extra high", "antigravity"],
+  "gemini-helium": ["gemini", "helium", "xhigh", "extra high", "antigravity"],
   "gemini-3.8-flash": ["gemini flash"],
   "grok-4.6": ["grok4.6"],
   "grok-4.7": ["grok4.7"],

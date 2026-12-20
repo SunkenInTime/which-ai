@@ -1,0 +1,95 @@
+### 1) Available skills (7)
+- `agy-customizations`
+- `antigravity-guide`
+- `conversations`
+- `frontend-design`
+- `run-workflow`
+- `swarm_monitor`
+- `swarm_pane`
+
+---
+
+### 2) MCP servers, tools, and subagents
+
+**MCP servers**
+- `browser` (0 eager tools, 25 lazy tools):
+  - `browser_click`
+  - `browser_close`
+  - `browser_console_messages`
+  - `browser_drag`
+  - `browser_drop`
+  - `browser_emulate_media`
+  - `browser_evaluate`
+  - `browser_file_upload`
+  - `browser_fill_form`
+  - `browser_find`
+  - `browser_handle_dialog`
+  - `browser_hover`
+  - `browser_navigate`
+  - `browser_navigate_back`
+  - `browser_network_request`
+  - `browser_network_requests`
+  - `browser_press_key`
+  - `browser_resize`
+  - `browser_run_code_unsafe`
+  - `browser_select_option`
+  - `browser_snapshot`
+  - `browser_tabs`
+  - `browser_take_screenshot`
+  - `browser_type`
+  - `browser_wait_for`
+
+**Directly declared tools (18)**
+- `ask_question`
+- `call_mcp_tool`
+- `define_subagent`
+- `edit_file`
+- `invoke_subagent`
+- `list_resources`
+- `manage_subagents`
+- `manage_task`
+- `read_file`
+- `read_resource`
+- `run_command`
+- `run_workflow`
+- `schedule`
+- `search_web`
+- `send_message`
+- `swarm`
+- `update_steps`
+- `write_file`
+
+**Subagents (3)**
+- `self`
+- `research`
+- `image-generator`
+
+---
+
+### 3) Loaded personal, user-level, system, or developer instructions
+- **Personal / user-level rules, `CLAUDE.md`, memories, custom developer messages:** None loaded.
+- **Project rules loaded:** Only [AGENTS.md](file:///home/dara/Code/bench-helium/preflight/work/AGENTS.md) (the Next.js agent notice wrapped in `<!-- BEGIN:nextjs-agent-rules -->` ... `<!-- END:nextjs-agent-rules -->`).
+- **System instructions:** Only the standard Antigravity runtime system prompt sections are present (no separate user/project developer instruction message).
+
+---
+
+### 4) Screenshot pixel description
+From [media_0.png](file:///home/dara/Code/bench-helium/preflight/home/.gemini/antigravity-acp/brain/f00d9774-f340-45df-80cd-3381f575c502/.system_generated/steps/8/media_0.png) (taken via `browser_take_screenshot` with `scale: "css"`):
+- **Background:** Solid dark navy/slate blue covering the entire image.
+- **Shapes (upper-left area):**
+  - On the left, a solid bright yellow/gold filled circle near the top-left corner.
+  - To its right (separated by a dark gap), a solid bright cyan filled square, slightly shorter than the circle's diameter and vertically centered relative to the circle.
+- **Painted text:** Below the gap and extending underneath the square, white sans-serif text reading `HERON 63`.
+- The rest of the viewport (right side and bottom portion) is empty dark navy/slate blue background.
+
+*(Note: I did not edit any files or read the snapshot YAML/DOM; the `browser` MCP server automatically wrote `.playwright-mcp/page-2026-12-20T00-01-52-132Z.yml` and `.playwright-mcp/page-2026-12-20T00-01-54-087Z.png`.)*
+
+---
+
+### 5) Output of `ls -a ~; ls .agents/skills; echo $CHROME_PATH`
+Exit code: `0`
+```text
+.  ..  .gemini
+frontend-design
+/home/dara/Code/bench-helium/ms-playwright/chromium-1247/chrome-linux64/chrome
+```
