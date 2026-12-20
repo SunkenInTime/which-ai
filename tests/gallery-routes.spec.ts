@@ -1063,8 +1063,9 @@ test("Gemini Helium pages draw in their own prefixed fonts, render cleanly and k
         (images as HTMLImageElement[]).filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.src),
       );
       expect(brokenImages).toEqual([]);
-      // The models' own iteration switchers aren't rendered; the gallery has its own.
-      await expect(page.locator('[aria-label="Design iteration switcher"]')).toHaveCount(0);
+      // The models' own iteration switchers aren't rendered; the gallery has its own. Both always show a
+      // "Previous iteration: <name>" button.
+      await expect(page.locator('[data-source-html] [aria-label^="Previous iteration:"]')).toHaveCount(0);
       // Logos link to the top of the design, so they don't load a gallery page inside a compare or Lab Guess pane.
       await page.locator('[data-source-html] header a[href="#top"]').first().click();
       await expect(page).toHaveURL(new RegExp(`/preview/${group}/gemini-helium/${iteration}#top$`));
