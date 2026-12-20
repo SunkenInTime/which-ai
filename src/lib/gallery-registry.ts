@@ -25,6 +25,8 @@ import withCarbon from "@/variants/with-design-skill/gemini-4-carbon";
 import withoutCarbon from "@/variants/without-design-skill/gemini-4-carbon";
 import withNeon from "@/variants/with-design-skill/gemini-4-neon";
 import withoutNeon from "@/variants/without-design-skill/gemini-4-neon";
+import withHelium from "@/variants/with-design-skill/gemini-helium";
+import withoutHelium from "@/variants/without-design-skill/gemini-helium";
 import withoutSwe2Flash from "@/variants/without-design-skill/swe-2-flash";
 import withTasteSwe2Flash from "@/variants/with-taste-skill/swe-2-flash";
 import withSwe2Flash from "@/variants/with-design-skill/swe-2-flash";
@@ -178,6 +180,8 @@ const registry: Partial<Record<RegistryKey, VariantModule>> = {
   "with-design-skill:sol-6-2": withSol62,
   "with-taste-skill:sol-6-2": withTasteSol62,
   "without-design-skill:sol-6-2": withoutSol62,
+  "with-design-skill:gemini-helium": withHelium,
+  "without-design-skill:gemini-helium": withoutHelium,
   "with-design-skill:gpt-6.3-astra": withAstra63,
   "without-design-skill:gpt-6.3-astra": withoutAstra63,
   "with-design-skill:gpt-6.2-astra": withAstra62,

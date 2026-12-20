@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-19",
+  "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ ($1.50 input, $7.50 output per million tokens) and https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium (95% discount on cached reads; output includes thinking)",
+  "ratesUsdPerMillion": {
+    "input": 1.5,
+    "cachedInput": 0.075,
+    "output": 7.5
+  },
+  "method": "From the cumulative usage Antigravity 1.6.1 reports when the turn ends (turnUsage). In 1.6.1, inputTokens excludes cache reads and outputTokens includes thinking: for every step, and for the turn, inputTokens + outputTokens + cachedReadTokens = totalTokens, with thoughtTokens inside outputTokens. So uncached input = inputTokens, cached = cachedReadTokens, output = outputTokens. No cache writes were reported, Google lists no long-context surcharge for Helium, and the largest context was about 151K tokens. The three image-generator subagent calls in the With Design Skill session and the images they made aren't priced. Antigravity ran on a subscription, so these are estimates, not charges.",
+  "records": [
+    {
+      "condition": "no-skills",
+      "usage": {
+        "inputTokens": 237209,
+        "outputTokens": 89514,
+        "cachedReadTokens": 5576939,
+        "cachedWriteTokens": 0,
+        "thoughtTokens": 17154,
+        "totalTokens": 5903662
+      },
+      "uncachedInput": 237209,
+      "cachedInput": 5576939,
+      "outputIncludingThinking": 89514,
+      "usd": 1.4454
+    },
+    {
+      "condition": "frontend-design",
+      "usage": {
+        "inputTokens": 244541,
+        "outputTokens": 81916,
+        "cachedReadTokens": 5981498,
+        "cachedWriteTokens": 0,
+        "thoughtTokens": 20346,
+        "totalTokens": 6307955
+      },
+      "uncachedInput": 244541,
+      "cachedInput": 5981498,
+      "outputIncludingThinking": 81916,
+      "usd": 1.4298
+    }
+  ]
+}

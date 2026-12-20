@@ -25,6 +25,7 @@ const MODEL_BRAND_LOGO: Record<ModelSlug, ModelBrandLogoPaths> = {
   "gemini-4-argon": { light: "/google-gemini.webp" },
   "gemini-4-carbon": { light: "/google-gemini.webp" },
   "gemini-4-neon": { light: "/google-gemini.webp" },
+  "gemini-helium": { light: "/google-gemini.webp" },
   "gemini-3.8-flash": { light: "/google-gemini.webp" },
   "glm-5-turbo": { light: "/glm.webp" },
   "glm-5.1": { light: "/glm.webp" },

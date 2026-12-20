@@ -1,0 +1,33 @@
+Rebuilding after visual polish fixes; next I will restart the server on port 3541 and re-verify the updated iterations in the browser.
+
+I designed and built five distinct landing page iterations for **Cairn**, a local-first second-brain note-taking application, and started the production server on **http://localhost:3541** (with `/` redirecting to `/1`).
+
+### Iterations
+
+- **`/1` — Archival Paper** ([page.tsx](file:///home/dara/Code/bench-helium/no-skills/work/app/1/page.tsx), [Iteration1.tsx](file:///home/dara/Code/bench-helium/no-skills/work/components/iterations/Iteration1.tsx))
+  - Warm cotton paper (`#F6F2EA`), terracotta accent (`#B84A32`), `Newsreader` + `Inter` + `JetBrains Mono`.
+  - Features an interactive slip-box desk with linked index cards, toggleable marginalia, and an interactive excerpt where clicking underlined phrases lifts their linked Zettel card.
+- **`/2` — Nocturnal Graph** ([page.tsx](file:///home/dara/Code/bench-helium/no-skills/work/app/2/page.tsx), [Iteration2.tsx](file:///home/dara/Code/bench-helium/no-skills/work/components/iterations/Iteration2.tsx))
+  - Obsidian dark mode (`#0B0C0E`), amber starlight accent (`#E2A857`), `Geist` + `JetBrains Mono`.
+  - Features an interactive constellation knowledge graph SVG with hover/click node inspection, a live **`⌘K` / `Ctrl+K` command palette** modal that filters and jumps to nodes, a keyboard-first bento grid, and a local Markdown file tree preview.
+- **`/3` — Swiss Signal** ([page.tsx](file:///home/dara/Code/bench-helium/no-skills/work/app/3/page.tsx), [Iteration3.tsx](file:///home/dara/Code/bench-helium/no-skills/work/components/iterations/Iteration3.tsx))
+  - High-contrast gallery white (`#FAFAF8`), carbon black (`#111111`), and Swiss vermilion-orange (`#E8431A`), with `Bebas Neue` + `Inter` + `JetBrains Mono`.
+  - Features an exposed 12-column poster grid, interactive `19.12` daily index card stage tabs, marquee signal strip, `RAW CAPTURE` / `SYNTHESIZED NOTE` segmented toggle, black technical spec sheet, and block pricing.
+- **`/4` — Botanical Studio** ([page.tsx](file:///home/dara/Code/bench-helium/no-skills/work/app/4/page.tsx), [Iteration4.tsx](file:///home/dara/Code/bench-helium/no-skills/work/components/iterations/Iteration4.tsx))
+  - Airy alabaster-sage (`#F7F9F5`) with deep moss (`#2E593F`), `Fraunces` + `DM Sans` + `JetBrains Mono`.
+  - Features a **draggable spatial canvas** with live curved SVG connector threads (plus category filter pills and reset button on desktop; responsive card grid below `xl`), a three-stage growth section, a weekly reflection prompt switcher, and a monthly/yearly pricing toggle.
+- **`/5` — Terminal Monograph** ([page.tsx](file:///home/dara/Code/bench-helium/no-skills/work/app/5/page.tsx), [Iteration5.tsx](file:///home/dara/Code/bench-helium/no-skills/work/components/iterations/Iteration5.tsx))
+  - Blueprint drafting paper (`#F4F5F2`) with millimeter grid lines and cobalt blue (`#1B4FD6`), `IBM Plex Mono` + `IBM Plex Sans`.
+  - Features a **live editable Markdown split-pane scratchpad** with snippet buttons, inline `[[wikilink]]`/`#tag` highlighting, interactive checkboxes, real-time word/link/tag/task counters, architecture schematics (`01–04`), and an interactive query explorer.
+
+### Iteration Switcher
+
+- Added [IterationSwitcher.tsx](file:///home/dara/Code/bench-helium/no-skills/work/components/IterationSwitcher.tsx) and [meta.ts](file:///home/dara/Code/bench-helium/no-skills/work/components/iterations/meta.ts), mounted globally in [layout.tsx](file:///home/dara/Code/bench-helium/no-skills/work/app/layout.tsx) (alongside Google Fonts loaded via `next/font/google`, styles in [globals.css](file:///home/dara/Code/bench-helium/no-skills/work/app/globals.css), and the `/` redirect in [page.tsx](file:///home/dara/Code/bench-helium/no-skills/work/app/page.tsx)).
+- Provides a compact floating bottom-right control showing the active iteration (`1/5`–`5/5`), previous/next steppers, a popover menu with swatches to jump directly between `/1`–`/5`, and keyboard shortcuts (`1`–`5`, `[`, `]`, ignored while typing in inputs).
+
+### Verification
+
+- `npx tsc --noEmit`, `npm run lint`, and `npm run build` all exited with code 0; all routes (`/`, `/1`–`/5`) prerendered statically.
+- Verified in a headless browser on `http://localhost:3541` at `1440×900` (hero, interactive widgets, switcher popover, and full-page screenshots) and `390×844` (zero horizontal overflow across all five routes) with **0 console errors and 0 warnings**.
+- Visual inspection caught and fixed: headline orphan wrapping and inline `<button>` wrapping in `/1`, SVG label halo legibility and literal backticks in `/2`, spatial canvas card spacing/height and responsive breakpoint in `/4`, and Markdown pane height/status bar truncation in `/5`.
+- Note: The server is running as a background daemon (`npm run start -- -p 3541`), and temporary `.playwright-mcp` screenshots were cleaned up.

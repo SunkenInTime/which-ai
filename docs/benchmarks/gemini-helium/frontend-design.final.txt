@@ -1,0 +1,23 @@
+I designed and built five distinct landing page iterations for **Margin** (a plain-text second-brain note-taking app), served locally on **`http://localhost:3542`** (`/` redirects to `/1`).
+
+### Iterations
+
+| Route | Direction | Palette & Typography | Signature Interaction |
+| --- | --- | --- | --- |
+| **`/1`** | **Drafting Desk** ([DraftingDesk.tsx](file:///home/dara/Code/bench-helium/frontend-design/work/components/iterations/DraftingDesk.tsx)) | Cool drafting paper `#F3F5F2`, cobalt `#1B3B8C`, highlighter `#F4D35E` · `Bricolage Grotesque` + `IBM Plex Serif` | Interactive connected index-card desk with visible link threads, editable scratch card, and live search highlighting |
+| **`/2`** | **Midnight Room** ([MidnightRoom.tsx](file:///home/dara/Code/bench-helium/frontend-design/work/components/iterations/MidnightRoom.tsx)) | Deep Prussian `#0D1C2B`, parchment `#EDE7D9`, brass `#D8A85C` · `Literata` + `IBM Plex Sans` | Full-bleed dusk desk photography ([midnight-desk.jpg](file:///home/dara/Code/bench-helium/frontend-design/work/public/images/midnight-desk.jpg)) and interactive gutter margin notes triggered by underlined prose |
+| **`/3`** | **Transit Map** ([TransitMap.tsx](file:///home/dara/Code/bench-helium/frontend-design/work/components/iterations/TransitMap.tsx)) | Gallery white `#FFFFFF`, International Blue `#0038FF`, black `#000000`, signal orange `#FF5A1F` · `Archivo` | Full-bleed interactive SVG transit diagram of intersecting note routes with route filtering and a live station inspector |
+| **`/4`** | **Pinboard Studio** ([PinboardStudio.tsx](file:///home/dara/Code/bench-helium/frontend-design/work/components/iterations/PinboardStudio.tsx)) | Cotton white `#FFFDF7`, riso emerald `#118A56`, rose `#D92B7A`, yellow `#F9C80E`, cobalt `#2347E8` · `Fraunces` + `Plus Jakarta Sans` | Custom risograph collage ([riso-collage.jpg](file:///home/dara/Code/bench-helium/frontend-design/work/public/images/riso-collage.jpg)), live quick-capture pin composer, and one-click **Sort my pile** grouping |
+| **`/5`** | **Field Journal** ([FieldJournal.tsx](file:///home/dara/Code/bench-helium/frontend-design/work/components/iterations/FieldJournal.tsx)) | Sage linen `#EBF0E8`, pine `#163024`, pressed indigo `#3B5373` · `Instrument Serif` + `Instrument Sans` | Sunlit botanical journal hero ([field-journal.jpg](file:///home/dara/Code/bench-helium/frontend-design/work/public/images/field-journal.jpg)) and a **Seedling → Sprout → Evergreen** note growth switcher |
+
+### Floating Iteration Switcher
+- [IterationSwitcher.tsx](file:///home/dara/Code/bench-helium/frontend-design/work/components/IterationSwitcher.tsx) adds a compact fixed control in the bottom-right corner on every page.
+- Use **Previous / Next** arrows directly in the pill, click the center label to open the color-swatched menu, or press keys **`1`–`5`** (and **`[` / `]`**) when not typing inside a form field.
+
+### Verification & Polish
+- Verified **`npm run lint`** (0 errors, 0 warnings) and **`npm run build`** cleanly with Next.js 16.3.8 Turbopack and all 5 routes prerendered as static pages.
+- Visited every iteration in a headless browser at `1440×900` (viewport + full-page) and `390×844` mobile, inspecting and fixing:
+  - `/1`: Re-spaced the card desk into a clean 2×2 linked constellation with a full excerpt sheet so cobalt connector threads remain legible, defaulted search to show all 5 sample notes, fixed the connected-card count badge (`2 linked cards`), and added concise mobile card labels.
+  - `/2`: Expanded the hero to `min-h-screen` so the next section no longer peeks at the bottom edge of `1440×900`.
+  - `/3`: Separated the `Quiet Cities` / `Daylight Rooms` SVG labels from route intersections and the selection ring, deepened the `Book notes` and `Materials` line hues, and tightened hero padding so all three station rows sit above the fold.
+  - `/4`: Tuned `brightness`/`contrast` with `mix-blend-multiply` so the risograph collage melts cleanly into the cotton-white page, widened tilted card spacing, and tested both the switcher menu and **Sort my pile** transition.

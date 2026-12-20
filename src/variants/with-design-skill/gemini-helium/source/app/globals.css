@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Gallery adaptation: the source's html and body rules move onto the data-source-html and data-source-body divs.
+   The scoper would otherwise put them on the gallery's outer wrapper. */
+@layer base {
+  [data-source-html] {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-source-html] {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  [data-source-body] {
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Gallery adaptation: next/font set these variables on each page's layout div; they sit on the data-source-html
+   div instead, pointing at fonts.css's "Helium Design" faces. The page font outside those divs is Tailwind's
+   default sans, as on the source's <html>. */
+[data-source-html] {
+  --font-bricolage: "Helium Design Bricolage Grotesque", "Helium Design Bricolage Grotesque Fallback";
+  --font-plex-serif: "Helium Design IBM Plex Serif", "Helium Design IBM Plex Serif Fallback";
+  --font-literata: "Helium Design Literata", "Helium Design Literata Fallback";
+  --font-plex-sans: "Helium Design IBM Plex Sans", "Helium Design IBM Plex Sans Fallback";
+  --font-archivo: "Helium Design Archivo", "Helium Design Archivo Fallback";
+  --font-fraunces: "Helium Design Fraunces", "Helium Design Fraunces Fallback";
+  --font-jakarta: "Helium Design Plus Jakarta Sans", "Helium Design Plus Jakarta Sans Fallback";
+  --font-instrument-serif: "Helium Design Instrument Serif", "Helium Design Instrument Serif Fallback";
+  --font-instrument-sans: "Helium Design Instrument Sans", "Helium Design Instrument Sans Fallback";
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
