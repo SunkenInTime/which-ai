@@ -160,7 +160,7 @@ test("Sonnet 5.5 no longer has a new badge", () => {
 });
 
 test("all previous models stay unbadged even on their addition dates", () => {
-  for (const entry of galleryManifest.filter(entry => !(["muse-wonder-1.0", "gemini-4-argon", "kimi-k3-1-pro", "deepseek-v4-1-flash", "gpt-6.2-astra", "sol-6-2", "gemini-4-neon", "glm-5.4", "opus-5.5", "fable-5.2", "swe-2.1", "ergo-1.0", "juice-1", "gpt-6.3-astra", "gemini-helium", "opus-5.6"] as string[]).includes(entry.model))) {
+  for (const entry of galleryManifest.filter(entry => !(["muse-wonder-1.0", "gemini-4-argon", "kimi-k3-1-pro", "deepseek-v4-1-flash", "gpt-6.2-astra", "sol-6-2", "gemini-4-neon", "glm-5.4", "opus-5.5", "fable-5.2", "swe-2.1", "ergo-1.0", "juice-1", "gpt-6.3-astra", "gemini-helium", "opus-5.6", "sonnet-5.6"] as string[]).includes(entry.model))) {
     const date = getGalleryEntryAddedAt(entry)!;
     expect(getGalleryEntryNewArrival(groupEntries(entry.group), entry, isoDateToUtcMs(date))).toBeNull();
   }
@@ -288,8 +288,8 @@ test("Gemini Helium is its own lineage, so no Gemini 4 card is archived", () => 
   }
 });
 
-test("Opus 5.6 leads its two groups on December 21 and its badge expires", () => {
-  for (const group of ["with-design-skill", "without-design-skill"] as const) {
+test("Opus 5.6 leads its three groups on December 21 and its badge expires", () => {
+  for (const group of ["with-design-skill", "with-taste-skill", "without-design-skill"] as const) {
     const entries = groupEntries(group);
     const opus = entries.find(entry => entry.model === "opus-5.6")!;
     const now = isoDateToUtcMs("2026-12-21");
@@ -299,14 +299,26 @@ test("Opus 5.6 leads its two groups on December 21 and its badge expires", () =>
   }
 });
 
+test("Sonnet 5.6 comes right after Opus 5.6 on December 21, is new, and archives Sonnet 5.5", () => {
+  const now = isoDateToUtcMs("2026-12-21");
+  for (const group of ["with-design-skill", "with-taste-skill", "without-design-skill"] as const) {
+    const entries = groupEntries(group);
+    const sonnet = entries.find(entry => entry.model === "sonnet-5.6")!;
+    expect(getGalleryEntryNewArrival(entries, sonnet, now)).toBe("2026-12-21");
+    expect(sortGalleryEntriesForHome(entries, { now }).slice(0, 2).map(entry => entry.model)).toEqual(["opus-5.6", "sonnet-5.6"]);
+    expect(isGalleryModelArchivedWithinGroup(entries, sonnet)).toBe(false);
+    expect(isGalleryModelArchivedWithinGroup(entries, entries.find(entry => entry.model === "sonnet-5.5")!)).toBe(true);
+  }
+});
+
 test("Opus 5.6 archives Opus 5.5 only in the sections where 5.6 has a card", () => {
-  for (const group of ["with-design-skill", "without-design-skill"] as const) {
+  for (const group of ["with-design-skill", "with-taste-skill", "without-design-skill"] as const) {
     const entries = groupEntries(group);
     expect(isGalleryModelArchivedWithinGroup(entries, entries.find(entry => entry.model === "opus-5.5")!)).toBe(true);
     expect(isGalleryModelArchivedWithinGroup(entries, entries.find(entry => entry.model === "opus-5.6")!)).toBe(false);
   }
-  // With Taste Skill, With Gemini Design Skill and With Juice have no Opus 5.6 card yet, so 5.5 stays visible.
-  for (const group of ["with-taste-skill", "with-gemini-design-skill", "with-juice"] as const) {
+  // With Gemini Design Skill and With Juice have no Opus 5.6 card yet, so 5.5 stays visible.
+  for (const group of ["with-gemini-design-skill", "with-juice"] as const) {
     const entries = groupEntries(group);
     expect(entries.some(entry => entry.model === "opus-5.6")).toBe(false);
     expect(isGalleryModelArchivedWithinGroup(entries, entries.find(entry => entry.model === "opus-5.5")!)).toBe(false);

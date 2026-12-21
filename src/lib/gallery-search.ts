@@ -44,6 +44,7 @@ const MODEL_ALIASES: Partial<Record<ModelSlug, string[]>> = {
   "opus-5.5": ["claude opus 5.5", "opus5.5"],
   "opus-5.6": ["claude opus 5.6", "opus5.6", "xhigh", "extra high", "claude code"],
   "sonnet-5.5": ["claude sonnet 5.5", "sonnet5.5", "sonnet 5.5 xhigh"],
+  "sonnet-5.6": ["claude sonnet 5.6", "sonnet5.6", "xhigh", "extra high", "claude code"],
   sol: ["gpt 5.6", "gpt5.6", "codename"],
   luna: ["gpt 5.6", "gpt5.6", "codename"],
   terra: ["gpt 5.6", "gpt5.6", "codename"],

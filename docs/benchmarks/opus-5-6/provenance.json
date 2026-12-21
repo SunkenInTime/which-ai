@@ -50,9 +50,10 @@
   "promptSha256": {
     "no-skills": "c1d55a0155a3ee8fd48b7eca9235225308f305a4d88fec7d2ef5d987096ddbf3",
     "frontend-design": "abb4bf7861d23f864cee62c750ae2d287e823629e9b2160a68335f5a484740d9",
+    "design-taste": "557d6a0e4d73efa5b935093ce1bd0ca701623d2ec29464c2647d2f9c161043b0",
     "preflight": "b2af1929cd0e8a1af548bb72fdf5508d150e4beebb98a406107e0b10f5a6cd54"
   },
-  "promptPolicy": "The gallery prompt with only the port changed (3551, 3552). One prompt, no follow-up, no edits to the generated apps by anyone else.",
+  "promptPolicy": "The gallery prompt with only the port changed (3551, 3552, 3553). One prompt, no follow-up, no edits to the generated apps by anyone else.",
   "sessions": [
     {
       "condition": "no-skills",
@@ -83,6 +84,27 @@
       "permissionDenials": 0,
       "productName": "Mull",
       "usd": 5.0778
+    },
+    {
+      "condition": "design-taste",
+      "galleryGroup": "with-taste-skill",
+      "sessionId": "518a24c2-6ef8-43a2-b684-10ff7079bdf5",
+      "baselineCommit": "523d531195e3fb32c033653fceca72200b8340fe",
+      "startedAt": "2026-12-21T21:20:32.788Z",
+      "endedAt": "2026-12-21T21:50:50.373Z",
+      "durationMs": 1815745,
+      "modelTime": "30m 15s",
+      "turns": 148,
+      "exitCode": 0,
+      "permissionDenials": 0,
+      "productName": "Mull",
+      "usd": 7.4358
     }
-  ]
+  ],
+  "tasteSkill": {
+    "name": "design-taste-frontend",
+    "version": "2.6.0 plus the 18 commits after it on main",
+    "source": "github.com/Leonxlnx/taste-skill@bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb, skills/taste-skill (what `npx skills add` installed on 2026-12-21)",
+    "SKILL.md sha256": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78"
+  }
 }

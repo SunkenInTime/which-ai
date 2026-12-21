@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup.sh <no-skills|frontend-design|preflight>
+# setup.sh <no-skills|frontend-design|design-taste|preflight>
 # Creates $B/<slug>/{work,home,tmp}: starter eeeb008 + npm ci, the condition's skill (if any) in
 # work/.claude/skills, a baseline commit, and an isolated HOME whose Claude settings only turn off account sync
 # and name the key helper, plus an MCP config with the browser.

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100svh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button, summary, label[for], a {
+  touch-action: manipulation;
+}
+button, summary {
+  cursor: pointer;
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+::selection {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Gallery adaptation: what next/font set on each page, with the renamed families from fonts.css. */
+[data-source-html] {
+  --f1: "Opus Taste Schibsted Grotesk", "Opus Taste Schibsted Grotesk Fallback";
+  --f1-mono: "Opus Taste Red Hat Mono", "Opus Taste Red Hat Mono Fallback";
+  --f2: "Opus Taste Familjen Grotesk", "Opus Taste Familjen Grotesk Fallback";
+  --f3: "Opus Taste Special Gothic";
+  --f3-head: "Opus Taste Special Gothic Condensed One";
+  --f4: "Opus Taste Zalando Sans";
+  --f5: "Opus Taste Red Hat Display", "Opus Taste Red Hat Display Fallback";
+  --f5-mono: "Opus Taste Red Hat Mono", "Opus Taste Red Hat Mono Fallback";
+}

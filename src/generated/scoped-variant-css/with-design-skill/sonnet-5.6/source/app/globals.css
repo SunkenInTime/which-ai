@@ -1,0 +1,36 @@
+@media (prefers-reduced-motion: no-preference) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="sonnet-5.6"]) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="sonnet-5.6"]) *,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="sonnet-5.6"]) 
+  *::before,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="sonnet-5.6"]) 
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tailwind's reset removes the pointer cursor from buttons. */
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="sonnet-5.6"]) button:not(:disabled),:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="sonnet-5.6"]) 
+[role="button"],:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="sonnet-5.6"]) 
+select,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="sonnet-5.6"]) 
+summary {
+  cursor: pointer;
+}
+
+/* Gallery adaptation: what next/font set on each page, with the renamed families from fonts.css. */
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="sonnet-5.6"]) [data-source-html] {
+  --font-overpass: "Sonnet Design Overpass", "Sonnet Design Overpass Fallback";
+  --font-literata: "Sonnet Design Literata", "Sonnet Design Literata Fallback";
+  --font-bricolage: "Sonnet Design Bricolage Grotesque", "Sonnet Design Bricolage Grotesque Fallback";
+  --font-shantell: "Sonnet Design Shantell Sans", "Sonnet Design Shantell Sans Fallback";
+  --font-anybody: "Sonnet Design Anybody", "Sonnet Design Anybody Fallback";
+  --font-rethink: "Sonnet Design Rethink Sans", "Sonnet Design Rethink Sans Fallback";
+  --font-sofia: "Sonnet Design Sofia Sans", "Sonnet Design Sofia Sans Fallback";
+  --font-sofia-condensed: "Sonnet Design Sofia Sans Extra Condensed", "Sonnet Design Sofia Sans Extra Condensed Fallback";
+}

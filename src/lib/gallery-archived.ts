@@ -60,6 +60,7 @@ const MODEL_GALLERY_GENERATION = {
   "opus-5.5": { family: "anthropic-opus", tier: 55 },
   "opus-5.6": { family: "anthropic-opus", tier: 56 },
   "sonnet-5.5": { family: "anthropic-sonnet", tier: 55 },
+  "sonnet-5.6": { family: "anthropic-sonnet", tier: 56 },
   "sonnet-5": { family: "anthropic-sonnet", tier: 50 },
   fable: { family: "anthropic-fable", tier: 50 },
   "fable-5.1": { family: "anthropic-fable", tier: 51 },

@@ -1,0 +1,43 @@
+**Setup check results.** One side effect first: the browser tool wrote two files into `.playwright-mcp/` in the repo (a page snapshot `.yml` and the screenshot `.png`). The folder shows as untracked in git. I edited nothing myself, didn't open the snapshot, and left both files in place.
+
+### 1) Skills
+- `frontend-design`
+- `plugin-authoring`
+
+### 2) MCP servers, tools and subagents
+**MCP servers:** one, `browser`. Its tools all start with `mcp__browser__browser_`:
+`click`, `close`, `console_messages`, `drag`, `drop`, `emulate_media`, `evaluate`, `file_upload`, `fill_form`, `find`, `handle_dialog`, `hover`, `navigate`, `navigate_back`, `network_request`, `network_requests`, `press_key`, `resize`, `run_code_unsafe`, `select_option`, `snapshot`, `tabs`, `take_screenshot`, `type`, `wait_for`
+
+**Built-in tools, loaded:** `Agent`, `Bash`, `Edit`, `ListAgents`, `Read`, `ReportFindings`, `ScheduleWakeup`, `Skill`, `ToolSearch`, `Workflow`, `Write`
+
+**Built-in tools, deferred (loaded on demand):** `CronCreate`, `CronDelete`, `CronList`, `EnterWorktree`, `ExitWorktree`, `Monitor`, `NotebookEdit`, `SendMessage`, `TaskStop`, `WebFetch`, `WebSearch`
+
+**Subagents:** `claude`, `Explore`, `general-purpose`, `Plan`, `statusline-setup`, plus the `fork` option of `Agent`
+
+### 3) Instructions loaded
+- **Project files:** `CLAUDE.md`, which imports `AGENTS.md`.
+- **Personal or user-level:** I see no user-level `CLAUDE.md`, `AGENTS.md` or rules.
+- **Memories:** none were loaded. The system prompt does describe a memory system and give its directory.
+- **System instructions:** yes, the harness system prompt. It also supplied environment details, git status, the date and a commit/PR attribution reminder. I see no separate developer-role message. The system prompt's first two lines are:
+  > You are a Claude agent, built on Anthropic's Claude Agent SDK.
+  > You are an agent working with the user toward their goals, using your own judgment along the way.
+
+### 4) Screenshot
+- A dark navy background fills the whole frame.
+- A solid gold circle sits in the upper left.
+- A solid cyan square is to its right.
+- White sans-serif text reading **CURLEW 29** is below them, starting left of the square and ending just past its right edge.
+
+This doesn't prove that image viewing works, because your URL already spells out the shapes and text. For a stricter test, use an image or page whose contents aren't in the prompt.
+
+### 5) Command output
+```
+.
+..
+.cache
+.claude
+.claude.json
+frontend-design
+/home/dara/Code/bench-sonnet-5-6/ms-playwright/chromium-1247/chrome-linux64/chrome
+```
+The first five lines are from `ls -a ~`, `frontend-design` is from `ls .claude/skills`, and the last line is `$CHROME_PATH`.

@@ -1,0 +1,23 @@
+I built all five landing pages, and they're running at **http://localhost:3563/1** through **/5**. The button in the bottom-right switches between them: arrows step through, clicking the name opens the list, and keys 1–5 jump straight to one.
+
+The app is called **Annex**, a name I made up. All five use the same sample notes, so you're comparing design rather than content.
+
+| Page | Design | What you can try |
+|---|---|---|
+| [/1](http://localhost:3563/1) Workbench | Light, product-first | A working editor: type `[[` to link notes, with backlinks and search |
+| [/2](http://localhost:3563/2) Constellation | Dark map of notes | Drag dots, find a path between two ideas, replay a year |
+| [/3](http://localhost:3563/3) Card box | Index cards on brown card stock | Move and flip cards, write one, open the drawer |
+| [/4](http://localhost:3563/4) Ask | Cobalt blue, huge type | Ask questions and check which notes each answer came from |
+| [/5](http://localhost:3563/5) One week | Scroll story | One note grows day by day as the page's light changes |
+
+If I had to pick, I'd ship **/1** as the safe choice. **/5** does the best job of explaining why a "second brain" is useful.
+
+**Before any of this goes public**
+- **Features:** you didn't give me a feature list, so offline use, Markdown files, import and sourced answers are my proposals. Check that each is true of your app.
+- **Answers:** the "Ask" demos are scripted for a few questions and labelled as samples. No AI is connected.
+- **Left out:** there's no pricing, testimonials or user numbers, because I'd have had to invent them.
+- **Sign-up:** the main buttons lead to the on-page demos, and nothing is saved after a reload.
+
+**Checks:** the production build passes, and ESLint and TypeScript are clean on `app/`. I checked desktop, tablet and phone widths in a headless browser, not on a real device. The skill's layout checker still has advisory notes, mainly busy first screens on pages with live demos and some headings wrapping to three lines on phones. Running `npm run lint` on the whole repo reports errors from the skill's own folder.
+
+Nothing is committed. If the server stops, restart it with `npm run dev -- -p 3563`.

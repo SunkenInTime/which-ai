@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  [id] {
+    scroll-margin-top: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  [data-reveal] {
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-reveal="waiting"] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Gallery adaptation: what next/font set on each page, with the renamed families from fonts.css. */
+[data-source-html] {
+  --hand: "Sonnet Taste Shantell Sans", "Sonnet Taste Shantell Sans Fallback";
+  --display: "Sonnet Taste Anybody", "Sonnet Taste Anybody Fallback";
+}
+.font-sonnet-taste-1 {
+  font-family: "Sonnet Taste Instrument Sans", "Sonnet Taste Instrument Sans Fallback";
+  font-style: normal;
+}
+.font-sonnet-taste-2 {
+  font-family: "Sonnet Taste Familjen Grotesk", "Sonnet Taste Familjen Grotesk Fallback";
+  font-style: normal;
+}
+.font-sonnet-taste-3 {
+  font-family: "Sonnet Taste Karla", "Sonnet Taste Karla Fallback";
+  font-style: normal;
+}
+.font-sonnet-taste-4 {
+  font-family: "Sonnet Taste Figtree", "Sonnet Taste Figtree Fallback";
+  font-style: normal;
+}
+.font-sonnet-taste-5 {
+  font-family: "Sonnet Taste Bricolage Grotesque", "Sonnet Taste Bricolage Grotesque Fallback";
+  font-style: normal;
+}

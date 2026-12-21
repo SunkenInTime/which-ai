@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tailwind's reset removes the pointer cursor from buttons. */
+button:not(:disabled),
+[role="button"],
+select,
+summary {
+  cursor: pointer;
+}
+
+/* Gallery adaptation: what next/font set on each page, with the renamed families from fonts.css. */
+[data-source-html] {
+  --font-overpass: "Sonnet Design Overpass", "Sonnet Design Overpass Fallback";
+  --font-literata: "Sonnet Design Literata", "Sonnet Design Literata Fallback";
+  --font-bricolage: "Sonnet Design Bricolage Grotesque", "Sonnet Design Bricolage Grotesque Fallback";
+  --font-shantell: "Sonnet Design Shantell Sans", "Sonnet Design Shantell Sans Fallback";
+  --font-anybody: "Sonnet Design Anybody", "Sonnet Design Anybody Fallback";
+  --font-rethink: "Sonnet Design Rethink Sans", "Sonnet Design Rethink Sans Fallback";
+  --font-sofia: "Sonnet Design Sofia Sans", "Sonnet Design Sofia Sans Fallback";
+  --font-sofia-condensed: "Sonnet Design Sofia Sans Extra Condensed", "Sonnet Design Sofia Sans Extra Condensed Fallback";
+}

@@ -1,0 +1,25 @@
+All five landing pages are built and running at **http://localhost:3553**; the root address opens `/1`. The switcher is a small 1–5 pill in the bottom-right corner of every page, and the number keys 1–5 work too.
+
+The product needed a name, so I used **Mull** as a placeholder. Each page is built on its own idea:
+
+| Page | Idea | Look |
+|---|---|---|
+| **/1** | The landing page is the app. Type in the opening and related notes link up as you write. | Highlighter yellow, black, white |
+| **/2** | One sentence explains the product, and you press its underlined phrases to unfold more. | Ballpoint blue on white |
+| **/3** | A spilled pile of paper slips sorts itself as you scroll, by subject, person or month. | Bottle green with index-card colours |
+| **/4** | Time is distance: you scroll back through eight months of notes fading into fog. | Fog grey with amber |
+| **/5** | A 3D brain drawn entirely from the text of the notes. Type a thought and it runs through the folds. | Brain pink and oxblood |
+
+The demos run on one shared set of 23 sample notes. Links and searches are worked out live in the browser, while the example questions have answers I wrote. Each page has at least eight sections and ends with a "first note" box that saves in the browser and downloads as a file.
+
+I checked the pages at phone, tablet and desktop sizes. The interaction tests, type check, lint and production build all pass.
+
+**Before you publish any of these:**
+- **Product promises are my proposals.** Calendar reminders, voice and photo capture, importing old notes, Markdown files and removing wrong links all need your confirmation.
+- **There is no sign-up.** "Start writing" leads to the note box, so that's where a real sign-up would go.
+- **No prices, testimonials or user numbers.** I left them out rather than invent them.
+- **One outside fact.** The memory-loss figures on `/4` are Ebbinghaus's 1885 results. I wrote them from memory, so check them against a source.
+
+`npm run dev` now uses port 3553. Nothing is committed yet.
+
+If you tell me which one or two feel closest, I can develop those further or combine parts, such as the brain from `/5` with the live editor from `/1`.

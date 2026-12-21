@@ -1,0 +1,110 @@
+{
+  "model": "claude-sonnet-5-6",
+  "modelLabel": "Sonnet 5.6",
+  "reasoning": "--effort xhigh (as in the Fable 5.2 frontend runs)",
+  "date": "2026-12-21 UTC",
+  "runner": "Claude Code 2.1.354, headless, on t3os (Ubuntu 26.04, Ryzen 7 5700U)",
+  "argv": [
+    "-p",
+    "--model",
+    "claude-sonnet-5-6",
+    "--effort",
+    "xhigh",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "<run>/mcp.json",
+    "--dangerously-skip-permissions",
+    "--output-format",
+    "stream-json",
+    "--verbose"
+  ],
+  "wrapper": "sudo unshare --mount; mount --bind empty-etc over /etc/codex and /etc/claude-code; read-only empty folder over /home/dara/.claude, .agents and .gemini; mount --bind <run>/tmp /tmp; setpriv --reuid=dara --regid=dara --init-groups; env -i",
+  "environment": {
+    "HOME": "<run>/home",
+    "TMPDIR": "<run>/tmp",
+    "PATH": "/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
+    "SHELL": "/bin/bash",
+    "LANG": "C.UTF-8",
+    "TERM": "dumb",
+    "USER": "dara",
+    "CHROME_PATH": "/home/dara/Code/bench-sonnet-5-6/ms-playwright/chromium-1247/chrome-linux64/chrome",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dara/Code/bench-sonnet-5-6/ms-playwright",
+    "npm_config_cache": "/home/dara/Code/bench-sonnet-5-6/npm-cache",
+    "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+    "CLAUDE_CODE_SYNC_SKILLS": "0",
+    "CLAUDE_CODE_SYNC_PLUGINS": "0",
+    "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8317"
+  },
+  "signIn": "Dara's CLIProxyAPI hub on the same box (Anthropic Messages API, backed by Claude subscriptions), as in the Fable 5.2 gemini-design-skill run, because the box's own Claude login had ended. The key came from an apiKeyHelper in the run's settings.json.",
+  "isolation": "Fresh HOME per session; settings only turned off claude.ai skill and plugin sync and named the key helper. The box's and Dara's agent instruction folders and the shared /tmp were hidden. Context isolation, not a filesystem jail; both sessions shared the machine's network ports.",
+  "browser": "Playwright MCP 0.0.83: --browser chromium --isolated --headless --viewport-size 1440x960 --image-responses allow, Chromium 1247, the only MCP server.",
+  "starter": "Next.js 16.3.8 / React 19.2.8 starter @eeeb008, the same tarball as the Opus 5.6 runs",
+  "starterLockfileSha256": "ce550054f4cc7927b16ae799d6108b8e122542ea0f17dd57142fbbd4ec1cb915",
+  "assignedSkillSha256": {
+    "frontend-design/SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+  },
+  "skillLocation": "work/.claude/skills/<name>",
+  "promptSha256": {
+    "no-skills": "91e5b7f4cd76ae419480b0114a7fce89c483dae50cdb58f145085b18b7d9d6e1",
+    "frontend-design": "51f7ca6cc2f4f12ae771aec7d4c5f0c98344380562c475f6b60807a6f861b615",
+    "design-taste": "f5456e6bb1709711e0e1122cd87159da694f590e96d70d7d9971f0977a0fdb2a",
+    "preflight": "7dc8719cb019f137e4033fe5b4dd2dc4113748e65ada6c6a68e5bad09a4c07fd"
+  },
+  "promptPolicy": "The gallery prompt with only the port changed (3561, 3562, 3563). One prompt, no follow-up, no edits to the generated apps by anyone else.",
+  "sessions": [
+    {
+      "condition": "no-skills",
+      "galleryGroup": "without-design-skill",
+      "sessionId": "0e3090f2-4a43-41d7-aeb1-2d076ab7aad3",
+      "baselineCommit": "96932375bef2a5d3fc29f5bc740651695b4e8a32",
+      "startedAt": "2026-12-21T21:27:58.945Z",
+      "endedAt": "2026-12-21T21:40:23.770Z",
+      "durationMs": 740296,
+      "modelTime": "12m 20s",
+      "turns": 86,
+      "exitCode": 0,
+      "permissionDenials": 0,
+      "productName": "Engram",
+      "usd": 1.9167
+    },
+    {
+      "condition": "frontend-design",
+      "galleryGroup": "with-design-skill",
+      "sessionId": "037574e1-c500-4e72-9401-b040d7b00611",
+      "baselineCommit": "0621adb6f6e752522cf77c16468de331f1f3c94f",
+      "startedAt": "2026-12-21T21:27:58.942Z",
+      "endedAt": "2026-12-21T21:41:54.754Z",
+      "durationMs": 831825,
+      "modelTime": "13m 51s",
+      "turns": 71,
+      "exitCode": 0,
+      "permissionDenials": 0,
+      "productName": "Hindmind",
+      "usd": 2.0409
+    },
+    {
+      "condition": "design-taste",
+      "galleryGroup": "with-taste-skill",
+      "sessionId": "2741815a-63a1-4fb6-b84d-d422d6ed43e5",
+      "baselineCommit": "5e4e37406b0e87674f0d782f571722d29b1ede84",
+      "startedAt": "2026-12-21T21:28:08.870Z",
+      "endedAt": "2026-12-21T21:47:20.984Z",
+      "durationMs": 1149924,
+      "modelTime": "19m 09s",
+      "turns": 102,
+      "exitCode": 0,
+      "permissionDenials": 0,
+      "productName": "Annex",
+      "usd": 2.9432
+    }
+  ],
+  "tasteSkill": {
+    "name": "design-taste-frontend",
+    "version": "2.6.0 plus the 18 commits after it on main",
+    "source": "github.com/Leonxlnx/taste-skill@bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb, skills/taste-skill (what `npx skills add` installed on 2026-12-21)",
+    "SKILL.md sha256": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78"
+  }
+}

@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Each design owns its look in its own CSS module; only shared behaviour lives here. */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Gallery adaptation: what next/font set on each page, with the renamed families from fonts.css. */
+[data-source-html] {
+  --c-display: "Sonnet Base Sora", "Sonnet Base Sora Fallback";
+  --c-body: "Sonnet Base Inter", "Sonnet Base Inter Fallback";
+  --m-serif: "Sonnet Base Newsreader", "Sonnet Base Newsreader Fallback";
+  --m-hand: "Sonnet Base Caveat", "Sonnet Base Caveat Fallback";
+  --t-mono: "Sonnet Base JetBrains Mono", "Sonnet Base JetBrains Mono Fallback";
+  --p-display: "Sonnet Base Bricolage Grotesque", "Sonnet Base Bricolage Grotesque Fallback";
+  --p-body: "Sonnet Base DM Sans", "Sonnet Base DM Sans Fallback";
+  --p-hand: "Sonnet Base Kalam", "Sonnet Base Kalam Fallback";
+  --r-sans: "Sonnet Base Schibsted Grotesk", "Sonnet Base Schibsted Grotesk Fallback";
+}

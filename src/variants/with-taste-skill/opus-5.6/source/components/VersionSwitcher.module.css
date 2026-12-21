@@ -1,0 +1,74 @@
+.bar {
+  position: fixed;
+  z-index: 1000;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  padding: 4px;
+  border-radius: 14px;
+  background: #17181a;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 6px 20px rgb(0 0 0 / 0.28);
+  font: 600 15px/1 ui-sans-serif, system-ui, sans-serif;
+}
+.item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 36px;
+  border-radius: 10px;
+  color: #c9cbce;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.item[aria-current] {
+  background: #fff;
+  color: #17181a;
+}
+.item:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.item[aria-current]:focus-visible {
+  outline-color: #17181a;
+}
+.tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #17181a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.item:focus-visible .tip {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) {
+  .item:hover:not([aria-current]) {
+    background: #34363a;
+    color: #fff;
+  }
+  .item:hover .tip {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (pointer: coarse) {
+  .item {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media print {
+  .bar {
+    display: none;
+  }
+}

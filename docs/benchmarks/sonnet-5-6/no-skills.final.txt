@@ -1,0 +1,21 @@
+I built five landing page designs, and they're running now at **http://localhost:3561/1** through **/5** (`/` redirects to `/1`). To switch, use the small 1–5 pill in the bottom-right corner (bottom-centre on phones), or press the number keys or ← →.
+
+| Page | Design | Main message | What you can play with |
+|---|---|---|---|
+| /1 | **Constellation**: dark, glowing | "Ideas that find each other" | A note graph you can drag and click |
+| /2 | **Marginalia**: serif on paper | "Think with it for years" | Margin notes on hover, and a draft built from ticked notes |
+| /3 | **Console**: monospace, keyboard-first | "grep your own mind" | A searchable set of demo note files (press `/`) |
+| /4 | **Pinboard**: bright sticky notes | "Empty your head" | Draggable cards with "Tidy up" and "Make a mess" |
+| /5 | **Recall**: big Swiss-style type | "You will forget this" | A forgetting-curve slider and a daily review stack |
+
+Type check, lint and production build all pass. I tried the switcher and the demos in a browser and checked all five pages at desktop and phone widths, with no console errors in the interaction tests.
+
+If I had to pick one, I'd start from **/5**, which gives the clearest reason to want a second brain. **/1** shows the idea most directly, so its graph could be worth borrowing.
+
+Before any of this goes public:
+- **Name:** "Engram" is a placeholder. You can change it in `app/_shared/versions.ts`, and check that it's free to use.
+- **Copy:** the prices, plan limits and features such as encrypted sync and voice transcripts are made up, so match them to what the app really does.
+- **Demos:** they run on sample data. The "Ask your past self" answers are pre-written, the forgetting curve is illustrative, and new notes on the pinboard are always filed under "Ideas".
+- **Buttons:** sign-up and download buttons don't lead anywhere yet.
+
+Each design lives in its own folder (`app/1` to `app/5`), so you can delete or change one without affecting the others. Nothing is committed, and the dev server is still running.
