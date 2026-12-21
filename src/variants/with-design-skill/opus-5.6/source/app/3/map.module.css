@@ -1,0 +1,532 @@
+html:has(.page) {
+  background: #fff;
+}
+
+.page {
+  --navy: #0a1f5c;
+  --rail: 130px;
+  --gutter: clamp(20px, 4.5vw, 72px);
+  overflow-x: clip;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--cabin), sans-serif;
+  font-size: 19px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 72px;
+  padding: 0 var(--gutter);
+  background: var(--navy);
+  color: #fff;
+}
+
+.page .header :focus-visible {
+  outline-color: #fff;
+}
+
+.logo {
+  margin-right: auto;
+  font: 34px/1 var(--hammersmith);
+  letter-spacing: -0.01em;
+}
+
+.headerCta,
+.submit {
+  padding: 9px 18px 10px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.headerCta:hover,
+.submit:hover {
+  background: #ffb600;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: 24px;
+  min-height: max(calc(100svh - 72px), 700px);
+  overflow: clip;
+}
+
+.heroText {
+  position: relative;
+  z-index: 2;
+  padding: clamp(32px, 5.5vh, 64px) 0 48px var(--gutter);
+}
+
+.h1,
+.h2 {
+  font-family: var(--hammersmith);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.h1 {
+  font-size: clamp(40px, 4vw, 66px);
+}
+
+.lede {
+  max-width: 28em;
+  margin-top: 18px;
+}
+
+.planner {
+  position: relative;
+  margin-top: 26px;
+  padding-right: 60px;
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 3px solid var(--navy);
+}
+
+.pick label {
+  font-weight: 700;
+}
+
+.pick select {
+  width: 100%;
+  height: 50px;
+  padding-right: 32px;
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 5.5 5 5 5-5' fill='none' stroke='%230a1f5c' stroke-width='2.4'/%3E%3C/svg%3E")
+    right 6px center / 16px no-repeat;
+  font: 21px/1 var(--hammersmith);
+  color: inherit;
+  text-overflow: ellipsis;
+}
+
+.pick:hover {
+  background: #eef2fb;
+}
+
+.swap {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  background: var(--navy);
+  border-radius: 50%;
+  color: #fff;
+}
+
+.swap:hover {
+  background: #0072ce;
+}
+
+.swap svg {
+  width: 22px;
+}
+
+.itinerary {
+  margin-top: 26px;
+}
+
+.itinerary li {
+  position: relative;
+  padding: 0 0 18px 34px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.itinerary li::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  bottom: -12px;
+  width: 10px;
+  background: var(--line);
+}
+
+.itinerary li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border: 4px solid var(--navy);
+  border-radius: 50%;
+}
+
+.itinerary .arrival {
+  padding-bottom: 0;
+}
+
+.itinerary .arrival::before {
+  display: none;
+}
+
+.stopName {
+  font: 20px/1.2 var(--hammersmith);
+}
+
+.legName {
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.map {
+  align-self: center;
+  width: 100%;
+  overflow: visible;
+}
+
+.lines path,
+.route path {
+  fill: none;
+  stroke-width: 16;
+}
+
+.lines path {
+  stroke-linecap: round;
+}
+
+.lines {
+  opacity: 0.24;
+}
+
+.route path {
+  stroke-dasharray: 1;
+  animation: travel 0.55s linear backwards;
+}
+
+@keyframes travel {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.station {
+  cursor: pointer;
+}
+
+.station text {
+  font: 18px var(--cabin);
+  fill: #5b688f;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.station:hover text {
+  fill: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.station[data-active] text {
+  font-weight: 700;
+  fill: var(--navy);
+}
+
+.station[data-end] text {
+  font: 22px var(--hammersmith);
+}
+
+.station[data-end][data-label="above"] text {
+  transform: translateY(-8px);
+}
+
+.hit {
+  fill: transparent;
+}
+
+.stop {
+  fill: #fff;
+}
+
+.interchange {
+  fill: #fff;
+  stroke: #a3acc6;
+  stroke-width: 5;
+}
+
+.station[data-active] .interchange {
+  stroke: var(--navy);
+}
+
+.station[data-end] .stop {
+  r: 13px;
+  stroke: var(--navy);
+  stroke-width: 5;
+}
+
+/* The five lines leave the map together, then peel off one at a time. */
+
+.gather {
+  padding-left: var(--gutter);
+}
+
+.gather svg {
+  display: block;
+  width: var(--rail);
+  overflow: visible;
+}
+
+.gather path,
+.elbow path {
+  fill: none;
+  stroke-width: 14;
+}
+
+.branch {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-rows: auto var(--rail) auto;
+  padding: 0 var(--gutter);
+  scroll-margin-top: 24px;
+}
+
+.staying,
+.leaving {
+  position: relative;
+  grid-column: 1;
+}
+
+.staying {
+  grid-row: 1 / -1;
+}
+
+.leaving {
+  grid-row: 1;
+}
+
+.staying span,
+.leaving span {
+  position: absolute;
+  inset-block: 0;
+}
+
+.elbow {
+  grid-area: 2 / 1;
+  width: 100%;
+  overflow: visible;
+}
+
+.elbowNarrow {
+  display: none;
+}
+
+.branchText {
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: end;
+  padding: 84px 0 50px 30px;
+}
+
+.h2 {
+  font-size: clamp(42px, 5.6vw, 88px);
+}
+
+.branchText p {
+  max-width: 34em;
+  margin-top: 14px;
+  font-size: clamp(19px, 1.6vw, 23px);
+}
+
+.stops {
+  position: relative;
+  grid-area: 3 / 2;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px 0 40px 30px;
+}
+
+.stops li {
+  position: relative;
+}
+
+.stops li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -46px;
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  border: 5px solid var(--navy);
+  border-radius: 50%;
+}
+
+.stops h3 {
+  font: 25px/1.15 var(--hammersmith);
+}
+
+.stops p {
+  max-width: 24ch;
+  margin-top: 4px;
+}
+
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+  align-items: end;
+  margin-top: 110px;
+  padding: 88px var(--gutter) 112px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.page .start :focus-visible {
+  outline-color: #ffb600;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 0;
+  margin-top: 28px;
+}
+
+.form label {
+  flex-basis: 100%;
+  font-weight: 700;
+}
+
+.field {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 56px;
+  padding: 0 16px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.field::placeholder {
+  color: #5b688f;
+  opacity: 1;
+}
+
+.submit {
+  height: 56px;
+  background: #ffb600;
+}
+
+.submit:hover {
+  background: #fff;
+}
+
+.message {
+  flex-basis: 100%;
+  min-height: 3em;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heroText {
+    padding-right: var(--gutter);
+  }
+  .map {
+    width: calc(100% - 24px);
+    margin: 0 0 40px 12px;
+    /* Lines may leave by the sides, but not up through the planner. */
+    clip-path: inset(0 -100vw);
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    --rail: 66px;
+    font-size: 18px;
+  }
+  .header {
+    gap: 18px;
+  }
+  .headerCta {
+    padding-inline: 12px;
+  }
+  .map {
+    /* Too many labels to shrink: show the busy middle at a readable size. */
+    width: 780px;
+    margin-left: calc(50vw - 400px);
+  }
+  .elbowWide {
+    display: none;
+  }
+  .elbowNarrow {
+    display: block;
+  }
+  .branchText {
+    padding: 48px 0 28px 24px;
+  }
+  .stops {
+    grid-auto-flow: row;
+    gap: 22px;
+    margin-left: 0;
+    padding: 0 0 36px 24px;
+  }
+  .stops::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 14px;
+    width: 7px;
+    background: var(--line);
+  }
+  .stops li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 14px;
+    bottom: -36px;
+    width: 7px;
+    background: var(--line);
+  }
+  .stops li::before {
+    left: -31px;
+    top: 4px;
+    z-index: 1;
+    width: 21px;
+    height: 21px;
+    border-width: 4px;
+  }
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 56px;
+    padding-block: 56px 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route path {
+    animation: none;
+  }
+}

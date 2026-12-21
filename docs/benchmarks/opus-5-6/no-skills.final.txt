@@ -1,0 +1,19 @@
+All five landing pages are built and running at **http://localhost:3551**, and `/` sends you to `/1`. They all sell the same made-up app, "Mull", using one fictional person's notes, but each makes a different case for a second brain.
+
+| | Idea | What to try |
+|---|---|---|
+| **/1 Margin** | A ruled exercise book. You write in blue and Mull answers in red in the margin. | Type in the page. Mention Lisbon, a chair or coffee and an old note appears beside that line. |
+| **/2 Sleep on it** | One night, from dusk to morning. | Scroll: the windows go dark, the day's notes join into constellations, and the sun comes up on what Mull worked out. |
+| **/3 Forgetting curve** | Hermann Ebbinghaus's 1885 memory curve, drawn in highlighter yellow. | Drag the time slider and the sales copy turns into blanks. Then switch to "Second brain". |
+| **/4 The pile** | A table covered in receipts, photos and sticky notes. | Drag things around with a mouse, then tidy by who, what for or when. |
+| **/5 The index** | The page is the back-of-book index to someone's life. | Point at an entry to see lines to everything it's joined to, or use the search box. |
+
+**Switching:** the small black pill at the bottom has buttons 1–5. The `←` / `→` and `1`–`5` keys work too, and are ignored while you're typing.
+
+I checked the pages from phone to wide-desktop widths, and type-check, lint and the production build all pass.
+
+**Before you publish any of these:**
+- **Sign-up forms:** they show a confirmation but don't send the email address anywhere yet. All five share `app/_components/signup.tsx`, so you only need to connect it once.
+- **Placeholder claims:** the name and the product promises (works offline, plain Markdown files, notes stay on your device) are mine. Check them against what your app really does.
+
+If you want a starting point, I'd pick `/1` for showing what the product does fastest, and `/3` for being the most memorable. Parts can be combined too: the "ask the pile" section from `/4` would fit any of them. Nothing is committed yet.

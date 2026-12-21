@@ -1,0 +1,22 @@
+All five landing pages are built and running at **http://localhost:3552** (`/` opens `/1`). The production build and lint pass, and I checked the pages in a browser at desktop, tablet and phone widths.
+
+Each page takes a different idea of what a second brain is, and each hero is something you can use:
+
+| Page | Idea | Try this |
+|---|---|---|
+| **/1 Pile** | Receipts, napkins and sticky notes loose on a table | Click a question and the right scraps slide out of the heap. You can also drag them around. |
+| **/2 Sentence** | The whole site is one sentence on pink | Click an underlined phrase. It unfolds in place and the type resizes to fit the screen. |
+| **/3 Map** | Notes as stations on a transit map | Pick any two notes to get a route between them, with a reason for each change of line. |
+| **/4 House** | The Roman "memory palace", drawn as a cutaway house | Scroll, and the camera walks you from room to room. |
+| **/5 Strata** | Years of notes as layers of rock | Ask about the clams and a drill goes down six years to fetch the note. |
+
+**Switching:** the small pill at the bottom right has previous and next arrows, and clicking its name lists all five. Pressing `1` to `5` on the keyboard also works.
+
+**Before you share these:**
+- **I made up the product details.** Your brief didn't include any, so the name "Mull", the pricing (500 notes free, then $6 a month), the supported platforms and the privacy and offline claims are all placeholders.
+- **The sign-up forms aren't connected to anything.** They check the email address, then say it's a preview and nothing was sent.
+- **I turned off the Next.js dev badge** in `next.config.ts` because it covered a button on `/2`. Errors still show.
+
+If the server stops, restart it with `npm run dev -- -p 3552`. Nothing is committed yet.
+
+I'd take **/4** or **/1** forward: they explain the product fastest to someone who has never heard of a second brain. **/2** is the boldest, but it depends on visitors being willing to click.

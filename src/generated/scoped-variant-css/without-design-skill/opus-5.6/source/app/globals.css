@@ -1,0 +1,30 @@
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) {
+  color-scheme: light;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) {
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) {
+    scroll-behavior: auto;
+  }
+}
+
+/* Gallery adaptation: the variables next/font set on each page, with the renamed families from fonts.css. */
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) [data-source-html] {
+  --font-hand: "Opus Base Playwrite IE", "Opus Base Playwrite IE Fallback";
+  --font-sans-1: "Opus Base Atkinson Hyperlegible Next";
+  --font-ysabeau: "Opus Base Ysabeau", "Opus Base Ysabeau Fallback";
+  --font-gothic: "Opus Base Science Gothic";
+  --font-gabarito: "Opus Base Gabarito", "Opus Base Gabarito Fallback";
+  --font-hand4: "Opus Base Shantell Sans", "Opus Base Shantell Sans Fallback";
+  --font-mono4: "Opus Base Sometype Mono", "Opus Base Sometype Mono Fallback";
+  --font-piazzolla: "Opus Base Piazzolla", "Opus Base Piazzolla Fallback";
+}

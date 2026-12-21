@@ -1,0 +1,524 @@
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]):has(.page) {
+  background: #fff;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .page {
+  --gutter: clamp(20px, 4.5vw, 72px);
+  /* The drill and everything it can hit share this axis. */
+  --axis: 74%;
+  --measure: 52vw;
+  overflow-x: clip;
+  background: #fff;
+  color: #000;
+  font-family: var(--anybody), sans-serif;
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .page :focus-visible {
+  outline: 3px solid var(--ink, #000);
+  outline-offset: 3px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .column {
+  position: relative;
+}
+
+/* Surface */
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .surface {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 40px);
+  padding: 0 var(--gutter) 24px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .logo {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .header a,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.askForm button,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.submit {
+  padding: 11px 18px 12px;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .header a:hover,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.askForm button:hover,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.submit:hover {
+  background: #812b92;
+}
+
+/* Up here the type is tall and narrow. Every layer below presses it wider. */
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .h1 {
+  font-size: min(16.9vw, 28svh);
+  font-stretch: 50%;
+  font-weight: 650;
+  line-height: 0.96;
+  white-space: nowrap;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .h1 span {
+  display: block;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .ask {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+  align-items: end;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .lede {
+  max-width: 36em;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .askForm {
+  display: flex;
+  margin-top: 18px;
+  border: 3px solid #000;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .askForm input {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  padding: 0 16px;
+  font-size: 1.2em;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .askForm input::placeholder,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.field::placeholder {
+  color: #5c5c5c;
+  opacity: 1;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .askForm button {
+  padding-inline: 34px;
+  font-size: 1.2em;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .result {
+  min-height: 118px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .result ul {
+  margin-top: 4px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .result button,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.slip button {
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .result li button {
+  padding: 3px 0;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .result button:hover,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.slip button:hover {
+  background: #f9f97f;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .raised {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .raised > svg {
+  flex: none;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .answer {
+  margin-bottom: 6px;
+  font-size: 1.55em;
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* Drill */
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .mouth {
+  position: relative;
+  z-index: 20;
+  height: 0;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .shaft {
+  position: absolute;
+  top: 0;
+  left: var(--axis);
+  width: 44px;
+  margin-left: -22px;
+  background: #fff;
+  border-inline: 3px solid #000;
+  visibility: visible;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .shaft[style*="height: 0px"],:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.shaft[style*="height:0"] {
+  visibility: hidden;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .bit {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: -11px;
+  width: 60px;
+}
+
+/* Layers */
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .layer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(84svh, 640px);
+  margin-top: -60px;
+  padding: 150px var(--gutter) 130px;
+  color: var(--ink);
+}
+
+/* Runs on beneath the next layer, so the seam never shows daylight. */
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .rock {
+  position: absolute;
+  inset: 0 0 -60px;
+  background-color: var(--fill);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .layer:last-of-type .rock {
+  bottom: 0;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .seam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  overflow: visible;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .seam polyline {
+  fill: none;
+  stroke: #000;
+  stroke-width: 3;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .layerText {
+  position: relative;
+  /* Above the drill, which slips behind the label when there's no room beside it. */
+  z-index: 21;
+  isolation: isolate;
+}
+
+/*
+ * Every heading is set to the same measure. The font gets wider with each
+ * layer, so the letters have to get flatter to fit: that's the pressure.
+ */
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .h2 {
+  font-size: calc(var(--measure) / var(--ems));
+  font-stretch: var(--wdth);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Labels on a geological map are knocked out of the pattern behind them. */
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .h2 span,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.layerText > p {
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .h2 span::before,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.layerText > p::before {
+  content: "";
+  position: absolute;
+  inset: -12px -18px;
+  z-index: -1;
+  background: var(--fill);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .layerText > p {
+  max-width: 34em;
+  margin-top: 26px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .find {
+  position: absolute;
+  left: var(--axis);
+  top: calc(50% + 10px);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 300px;
+  transform: translate(-50%, -50%);
+  color: #000;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .page .find:focus-visible {
+  outline: none;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .find > svg {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -20px;
+  transform-origin: 50% 100%;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .find[data-found] > svg {
+  transform: scale(1.2) rotate(-6deg);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .find[data-taken] > svg {
+  opacity: 0.25;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .slip {
+  width: 100%;
+  padding: 30px 18px 16px;
+  background: #fff;
+  border: 3px solid #000;
+  line-height: 1.35;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .find[data-found] .slip {
+  box-shadow: 0 0 0 6px #fff;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .when {
+  margin-top: 6px;
+  font-size: 0.86em;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .slip button {
+  margin-top: 10px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .find[data-found] .slip button {
+  padding: 10px 18px 11px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .find[data-found] .slip button:hover {
+  background: #812b92;
+}
+
+/* Rock types, drawn with the hatching geologists use for them. */
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .rock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .gravel::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90' fill='none' stroke='%23000' stroke-width='2'%3E%3Cellipse cx='20' cy='18' rx='11' ry='7'/%3E%3Cellipse cx='66' cy='12' rx='6' ry='5'/%3E%3Cellipse cx='100' cy='28' rx='12' ry='8'/%3E%3Cellipse cx='44' cy='44' rx='9' ry='6'/%3E%3Cellipse cx='82' cy='62' rx='7' ry='5'/%3E%3Cellipse cx='16' cy='70' rx='7' ry='6'/%3E%3Cellipse cx='52' cy='78' rx='5' ry='4'/%3E%3C/svg%3E");
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .sand::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23000'%3E%3Ccircle cx='6' cy='8' r='1.7'/%3E%3Ccircle cx='22' cy='4' r='1.7'/%3E%3Ccircle cx='38' cy='12' r='1.700'/%3E%3Ccircle cx='14' cy='22' r='1.7'/%3E%3Ccircle cx='30' cy='26' r='1.7'/%3E%3Ccircle cx='45' cy='31' r='1.7'/%3E%3Ccircle cx='5' cy='37' r='1.7'/%3E%3Ccircle cx='21' cy='41' r='1.7'/%3E%3Ccircle cx='37' cy='44' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .shale::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='32' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 8h34M52 8h28M20 24h40M72 24h22M-4 24h8'/%3E%3C/svg%3E");
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .brick::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='56' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 1h96M0 29h96M24 1v28M72 29v28'/%3E%3C/svg%3E");
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .wave::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='26' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 13c13-12 27-12 40 0s27 12 40 0'/%3E%3C/svg%3E");
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .salt::before {
+  opacity: 0.38;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' stroke='%23fff' stroke-width='2'%3E%3Cpath d='m6 6 12 12M18 6 6 18M34 34l12 12M46 34 34 46'/%3E%3C/svg%3E");
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .granite::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' stroke='%23000' stroke-width='2.5'%3E%3Cpath d='M14 8v14M7 15h14M56 30v14M49 37h14M24 56v14M17 63h14M70 66v10M65 71h10M38 6l6 8M4 40l8-4M44 74l5-7M76 12l-6 6'/%3E%3C/svg%3E");
+}
+
+/* Sign-up, on bedrock */
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .form {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 640px;
+  margin-top: 40px;
+  padding: 22px;
+  background: #fff;
+  border: 3px solid #000;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .form label {
+  flex-basis: 100%;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .field {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 56px;
+  padding: 0 14px;
+  border: 3px solid #000;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .submit {
+  min-height: 56px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .message {
+  flex-basis: 100%;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .message:not(:empty) {
+  margin-top: 12px;
+}
+
+/* Core sample */
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .core {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  z-index: 40;
+  translate: 0 -50%;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .core ol {
+  border: 3px solid #000;
+  background: #000;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .core a {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 46px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .core li + li a {
+  border-top: 2px solid #000;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .core span {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  padding: 4px 9px 5px;
+  background: #000;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  translate: 0 -50%;
+  visibility: hidden;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .core a[aria-current] span,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.core a:hover span,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.core a:focus-visible span {
+  visibility: visible;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .core:hover a[aria-current]:not(:hover) span {
+  visibility: hidden;
+}
+
+@media (max-width: 1240px) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .core span {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .page {
+    --measure: calc(100vw - 2 * var(--gutter));
+    --axis: 50%;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .header {
+    height: 76px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .h1 {
+    font-size: calc(var(--measure) / 5.12);
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .surface {
+    min-height: calc(100svh - 90px);
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .ask {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+    padding-top: 28px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .askForm button {
+    padding-inline: 22px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .result {
+    min-height: 190px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .core {
+    display: none;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .layer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 72px;
+    min-height: 0;
+    padding-block: 130px 120px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .find {
+    position: relative;
+    left: auto;
+    top: auto;
+    align-self: center;
+    transform: none;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .layer:last-of-type {
+    padding-bottom: 140px;
+  }
+}

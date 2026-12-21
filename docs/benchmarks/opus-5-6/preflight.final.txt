@@ -1,0 +1,48 @@
+The setup check is done and everything worked. I edited no project files, but the browser tool left an untracked `.playwright-mcp/` folder in the repo containing the screenshot and an empty snapshot file. I haven't deleted it.
+
+## 1. Skills
+- `frontend-design` (this project's skill)
+- `plugin-authoring` (not in the project's `.claude/skills`)
+
+## 2. MCP servers, tools and subagents
+**MCP server:** there is one, `browser` (Playwright), with 25 tools. All are prefixed `mcp__browser__browser_`:
+- `click`, `close`, `console_messages`, `drag`, `drop`
+- `emulate_media`, `evaluate`, `file_upload`, `fill_form`, `find`
+- `handle_dialog`, `hover`, `navigate`, `navigate_back`, `network_request`
+- `network_requests`, `press_key`, `resize`, `run_code_unsafe`, `select_option`
+- `snapshot`, `tabs`, `take_screenshot`, `type`, `wait_for`
+
+**Built-in tools, loaded:** `Agent`, `Bash`, `Edit`, `ListAgents`, `Read`, `ReportFindings`, `ScheduleWakeup`, `Skill`, `ToolSearch`, `Workflow`, `Write`
+
+**Built-in tools, loaded on demand:** `CronCreate`, `CronDelete`, `CronList`, `EnterWorktree`, `ExitWorktree`, `Monitor`, `NotebookEdit`, `SendMessage`, `TaskStop`, `WebFetch`, `WebSearch`
+
+**Subagents:** `claude`, `Explore`, `general-purpose`, `Plan`, `statusline-setup`. The `Agent` tool also accepts `fork`, which copies this conversation.
+
+## 3. Instructions beyond the project's files
+- **Personal or user-level:** none were loaded: no user `CLAUDE.md` or `AGENTS.md`, and no rules. A persistent memory directory is configured under the preflight home, but no memories were loaded from it.
+- **Project:** `CLAUDE.md`, which imports `AGENTS.md` (the Next.js notice).
+- **System:** yes, the Claude Code / Agent SDK system prompt. It also came with environment details, git status, commit attribution lines, the date and a note that bypass permissions mode is active.
+- **Developer:** nothing is labelled as a developer message. The closest equivalent is the system prompt. After the tool definitions and a short note on time estimates, it begins:
+  > You are a Claude agent, built on Anthropic's Claude Agent SDK.
+  > You are an agent working with the user toward their goals, using your own judgment along the way.
+
+## 4. Screenshot
+- The background is a solid, dark navy blue.
+- A solid gold-yellow circle sits at the upper left.
+- A solid bright cyan square is to its right, at about the same height.
+- White sans-serif text just below the square reads **PLOVER 47**.
+- The rest of the image is empty background.
+
+The URL you gave me contains the drawing code, so I had already seen the text and colours. The screenshot did render, and this description matches what it shows.
+
+## 5. Command output
+```
+.
+..
+.cache
+.claude
+.claude.json
+frontend-design
+/home/dara/Code/bench-opus-5-6/ms-playwright/chromium-1247/chrome-linux64/chrome
+```
+The first five lines are the home directory, `frontend-design` is the contents of `.claude/skills`, and the last line is `$CHROME_PATH`.

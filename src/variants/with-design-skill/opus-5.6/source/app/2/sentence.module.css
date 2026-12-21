@@ -1,0 +1,202 @@
+html:has(.page) {
+  background: #f7a8c0;
+}
+
+.page {
+  --ground: #f7a8c0;
+  --lift: #ffd0de;
+  --ink: #4a0a1d;
+  --rule: #d21f4b;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--averia), Georgia, serif;
+}
+
+.page ::selection {
+  background: var(--ink);
+  color: var(--lift);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.room {
+  min-height: 100svh;
+  padding: clamp(24px, 3.4vw, 52px) clamp(20px, 3.6vw, 56px) 104px;
+}
+
+.text {
+  max-width: 41em;
+  /* A sensible size before the script has measured anything. */
+  font-size: clamp(38px, 7.2vw, 108px);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+/*
+ * Gallery adaptation: under prefers-reduced-motion the gallery gives every element a 0.01ms transition, so a font size
+ * set and measured in the same frame (sentence.tsx) would still measure as the old one.
+ */
+.text,
+.text * {
+  transition-property: none;
+}
+
+.word,
+.cta {
+  display: inline-block;
+  transform-origin: 0 0;
+}
+
+.tight {
+  white-space: nowrap;
+}
+
+.phrase {
+  cursor: pointer;
+  text-decoration: none;
+  background: linear-gradient(var(--rule) 0 0) 0 94% / 100% 0.055em no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: draw 0.7s 0.35s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+
+.phrase:hover {
+  background-color: var(--lift);
+}
+
+.phrase[aria-expanded="true"] {
+  background: linear-gradient(var(--lift) 0 0) 0 0 / 100% 100% no-repeat;
+}
+
+/* The underlines draw themselves once, to show where the page opens. */
+@keyframes draw {
+  from {
+    background-size: 0 0.055em;
+  }
+}
+
+.cta {
+  padding: 0.02em 0.42em 0.1em;
+  background: var(--ink);
+  color: var(--lift);
+  border-radius: 0.6em;
+  line-height: 1.16;
+  text-align: left;
+}
+
+.cta:hover,
+.send:hover {
+  background: var(--rule);
+  color: #fff;
+}
+
+.form,
+.form label {
+  display: inline;
+}
+
+.form label {
+  margin-right: 0.28em;
+}
+
+.field {
+  display: inline-block;
+  width: 11.5em;
+  max-width: 100%;
+  padding: 0 0.1em;
+  background: var(--lift);
+  border-bottom: 0.055em solid var(--ink);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.field::placeholder {
+  color: #8c4a5f;
+  opacity: 1;
+}
+
+.send {
+  margin-left: 0.3em;
+  padding: 0.02em 0.42em 0.1em;
+  background: var(--ink);
+  color: var(--lift);
+  border-radius: 0.6em;
+  line-height: 1.16;
+  white-space: nowrap;
+}
+
+.message {
+  display: block;
+  max-width: 34em;
+  margin-top: 0.4em;
+  font-size: max(18px, 0.4em);
+  line-height: 1.4;
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.footer {
+  position: fixed;
+  left: clamp(20px, 3.6vw, 56px);
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 44px;
+  font-size: 18px;
+}
+
+/* Only matters once the passage is long enough to scroll beneath it. */
+.footer::before {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 76px;
+  background: var(--ground);
+}
+
+.footer button {
+  height: 44px;
+  padding: 0 18px 2px;
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.footer button:hover {
+  background: var(--lift);
+}
+
+@media (max-width: 860px) {
+  .footer p {
+    display: none;
+  }
+  /* Clear of the design switcher, which shares the bottom edge. */
+  .footer {
+    bottom: 72px;
+  }
+  .footer::before {
+    height: 128px;
+  }
+  .room {
+    padding-bottom: 152px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phrase {
+    animation: none;
+  }
+}

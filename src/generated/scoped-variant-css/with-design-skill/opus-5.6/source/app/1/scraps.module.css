@@ -1,0 +1,274 @@
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .napkin,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.receipt,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.photo,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.chip,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.envelope,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.ticket,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.sticky,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.tape,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.notebook,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.card,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.clipping,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.book,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.business,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.plant {
+  color: #16224a;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .napkin {
+  width: 220px;
+  height: 216px;
+  padding: 62px 20px 0 30px;
+  background:
+    linear-gradient(90deg, transparent 49.6%, #dfe3ea 49.6% 50.4%, transparent 50.4%),
+    linear-gradient(transparent 49.6%, #dfe3ea 49.6% 50.4%, transparent 50.4%),
+    radial-gradient(circle at 78% 82%, transparent 27px, #b3263a88 27px 30px, transparent 31px),
+    #fff;
+  border-radius: 3px 5px 2px 6px;
+  font: 27px/1.02 var(--pen);
+  color: #2742c8;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .receipt {
+  --tooth: 9px;
+  width: 190px;
+  padding: 18px 14px 26px;
+  background: #fbfbf8;
+  font: 12px/1.5 ui-monospace, "Courier New", monospace;
+  color: #3c3b46;
+  text-align: center;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 5px repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - 4.5px) no-repeat;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .receiptName {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .receipt dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 12px 0;
+  padding: 8px 0;
+  border-block: 1px dashed #8a8994;
+  text-align: left;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .receipt dd {
+  text-align: right;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .photo {
+  width: 204px;
+  padding: 12px 12px 8px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .photo p {
+  margin-top: 6px;
+  font: 24px/1.1 var(--pen);
+  color: #16224a;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .chip {
+  position: relative;
+  width: 142px;
+  background: #fff;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .chip div {
+  height: 146px;
+  background: #3e6d8e;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .chip p {
+  padding: 8px 10px 12px;
+  font-size: 12px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .chip strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .chip span {
+  position: absolute;
+  inset: 34px 10px auto 16px;
+  font: 27px/0.95 var(--marker);
+  color: #fff;
+  transform: rotate(-6deg);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .envelope {
+  width: 290px;
+  height: 168px;
+  padding: 62px 0 0 44px;
+  background:
+    linear-gradient(to top right, transparent 49.7%, #a87c4a 49.7% 50.3%, transparent 50.3%) left top / 50% 62px no-repeat,
+    linear-gradient(to top left, transparent 49.7%, #a87c4a 49.7% 50.3%, transparent 50.3%) right top / 50% 62px no-repeat,
+    #cfa36f;
+  border-radius: 3px;
+  font: 34px/1 var(--marker);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .ticket {
+  display: flex;
+  width: 316px;
+  background: #f7b5c1;
+  border-radius: 8px;
+  font-size: 14px;
+  mask: radial-gradient(circle 9px at calc(100% - 66px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 9px at calc(100% - 66px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .ticket > div {
+  flex: 1;
+  padding: 14px 12px 14px 16px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .ticketRoute {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .ticketStub {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  border-left: 2px dashed #16224a66;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .sticky {
+  display: flex;
+  align-items: center;
+  width: 158px;
+  height: 158px;
+  padding: 14px;
+  border-radius: 1px 1px 2px 14px / 1px 1px 2px 5px;
+  font: 27px/1 var(--marker);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .tape {
+  display: block;
+  width: 250px;
+  height: auto;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .tapeText {
+  font: 23px var(--marker);
+  fill: #16224a;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .notebook {
+  width: 276px;
+  height: 336px;
+  padding: 46px 12px 0 58px;
+  background:
+    linear-gradient(90deg, transparent 45px, #e5432d88 45px 46.5px, transparent 46.5px),
+    repeating-linear-gradient(transparent 0 26px, #9cb6e0 26px 27px) 0 14px,
+    #fff;
+  mask: radial-gradient(circle 6px at 20px 27px, #0000 97%, #000) 0 0 / 100% 54px repeat-y;
+  font: 25px/27px var(--pen);
+  color: #2742c8;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .card {
+  width: 268px;
+  height: 162px;
+  padding: 40px 16px 0 20px;
+  background:
+    linear-gradient(transparent 33px, #e5432d 33px 34.5px, transparent 34.5px),
+    repeating-linear-gradient(transparent 0 27px, #b9cbe8 27px 28px) 0 36px / 100% 100% no-repeat,
+    #fff;
+  border-radius: 3px;
+  font: 29px/28px var(--pen);
+  color: #16224a;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .clipping {
+  width: 226px;
+  padding: 14px;
+  background: #fff;
+  font-size: 13px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .clippingTitle {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .clipping svg {
+  display: block;
+  margin: 10px 0;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .book {
+  width: 262px;
+  padding: 22px 24px 18px;
+  background: #f3f0e4;
+  font: 15px/1.45 Georgia, "Times New Roman", serif;
+  text-align: justify;
+  hyphens: auto;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .book mark {
+  background: #ffe169;
+  color: inherit;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .bookSource {
+  margin-top: 8px;
+  font-size: 13px;
+  text-align: right;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .business {
+  position: relative;
+  width: 204px;
+  height: 116px;
+  padding: 16px;
+  background: #e5432d;
+  border-radius: 3px;
+  font-size: 13px;
+  color: #fff;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .business strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .business span {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  font: 24px/1 var(--pen);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .plant {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 238px;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  font: 25px/1 var(--marker);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .plant p {
+  writing-mode: vertical-rl;
+  margin-bottom: 40px;
+}

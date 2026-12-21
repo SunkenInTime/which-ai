@@ -1,0 +1,73 @@
+/* Deliberately neutral: this is a review tool, so it looks the same on all five. */
+.switcher {
+  position: fixed;
+  z-index: 1000;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: #17181a;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.22),
+    0 6px 18px -6px rgb(0 0 0 / 0.45);
+  font: 500 0.875rem/1 system-ui, sans-serif;
+  user-select: none;
+}
+
+.name {
+  padding: 0 0.5rem 0 0.875rem;
+  white-space: nowrap;
+  color: #c3c6ca;
+}
+
+.item {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.75rem;
+  outline: none;
+}
+
+.item span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 140ms ease-out;
+}
+
+.item:hover span {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.item[aria-current="page"] span {
+  background: #fff;
+  color: #17181a;
+}
+
+.item:focus-visible span {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+@media (max-width: 30rem) {
+  .name {
+    display: none;
+  }
+
+  .item {
+    width: 2.75rem;
+  }
+}
+
+@media print {
+  .switcher {
+    display: none;
+  }
+}

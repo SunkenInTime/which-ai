@@ -1,0 +1,593 @@
+/* One night, top to bottom. The colour of the page is the time of day. */
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .world {
+  --night: 0;
+  --dawn: 0;
+  --ink: #f2f6fa;
+  --ink-soft: #c5d3e0;
+  --house: #0a1626;
+  --pad: clamp(1.25rem, 4.5vw, 4.5rem);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #10233a;
+  color: var(--ink);
+  font-family: var(--font-ysabeau), sans-serif;
+  font-size: 1.3125rem;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+}
+
+:global(:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"])):has(.world) {
+  background: #10233a;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .world :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .world ::selection {
+  background: #ffc869;
+  color: #0a1626;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .sky,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) 
+.sky > div {
+  position: fixed;
+  inset: 0;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .sky {
+  z-index: -1;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .glow {
+  opacity: clamp(0, calc(var(--dawn) * 2), 1);
+  background: linear-gradient(#14304d, #3d7391 48%, #d99f86 86%, #ffc195);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .dusk,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) 
+.nightfall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .nightfall {
+  opacity: var(--night);
+  background: linear-gradient(#050b15, #0a1626 60%, #10243a);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .dusk {
+  background: linear-gradient(
+    #0f2239 0%,
+    #1b3a56 38%,
+    #3d6076 62%,
+    #a88674 82%,
+    #e9a36d 100%
+  );
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .dark {
+  background: linear-gradient(#050b15, #0a1626 55%, #10243a);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .dark circle {
+  fill: #fff;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .dawn {
+  opacity: clamp(0, calc(var(--dawn) * 2 - 1), 1);
+  background: linear-gradient(#8fbcd6, #c3dbe4 45%, #f6cfbd 88%, #f8c3a4);
+}
+
+/* Header ------------------------------------------------------------------- */
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .top {
+  position: absolute;
+  z-index: 10;
+  inset: 0 auto auto 0;
+  padding: 1.25rem var(--pad);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .mark {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .overnight {
+  position: relative;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .clockTrack {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  height: 0;
+  padding: 0 var(--pad);
+  text-align: right;
+  pointer-events: none;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .clock {
+  display: inline-block;
+  padding-top: 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition: color 400ms ease-out;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .world[data-light="true"] .clock {
+  color: #0f2a40;
+}
+
+/* Lights on ------------------------------------------------------------------- */
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 6rem var(--pad) max(clamp(12rem, 30vh, 17rem), 18.5vw);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .hero h1 {
+  margin-left: -0.04em;
+  font-size: clamp(4.5rem, 15.5vw, 14.5rem);
+  font-weight: 200;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .heroText p {
+  max-width: 37rem;
+  margin: clamp(2.25rem, 5vw, 4.5rem) 0 2rem;
+  text-wrap: pretty;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .button {
+  display: inline-flex;
+  align-items: center;
+  height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: #ffc869;
+  color: #0a1626;
+  font: 700 1.1875rem/1 var(--font-ysabeau), sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .button:hover {
+  background: #ffdc9d;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .street {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  /* The drawing is 6:1. Any shorter than that and the roofs get cropped. */
+  height: max(clamp(9rem, 26vh, 15rem), 16.67vw);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .wall {
+  fill: var(--house);
+  stroke: var(--house);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .pane {
+  fill: var(--pane, #14263b);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .lit {
+  fill: #ffc869;
+  opacity: clamp(0, calc((var(--out) - var(--night)) * 14), 1);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .bar {
+  fill: none;
+  stroke: var(--house);
+  stroke-width: 1.5;
+}
+
+/* Lights off ------------------------------------------------------------------- */
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .stage {
+  position: relative;
+  height: 420vh;
+}
+
+/* The ground in front of the houses, falling away into the dark. */
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 50vh;
+  background: linear-gradient(var(--house), transparent);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  opacity: clamp(0, calc(1 - var(--dawn) * 2.4), 1);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .firstLight {
+  height: 50vh;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .captions > div {
+  position: absolute;
+  left: var(--pad);
+  bottom: 17vh;
+  width: min(23rem, 27vw);
+  opacity: 0;
+  transition: opacity 260ms ease-out;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .captions > div[data-shown="true"] {
+  opacity: 1;
+  transition: opacity 500ms 180ms ease-out;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .captions h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .captions p {
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .field {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .field svg {
+  width: 100%;
+  height: 100%;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .field line {
+  stroke: #7f9db8;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .field .bright {
+  stroke: #ffc869;
+  stroke-width: 2px;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .star,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) 
+.group {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: calc(var(--x) * 1cqw) calc(var(--y) * 1cqh);
+  white-space: nowrap;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .star {
+  margin-top: -0.75em;
+  padding-left: 1rem;
+  font-size: 1.125rem;
+  color: rgb(219 230 239 / var(--label, 1));
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .star::before {
+  content: "";
+  position: absolute;
+  top: calc(0.75em - 3.5px);
+  left: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .starBright {
+  color: rgb(255 216 147 / var(--label, 1));
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .starBright::before {
+  background: #ffc869;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .group {
+  margin-top: -0.75em;
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: #fff;
+}
+
+/* Morning -------------------------------------------------------------------- */
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .morning,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) 
+.day,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) 
+.tonight {
+  color: #0f2a40;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .morning {
+  padding: 0 var(--pad);
+}
+
+/*
+ * Sunrise comes up from below as you scroll. It is part of the page rather than
+ * the fixed sky, so the dark text here always has light behind it.
+ */
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .daytime {
+  margin-top: -50vh;
+  padding-top: 50vh;
+  background: linear-gradient(
+    transparent,
+    #f7c4a8 44vh,
+    #f4d6c8 80vh,
+    #cfe4ee 150vh,
+    #dceef7
+  );
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: end;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .lead h2 {
+  grid-column: 1 / -1;
+  font-size: clamp(3rem, 11vw, 10.5rem);
+  font-weight: 200;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .lead h2 span {
+  display: block;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .measure p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0 0.75rem;
+  border-top: 3px solid #0f2a40;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .measure b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .measure p + p {
+  border-color: #c4501b;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .body {
+  text-wrap: pretty;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .others {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding-top: clamp(5rem, 11vw, 9rem);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .others h3 {
+  margin-bottom: 0.875rem;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .others p {
+  max-width: 32rem;
+  text-wrap: pretty;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .day {
+  padding: clamp(8rem, 16vw, 13rem) var(--pad) 0;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .day h2,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) 
+.tonight h2 {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  font-weight: 200;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .times {
+  margin-top: 2.5rem;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .times li {
+  display: grid;
+  grid-template-columns: clamp(6rem, 17vw, 15rem) minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.875rem 0;
+  border-top: 1px solid #7fa7c0;
+  font-size: clamp(1.375rem, 2.3vw, 2rem);
+  line-height: 1.25;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .times time {
+  font-weight: 300;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  padding-top: 3.5rem;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .facts p {
+  max-width: 32rem;
+  text-wrap: pretty;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .facts strong {
+  display: block;
+  font-weight: 700;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .tonight {
+  position: relative;
+  --house: #1d4059;
+  --pane: #8fbbd3;
+  margin-top: clamp(8rem, 16vw, 13rem);
+  padding: 0 var(--pad) max(clamp(17rem, 44vh, 24rem), 24vw);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .tonight .lit {
+  display: none;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .form {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) auto;
+  gap: 0.5rem 0.75rem;
+  justify-content: start;
+  margin-top: 2.25rem;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .label {
+  grid-column: 1 / -1;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .input {
+  height: 3.25rem;
+  padding: 0 1.25rem;
+  border: 1px solid #3f6b87;
+  border-radius: 999px;
+  background: #fff;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .tonight .button {
+  background: #0f2a40;
+  color: #fff;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .tonight .button:hover {
+  background: #1f4a69;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .done {
+  margin-top: 2.25rem;
+  font-size: 1.75rem;
+}
+
+@media (max-width: 56rem) {
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .world {
+    font-size: 1.1875rem;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .captions > div {
+    top: 5.5rem;
+    bottom: auto;
+    width: auto;
+    right: var(--pad);
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .captions h2 {
+    margin-bottom: 0.625rem;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .star {
+    padding-left: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.15;
+    width: 38cqw;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .star::before {
+    top: 0.35em;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .star,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) 
+  .group {
+    margin-top: -0.6em;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .group {
+    font-size: 1.25rem;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .lead,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) 
+  .others,:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) 
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .measure {
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 30rem) {
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .form .button {
+    justify-self: start;
+  }
+}
+
+/* No scroll-driven rearranging: show the night's result with all its captions. */
+@media (prefers-reduced-motion: reduce) {
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .stage {
+    height: auto;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .pin {
+    position: relative;
+    height: auto;
+    padding: 6rem var(--pad);
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .captions {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .captions > div {
+    position: static;
+    width: auto;
+    max-width: 30rem;
+    transition: none;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="opus-5.6"]) .field {
+    position: relative;
+    height: 90vh;
+    margin: 3rem calc(var(--pad) * -1) 0;
+  }
+}

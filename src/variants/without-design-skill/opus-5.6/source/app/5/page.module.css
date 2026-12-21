@@ -1,0 +1,460 @@
+/* A back-of-book index on pink stock, set in one family and one ink. */
+.page {
+  --stock: #f8bccb;
+  --ink: #450a1b;
+  --red: #ad0025;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--stock);
+  color: var(--ink);
+  font-family: var(--font-piazzolla), serif;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums;
+}
+
+:global(html):has(.page) {
+  background: #f8bccb;
+}
+
+.page ::selection {
+  background: var(--ink);
+  color: var(--stock);
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.25rem var(--pad) 0;
+}
+
+.top a:last-child:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mark {
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.title {
+  max-width: 11.5em;
+  padding: clamp(1.5rem, 3vw, 2.75rem) var(--pad) clamp(2rem, 4vw, 3.5rem);
+  box-sizing: content-box;
+  font-size: clamp(3.125rem, 8.7vw, 9.75rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  word-spacing: 0.09em;
+}
+
+/* The index -------------------------------------------------------------------- */
+
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  padding: 0 var(--pad);
+}
+
+.intro p {
+  text-wrap: pretty;
+}
+
+.intro .key {
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.desk {
+  position: sticky;
+  top: 1.5rem;
+  margin-top: 2rem;
+}
+
+.search {
+  display: block;
+  font-weight: 700;
+}
+
+.search input {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  margin-top: 0.375rem;
+  padding: 0 0.875rem;
+  border: 2px solid var(--ink);
+  background: #fff;
+  font-weight: 400;
+}
+
+.search input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(0.4);
+}
+
+.note {
+  min-height: 19rem;
+  padding-top: 1.75rem;
+}
+
+.note h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.noteDate {
+  margin-top: 0.5rem;
+}
+
+.noteText {
+  margin-top: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.see {
+  margin-top: 0.875rem;
+}
+
+.see button {
+  font-weight: 700;
+  color: var(--red);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.see button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.columns {
+  position: relative;
+  columns: 3 14rem;
+  column-gap: 3rem;
+  align-self: start;
+  font-size: 1.0625rem;
+  line-height: 1.38;
+}
+
+.lines {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lines path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  animation: run 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@keyframes run {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.letter {
+  margin-bottom: 1.375rem;
+}
+
+.letter h3 {
+  break-after: avoid;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Entries sit over the lines, so a line never strikes through a word. */
+.letter li {
+  position: relative;
+  z-index: 1;
+  break-inside: avoid;
+  transition: opacity 180ms ease-out;
+}
+
+.letter li > button {
+  display: block;
+  width: calc(100% + 1rem);
+  margin: 0 -0.5rem;
+  padding: 0.1875rem 0.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.letter b {
+  font-weight: 600;
+}
+
+.letter li[data-feature] b {
+  font-weight: 800;
+  color: var(--red);
+}
+
+.letter li > button span {
+  display: block;
+  padding-left: 1.125rem;
+}
+
+.columns[data-pointing="true"] li:not([data-state]) {
+  opacity: 0.5;
+}
+
+.letter li[data-state="joined"] > button {
+  background: #fff;
+}
+
+.letter li[data-state="active"] > button {
+  background: var(--ink);
+  color: #fff;
+}
+
+.letter li[data-state="active"][data-feature] b {
+  color: #ff9db1;
+}
+
+.inline,
+.more {
+  display: none;
+}
+
+/* The trail ----------------------------------------------------------------------- */
+
+.chain {
+  margin-top: clamp(5rem, 10vw, 9rem);
+  padding: clamp(4rem, 9vw, 8rem) var(--pad);
+  background: var(--ink);
+  color: var(--stock);
+}
+
+.run {
+  max-width: 14em;
+  font-size: clamp(2.75rem, 7.6vw, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  word-spacing: 0.06em;
+}
+
+.run span {
+  white-space: nowrap;
+}
+
+.run i {
+  font-weight: 300;
+}
+
+.after {
+  max-width: 37rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  font-size: 1.375rem;
+  text-wrap: pretty;
+}
+
+/* How, and start --------------------------------------------------------------------- */
+
+.how {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  padding: clamp(5rem, 10vw, 9rem) var(--pad) 0;
+}
+
+.how h2 {
+  font-size: clamp(2.5rem, 5.2vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+.how div {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 38rem;
+  font-size: 1.375rem;
+  line-height: 1.42;
+}
+
+.how p {
+  /* Hanging indent, like the entries above. */
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
+  text-wrap: pretty;
+}
+
+.start {
+  padding: clamp(6rem, 12vw, 11rem) var(--pad) 9rem;
+}
+
+.start h2 {
+  margin-left: -0.03em;
+  font-size: clamp(4.5rem, 17vw, 19rem);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.03em;
+  word-spacing: 0.08em;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) auto;
+  gap: 0.375rem 0.75rem;
+  justify-content: start;
+  margin-top: 3rem;
+}
+
+.label {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.input {
+  height: 3.25rem;
+  padding: 0 0.875rem;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+
+.button {
+  height: 3.25rem;
+  padding: 0 1.5rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+.button:hover {
+  background: var(--red);
+}
+
+.done {
+  margin-top: 3rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 60rem) {
+  .book,
+  .how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk {
+    position: static;
+  }
+
+  /* Notes open under their entry instead of in the side column. */
+  .note {
+    display: none;
+  }
+
+  .columns {
+    columns: auto;
+    margin-inline: -0.5rem;
+    padding-inline: 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  /* The entry these belong to is still folded away. */
+  .columns[data-open="false"] li[data-state="joined"] > button {
+    background: none;
+  }
+
+  .letter li > button {
+    padding-block: 0.375rem;
+  }
+
+  .inline {
+    display: block;
+    padding: 0.75rem 0 1.25rem 1.125rem;
+  }
+
+  .inline .noteDate {
+    margin-top: 0;
+  }
+
+  .inline .noteText {
+    margin-top: 0.25rem;
+    font-size: 1.375rem;
+  }
+
+  .see button {
+    min-height: 2rem;
+  }
+
+  .columns[data-open="false"] {
+    max-height: 60rem;
+    overflow: hidden;
+  }
+
+  .columns[data-open="false"] .more {
+    position: absolute;
+    z-index: 2;
+    inset: auto calc(var(--pad) * -1) 0;
+    display: block;
+    height: 9rem;
+    padding: 4.5rem var(--pad) 0;
+    background: linear-gradient(transparent, var(--stock) 50%);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .run span {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 30rem) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form .button {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lines path {
+    animation: none;
+  }
+
+  .letter li {
+    transition: none;
+  }
+}
