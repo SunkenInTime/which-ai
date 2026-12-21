@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-21",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing (Claude Opus 5.6: $4 input, $5 five-minute cache writes, $0.20 cache reads, $20 output per million tokens; standard rates across the full 1M context)",
+  "ratesUsdPerMillion": {
+    "input": 4,
+    "cacheWrite5m": 5,
+    "cacheRead": 0.2,
+    "output": 20
+  },
+  "method": "From the usage Claude Code reports in the session's result event (modelUsage). The arithmetic matches its total_cost_usd. All cache writes were five-minute writes, output includes thinking, and Opus 5.6 was the only model used. The runs used a subscription, so these are estimates, not charges.",
+  "records": [
+    {
+      "condition": "no-skills",
+      "usage": {
+        "inputTokens": 88,
+        "cacheWrite5mTokens": 310585,
+        "cacheReadTokens": 6082732,
+        "outputTokens": 154457,
+        "thinkingTokens": 53641
+      },
+      "usd": 5.859
+    },
+    {
+      "condition": "frontend-design",
+      "usage": {
+        "inputTokens": 68,
+        "cacheWrite5mTokens": 269491,
+        "cacheReadTokens": 3670766,
+        "outputTokens": 149797,
+        "thinkingTokens": 52382
+      },
+      "usd": 5.0778
+    }
+  ]
+}

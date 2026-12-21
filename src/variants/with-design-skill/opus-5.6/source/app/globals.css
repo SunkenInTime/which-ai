@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+summary,
+select {
+  cursor: pointer;
+}
+
+/* Gallery adaptation: the variables next/font set on each page, with the renamed families from fonts.css. */
+[data-source-html] {
+  --solway: "Opus Design Solway", "Opus Design Solway Fallback";
+  --pen: "Opus Design Nanum Pen Script", "Opus Design Nanum Pen Script Fallback";
+  --marker: "Opus Design Covered By Your Grace", "Opus Design Covered By Your Grace Fallback";
+  --averia: "Opus Design Averia Serif Libre", "Opus Design Averia Serif Libre Fallback";
+  --hammersmith: "Opus Design Hammersmith One", "Opus Design Hammersmith One Fallback";
+  --cabin: "Opus Design Cabin", "Opus Design Cabin Fallback";
+  --gotisch: "Opus Design Grenze Gotisch", "Opus Design Grenze Gotisch Fallback";
+  --grenze: "Opus Design Grenze", "Opus Design Grenze Fallback";
+  --anybody: "Opus Design Anybody", "Opus Design Anybody Fallback";
+}

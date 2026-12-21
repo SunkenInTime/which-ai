@@ -1,0 +1,88 @@
+{
+  "model": "claude-opus-5-6",
+  "modelLabel": "Opus 5.6",
+  "reasoning": "--effort xhigh (as in the Fable 5.2 frontend runs)",
+  "date": "2026-12-21 UTC",
+  "runner": "Claude Code 2.1.354, headless, on t3os (Ubuntu 26.04, Ryzen 7 5700U)",
+  "argv": [
+    "-p",
+    "--model",
+    "claude-opus-5-6",
+    "--effort",
+    "xhigh",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "<run>/mcp.json",
+    "--dangerously-skip-permissions",
+    "--output-format",
+    "stream-json",
+    "--verbose"
+  ],
+  "wrapper": "sudo unshare --mount; mount --bind empty-etc over /etc/codex and /etc/claude-code; read-only empty folder over /home/dara/.claude, .agents and .gemini; mount --bind <run>/tmp /tmp; setpriv --reuid=dara --regid=dara --init-groups; env -i",
+  "environment": {
+    "HOME": "<run>/home",
+    "TMPDIR": "<run>/tmp",
+    "PATH": "/home/dara/.local/share/vite-plus/js_runtime/node/26.13.1/bin:/usr/local/bin:/usr/bin:/bin",
+    "SHELL": "/bin/bash",
+    "LANG": "C.UTF-8",
+    "TERM": "dumb",
+    "USER": "dara",
+    "CHROME_PATH": "/home/dara/Code/bench-opus-5-6/ms-playwright/chromium-1247/chrome-linux64/chrome",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dara/Code/bench-opus-5-6/ms-playwright",
+    "npm_config_cache": "/home/dara/Code/bench-opus-5-6/npm-cache",
+    "CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1",
+    "CLAUDE_CODE_SYNC_SKILLS": "0",
+    "CLAUDE_CODE_SYNC_PLUGINS": "0",
+    "CLAUDE_CODE_DISABLE_POLICY_SKILLS": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8317"
+  },
+  "signIn": "Dara's CLIProxyAPI hub on the same box (Anthropic Messages API, backed by Claude subscriptions), as in the Fable 5.2 gemini-design-skill run, because the box's own Claude login had ended. The key came from an apiKeyHelper in the run's settings.json.",
+  "isolation": "Fresh HOME per session; settings only turned off claude.ai skill and plugin sync and named the key helper. The box's and Dara's agent instruction folders and the shared /tmp were hidden. Context isolation, not a filesystem jail; both sessions shared the machine's network ports.",
+  "browser": "Playwright MCP 0.0.83: --browser chromium --isolated --headless --viewport-size 1440x960 --image-responses allow, Chromium 1247, the only MCP server.",
+  "starter": "Next.js 16.3.8 / React 19.2.8 starter @eeeb008, the same tarball as the Gemini Helium and GPT-6.3 Astra runs",
+  "starterLockfileSha256": "ce550054f4cc7927b16ae799d6108b8e122542ea0f17dd57142fbbd4ec1cb915",
+  "assignedSkillSha256": {
+    "frontend-design/SKILL.md": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+  },
+  "skillLocation": "work/.claude/skills/<name>",
+  "promptSha256": {
+    "no-skills": "c1d55a0155a3ee8fd48b7eca9235225308f305a4d88fec7d2ef5d987096ddbf3",
+    "frontend-design": "abb4bf7861d23f864cee62c750ae2d287e823629e9b2160a68335f5a484740d9",
+    "preflight": "b2af1929cd0e8a1af548bb72fdf5508d150e4beebb98a406107e0b10f5a6cd54"
+  },
+  "promptPolicy": "The gallery prompt with only the port changed (3551, 3552). One prompt, no follow-up, no edits to the generated apps by anyone else.",
+  "sessions": [
+    {
+      "condition": "no-skills",
+      "galleryGroup": "without-design-skill",
+      "sessionId": "f103768c-0c4a-4aba-9236-0d406361815b",
+      "baselineCommit": "bcf054f93227435e873935626c0779684eb82093",
+      "startedAt": "2026-12-21T19:54:03.329Z",
+      "endedAt": "2026-12-21T20:19:29.793Z",
+      "durationMs": 1525134,
+      "modelTime": "25m 25s",
+      "turns": 121,
+      "exitCode": 0,
+      "permissionDenials": 0,
+      "productName": "Mull",
+      "usd": 5.859
+    },
+    {
+      "condition": "frontend-design",
+      "galleryGroup": "with-design-skill",
+      "sessionId": "9531adb4-e093-45b4-9507-a87e6c1a522e",
+      "baselineCommit": "c63a3d4ae280b867d6f81ee4b48d67ecd08a21df",
+      "startedAt": "2026-12-21T19:54:03.354Z",
+      "endedAt": "2026-12-21T20:16:39.956Z",
+      "durationMs": 1355639,
+      "modelTime": "22m 35s",
+      "turns": 97,
+      "exitCode": 0,
+      "permissionDenials": 0,
+      "productName": "Mull",
+      "usd": 5.0778
+    }
+  ]
+}

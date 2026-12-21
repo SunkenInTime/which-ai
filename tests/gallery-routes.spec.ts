@@ -34,6 +34,16 @@ const latestRouteSmokeCases = galleryManifest
   }));
 
 const sampleRouteSmokeCases = [
+  { group: "without-design-skill", model: "opus-5.6", iteration: "1" },
+  { group: "without-design-skill", model: "opus-5.6", iteration: "2" },
+  { group: "without-design-skill", model: "opus-5.6", iteration: "3" },
+  { group: "without-design-skill", model: "opus-5.6", iteration: "4" },
+  { group: "without-design-skill", model: "opus-5.6", iteration: "5" },
+  { group: "with-design-skill", model: "opus-5.6", iteration: "1" },
+  { group: "with-design-skill", model: "opus-5.6", iteration: "2" },
+  { group: "with-design-skill", model: "opus-5.6", iteration: "3" },
+  { group: "with-design-skill", model: "opus-5.6", iteration: "4" },
+  { group: "with-design-skill", model: "opus-5.6", iteration: "5" },
   { group: "without-design-skill", model: "gemini-helium", iteration: "1" },
   { group: "without-design-skill", model: "gemini-helium", iteration: "2" },
   { group: "without-design-skill", model: "gemini-helium", iteration: "3" },
@@ -559,8 +569,9 @@ test("home page hides superseded-generation cards until Show Archived", async ({
   );
   await expect(page.getByTestId("gallery-card").filter({ hasText: "GPT 5.5 low" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Opus 5", exact: true })).toHaveCount(0);
-  // One card per section, With Gemini Design Skill and With Juice included; the With Taste Skill card carries "v2".
-  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(5);
+  // Opus 5.6 archives 5.5 With and Without Design Skill; 5.5 stays With Taste Skill (as "v2"), With Gemini Design Skill and With Juice.
+  await expect(page.getByRole("heading", { name: "Opus 5.6", exact: true })).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(3);
   for (const { label } of forceArchivedModels) {
     await expect(page.getByTestId("gallery-card").filter({ hasText: label })).toHaveCount(0);
   }
@@ -603,8 +614,9 @@ test("home search surfaces archived rows and syncs the URL", async ({ page }) =>
   await expect(page.getByText("No models match")).toBeVisible();
 
   await page.getByRole("button", { name: "Clear search" }).last().click();
-  // One card per section, With Gemini Design Skill and With Juice included; the With Taste Skill card carries "v2".
-  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(5);
+  // Opus 5.6 archives 5.5 With and Without Design Skill; 5.5 stays With Taste Skill (as "v2"), With Gemini Design Skill and With Juice.
+  await expect(page.getByRole("heading", { name: "Opus 5.6", exact: true })).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: /^Opus 5\.5( v2)?$/ })).toHaveCount(3);
   await expect(page).toHaveURL(/\/$/);
 });
 
@@ -846,10 +858,11 @@ test("taste-skill v2 reruns are marked on their card and in the skill picker", a
   }
 });
 
-test("Sol 6 and Opus 5.5 appear in all groups with the correct labs", async ({ page }) => {
+test("Sol 6 and the newest Opus appear in all groups with the correct labs", async ({ page }) => {
   await page.goto("/");
-  for (const group of ["with-design-skill", "with-taste-skill", "without-design-skill"]) {
-    for (const model of ["sol-6", "opus-5.5"]) {
+  // Opus 5.6 archives Opus 5.5 where it has a card; With Taste Skill still shows 5.5.
+  for (const [group, opus] of [["with-design-skill", "opus-5.6"], ["with-taste-skill", "opus-5.5"], ["without-design-skill", "opus-5.6"]]) {
+    for (const model of ["sol-6", opus]) {
       await expect(page.locator(`a[href="/${group}/${model}/1"]`).first()).toBeVisible();
     }
   }
@@ -1069,6 +1082,56 @@ test("Gemini Helium pages draw in their own prefixed fonts, render cleanly and k
       // Logos link to the top of the design, so they don't load a gallery page inside a compare or Lab Guess pane.
       await page.locator('[data-source-html] header a[href="#top"]').first().click();
       await expect(page).toHaveURL(new RegExp(`/preview/${group}/gemini-helium/${iteration}#top$`));
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
+test("Opus 5.6 pages draw in their own prefixed fonts, render cleanly and keep logo links in the pane", async ({ page }) => {
+  // The gallery serves the faces the originals' next/font build served under "Opus Base"/"Opus Design" family names,
+  // so other entries' same-named Google faces can't stand in for them. `logo` is the page's own home link, if any.
+  const pages = {
+    "without-design-skill": [
+      { font: "Opus Base Atkinson Hyperlegible Next", logo: "#top" },
+      { font: "Opus Base Ysabeau", logo: "#" },
+      { font: "Opus Base Science Gothic", logo: "#" },
+      { font: "Opus Base Gabarito", logo: "#" },
+      { font: "Opus Base Piazzolla", logo: "#" },
+    ],
+    "with-design-skill": [
+      { font: "Opus Design Solway", logo: "#top" },
+      { font: "Opus Design Averia Serif Libre", logo: null },
+      { font: "Opus Design Hammersmith One", logo: "#top" },
+      { font: "Opus Design Grenze Gotisch", logo: null },
+      { font: "Opus Design Anybody", logo: null },
+    ],
+  } as const;
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("requestfailed", (request) => {
+    if (request.url().includes("/variants/")) errors.push(`${request.url()} ${request.failure()?.errorText}`);
+  });
+  for (const [group, designs] of Object.entries(pages)) {
+    for (const [index, { font, logo }] of designs.entries()) {
+      const path = `/preview/${group}/opus-5.6/${index + 1}`;
+      await page.goto(path);
+      const heading = page.locator("[data-source-html] h1").first();
+      await expect(heading).toBeVisible();
+      await expect(heading).toHaveCSS("font-family", new RegExp(`^"${font}"`));
+      await expect
+        .poll(() =>
+          page.evaluate(
+            (family) => [...document.fonts].some((face) => face.family.replace(/"/g, "") === family && face.status === "loaded"),
+            font,
+          ),
+        )
+        .toBe(true);
+      // The model's own switcher isn't rendered; the gallery has its own.
+      await expect(page.locator('[data-source-html] nav[aria-label="Switch design"]')).toHaveCount(0);
+      if (logo) {
+        await page.locator(`[data-source-html] header a[href="${logo}"]`).first().click();
+        await expect(page).toHaveURL(new RegExp(`${path}${logo}$`));
+      }
     }
   }
   expect(errors).toEqual([]);

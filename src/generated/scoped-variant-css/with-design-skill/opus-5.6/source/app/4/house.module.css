@@ -1,0 +1,415 @@
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]):has(.page) {
+  background: #171a4d;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .page {
+  --night: #171a4d;
+  --moon: #ffd772;
+  --paper: #fff3d6;
+  --gutter: clamp(20px, 4.5vw, 72px);
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--grenze), serif;
+  font-size: clamp(21px, 1.7vw, 25px);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .page :focus-visible {
+  outline: 3px solid var(--moon);
+  outline-offset: 4px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px var(--gutter);
+  pointer-events: none;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .header a {
+  pointer-events: auto;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .logo {
+  font: 600 40px/1 var(--gotisch);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .headerCta,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.submit {
+  padding: 9px 20px 11px;
+  background: var(--moon);
+  color: var(--night);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 99px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .headerCta:hover,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.submit:hover {
+  background: #fff;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .walk {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .text {
+  grid-area: 1 / 1;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .text section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 96px clamp(24px, 3vw, 56px) 96px var(--gutter);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .h1,:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+.h2 {
+  font-family: var(--gotisch);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .h1 {
+  font-size: clamp(60px, 7.4vw, 124px);
+  line-height: 0.86;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .h2 {
+  font-size: clamp(50px, 5.6vw, 92px);
+  line-height: 0.9;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .text p {
+  max-width: 27em;
+  margin-top: 26px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 26px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .rooms a {
+  color: var(--moon);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .rooms a:hover {
+  color: #fff;
+}
+
+/* The house */
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .stage {
+  position: sticky;
+  top: 0;
+  grid-area: 1 / 2;
+  height: 100svh;
+  overflow: hidden;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .camera {
+  transform-origin: 0 0;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .camera[data-walking] {
+  transition: transform 1.15s cubic-bezier(0.6, 0, 0.15, 1);
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .shell {
+  fill: #0d0f33;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .earth {
+  fill: #3a2a5e;
+}
+
+/* More ground, for when the camera is down in the cellar. */
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .deep {
+  fill: #3a2a5e;
+  opacity: 0;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .camera[data-walking] .deep {
+  opacity: 1;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .stones {
+  fill: #51407a;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .grass {
+  fill: #2c6b63;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .tree {
+  fill: #245a5c;
+}
+
+/* Lights off: one family of blues, shared by every room. */
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room {
+  --w: #282c70;
+  --f: #1b1e54;
+  --a: #4a52a6;
+  --b: #363c8a;
+  --c: #30357e;
+  --d: #1d2059;
+  --e: #414894;
+  cursor: pointer;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room * {
+  transition:
+    fill 0.7s,
+    stroke 0.7s,
+    opacity 0.5s;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .beam {
+  fill: #fff3c4;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-lit] .beam {
+  opacity: 0.28;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-room="hall"][data-lit] {
+  --w: #5cb8a4;
+  --f: #17464a;
+  --a: #fff3d6;
+  --b: #d8432c;
+  --c: #2f8478;
+  --d: #17464a;
+  --e: #ffcf5c;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-room="kitchen"][data-lit] {
+  --w: #f7b733;
+  --f: #6e2519;
+  --a: #fff3d6;
+  --b: #d8432c;
+  --c: #2f8a86;
+  --d: #6e2519;
+  --e: #f49a86;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-room="study"][data-lit] {
+  --w: #d9503a;
+  --f: #571420;
+  --a: #fff3d6;
+  --b: #f7b733;
+  --c: #2a6f8f;
+  --d: #571420;
+  --e: #ffcf5c;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-room="attic"][data-lit] {
+  --w: #f3a3ae;
+  --f: #6d2140;
+  --a: #fff3d6;
+  --b: #b93a3f;
+  --c: #3a8d8a;
+  --d: #6d2140;
+  --e: #ffcf5c;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-room="cellar"][data-lit] {
+  --w: #7f93e6;
+  --f: #232766;
+  --a: #fff3d6;
+  --b: #d8432c;
+  --c: #2f8478;
+  --d: #232766;
+  --e: #ffcf5c;
+}
+
+/* Someone is asleep in here, so it only ever gets moonlight. */
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-room="bedroom"] {
+  --w: #343a8c;
+  --a: #aab2ee;
+  --b: #5a62bd;
+  --c: #232766;
+  --e: #d5a9b8;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-room="bedroom"][data-lit] {
+  --w: #3b429b;
+  --a: #dfe3ff;
+  --b: #6b74d6;
+  --c: #171a4d;
+  --e: #ffd9a8;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .zed {
+  opacity: 0;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-active] .zed {
+  opacity: 1;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .tag {
+  opacity: 0;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .room[data-active] .tag {
+  opacity: 1;
+  transition-delay: 0.7s;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .tag text {
+  font: 600 10.5px var(--grenze);
+  fill: #1a1d57;
+}
+
+/* On arrival the lamps come on one room at a time. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .walk[data-stop="outside"] .camera:not([data-walking]) .room[data-lit] {
+    animation: gallery-with-design-skill-opus-5-6-source-app-4-house-module-lamp 0.01s backwards;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .walk[data-stop="outside"] .camera:not([data-walking]) .room[data-room="hall"] {
+    animation-delay: 0.35s;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .walk[data-stop="outside"] .camera:not([data-walking]) .room[data-room="kitchen"] {
+    animation-delay: 0.65s;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .walk[data-stop="outside"] .camera:not([data-walking]) .room[data-room="study"] {
+    animation-delay: 0.95s;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .walk[data-stop="outside"] .camera:not([data-walking]) .room[data-room="attic"] {
+    animation-delay: 1.25s;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .walk[data-stop="outside"] .camera:not([data-walking]) .room[data-room="cellar"] {
+    animation-delay: 1.55s;
+  }
+}
+
+@keyframes gallery-with-design-skill-opus-5-6-source-app-4-house-module-lamp {
+  from {
+    --w: #282c70;
+    --f: #1b1e54;
+    --a: #4a52a6;
+    --b: #363c8a;
+    --c: #30357e;
+    --d: #1d2059;
+    --e: #414894;
+  }
+}
+
+/* Sign-up */
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 27em;
+  margin-top: 28px;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .form label {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .field {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 9px 20px 11px;
+  background: #282c70;
+  border: 2px solid #7f93e6;
+  border-radius: 99px;
+  color: #fff;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .field::placeholder {
+  color: #b4bcf0;
+  opacity: 1;
+}
+
+:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .message {
+  flex-basis: 100%;
+  min-height: 2.8em;
+}
+
+@media (max-width: 860px) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .paper {
+    transform: scale(1.3);
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .walk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .stage {
+    grid-area: auto;
+    z-index: 5;
+    height: 50svh;
+    padding-top: 72px;
+    background: var(--night);
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .header {
+    padding-block: 14px;
+    background: var(--night);
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .logo {
+    font-size: 34px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .headerCta {
+    font-size: 19px;
+    padding: 5px 16px 7px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .text {
+    grid-area: auto;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .text section {
+    justify-content: flex-start;
+    min-height: 92svh;
+    padding: 24px var(--gutter) 80px;
+    scroll-margin-top: 50svh;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .text .outside {
+    min-height: 76svh;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .text p {
+    margin-top: 16px;
+  }
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .rooms {
+    margin-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) .camera[data-walking],:where(.gallery-generation[data-gallery-group="with-design-skill"][data-gallery-model="opus-5.6"]) 
+  .room * {
+    transition: none;
+  }
+}

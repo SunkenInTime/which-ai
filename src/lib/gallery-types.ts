@@ -40,6 +40,7 @@ export type ModelSlug =
   | "sol-6"
   | "luna-6"
   | "opus-5.5"
+  | "opus-5.6"
   | "sonnet-5.5"
   | "grok-4.7"
   | "gpt-6-astra"
