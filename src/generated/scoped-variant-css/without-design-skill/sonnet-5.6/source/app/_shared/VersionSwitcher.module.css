@@ -1,0 +1,68 @@
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="sonnet-5.6"]) .switcher {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 5px 5px 14px;
+  border-radius: 999px;
+  background: rgba(18, 18, 20, 0.92);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  font: 500 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="sonnet-5.6"]) .name {
+  min-width: 90px;
+  color: #c9c9cf;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="sonnet-5.6"]) .list {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="sonnet-5.6"]) .item {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="sonnet-5.6"]) .item:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="sonnet-5.6"]) .item:focus-visible {
+  outline: 2px solid #8ab4ff;
+  outline-offset: 1px;
+}
+
+:where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="sonnet-5.6"]) .item[aria-current="page"] {
+  background: #fff;
+  color: #111;
+}
+
+@media (max-width: 640px) {
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="sonnet-5.6"]) .switcher {
+    right: 50%;
+    bottom: 10px;
+    transform: translateX(50%);
+    padding-left: 5px;
+  }
+
+  :where(.gallery-generation[data-gallery-group="without-design-skill"][data-gallery-model="sonnet-5.6"]) .name {
+    display: none;
+  }
+}

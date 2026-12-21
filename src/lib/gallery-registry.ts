@@ -63,7 +63,11 @@ import withOpus55 from "@/variants/with-design-skill/opus-5.5";
 import withTasteOpus55 from "@/variants/with-taste-skill/opus-5.5";
 import withoutOpus55 from "@/variants/without-design-skill/opus-5.5";
 import withOpus56 from "@/variants/with-design-skill/opus-5.6";
+import withTasteOpus56 from "@/variants/with-taste-skill/opus-5.6";
 import withoutOpus56 from "@/variants/without-design-skill/opus-5.6";
+import withSonnet56 from "@/variants/with-design-skill/sonnet-5.6";
+import withTasteSonnet56 from "@/variants/with-taste-skill/sonnet-5.6";
+import withoutSonnet56 from "@/variants/without-design-skill/sonnet-5.6";
 import withoutGrok47 from "@/variants/without-design-skill/grok-4.7";
 import withTasteGrok47 from "@/variants/with-taste-skill/grok-4.7";
 import withGrok47 from "@/variants/with-design-skill/grok-4.7";
@@ -236,7 +240,11 @@ const registry: Partial<Record<RegistryKey, VariantModule>> = {
   "with-taste-skill:opus-5.5": withTasteOpus55,
   "without-design-skill:opus-5.5": withoutOpus55,
   "with-design-skill:opus-5.6": withOpus56,
+  "with-taste-skill:opus-5.6": withTasteOpus56,
   "without-design-skill:opus-5.6": withoutOpus56,
+  "with-design-skill:sonnet-5.6": withSonnet56,
+  "with-taste-skill:sonnet-5.6": withTasteSonnet56,
+  "without-design-skill:sonnet-5.6": withoutSonnet56,
   "without-design-skill:union-alpha": withoutUnionAlpha,
   "with-taste-skill:union-alpha": withTasteUnionAlpha,
   "with-design-skill:union-alpha": withUnionAlpha,

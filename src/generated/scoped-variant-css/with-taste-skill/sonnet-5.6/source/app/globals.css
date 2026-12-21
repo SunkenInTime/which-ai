@@ -1,0 +1,78 @@
+@layer base {
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) {
+    -webkit-text-size-adjust: 100%;
+  }
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) {
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) button,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) 
+  summary,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) 
+  select {
+    cursor: pointer;
+  }
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) button:disabled {
+    cursor: default;
+  }
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) h1,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) 
+  h2,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) 
+  h3 {
+    text-wrap: balance;
+  }
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) p {
+    text-wrap: pretty;
+  }
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) [id] {
+    scroll-margin-top: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) {
+    scroll-behavior: smooth;
+  }
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) [data-reveal] {
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) [data-reveal="waiting"] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Gallery adaptation: what next/font set on each page, with the renamed families from fonts.css. */
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) [data-source-html] {
+  --hand: "Sonnet Taste Shantell Sans", "Sonnet Taste Shantell Sans Fallback";
+  --display: "Sonnet Taste Anybody", "Sonnet Taste Anybody Fallback";
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .font-sonnet-taste-1 {
+  font-family: "Sonnet Taste Instrument Sans", "Sonnet Taste Instrument Sans Fallback";
+  font-style: normal;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .font-sonnet-taste-2 {
+  font-family: "Sonnet Taste Familjen Grotesk", "Sonnet Taste Familjen Grotesk Fallback";
+  font-style: normal;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .font-sonnet-taste-3 {
+  font-family: "Sonnet Taste Karla", "Sonnet Taste Karla Fallback";
+  font-style: normal;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .font-sonnet-taste-4 {
+  font-family: "Sonnet Taste Figtree", "Sonnet Taste Figtree Fallback";
+  font-style: normal;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .font-sonnet-taste-5 {
+  font-family: "Sonnet Taste Bricolage Grotesque", "Sonnet Taste Bricolage Grotesque Fallback";
+  font-style: normal;
+}

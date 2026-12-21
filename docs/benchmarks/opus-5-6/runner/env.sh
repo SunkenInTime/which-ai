@@ -18,6 +18,7 @@ PROXY_KEY_FILE=/home/dara/cliproxyapi/client-key
 skill_for() {
   case "$1" in
     frontend-design | preflight*) echo frontend-design ;;
+    design-taste) echo design-taste-frontend ;;
     no-skills) echo "" ;;
     *) echo "unknown slug: $1" >&2; return 1 ;;
   esac

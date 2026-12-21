@@ -42,6 +42,7 @@ export type ModelSlug =
   | "opus-5.5"
   | "opus-5.6"
   | "sonnet-5.5"
+  | "sonnet-5.6"
   | "grok-4.7"
   | "gpt-6-astra"
   | "gpt-6.2-astra"
@@ -93,10 +94,11 @@ export interface GalleryEntry {
   iterations: GalleryIteration[];
   /**
    * Version of the group's skill that produced this run, when it differs from the original.
-   * Taste-skill reruns with design-taste-frontend v2.1.4 (Leonxlnx/taste-skill@6010f91a) set `"v2"`;
+   * Taste-skill reruns with design-taste-frontend v2.1.4 (Leonxlnx/taste-skill@6010f91a) set `"v2"`, and runs with
+   * its 2.6 rewrite (@bada7b70) set `"v2.6"`;
    * absent means the original v1 skill recorded in that run's provenance.
    */
-  skillVersion?: "v2";
+  skillVersion?: "v2" | "v2.6";
 }
 
 export interface VariantRenderProps {

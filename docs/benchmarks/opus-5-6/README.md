@@ -1,6 +1,6 @@
 # Opus 5.6 in Claude Code
 
-Two frontend runs on 2026-12-21, Without Design Skill and With Design Skill, with `claude-opus-5-6` at `xhigh` effort in headless Claude Code 2.1.354 on t3os (Ubuntu 26.04). With Taste Skill wasn't run. Opus 5.6 joins the `anthropic-opus` lineage, so Opus 5.5 moves under Show Archived in these two sections and stays visible in the others.
+Three frontend runs on 2026-12-21, Without Design Skill, With Design Skill and With Taste Skill, with `claude-opus-5-6` at `xhigh` effort in headless Claude Code 2.1.354 on t3os (Ubuntu 26.04). The taste run came later the same day, with taste skill v2.6; it has [its own section](#with-taste-skill-v26). Opus 5.6 joins the `anthropic-opus` lineage, so Opus 5.5 moves under Show Archived in these three sections and stays visible in the others.
 
 ## How it ran
 
@@ -61,3 +61,21 @@ Source hashes for every file the model changed or added are in [no-skills.source
 Each original was rebuilt from its final source and ran as a production build next to the production gallery build on t3os. All 10 pages were loaded at 1440×1000 and 390×844 with reduced motion, from the original and from the gallery's preview route. In all 20 pairs the full-page screenshots are pixel-identical (`diffPixels = 0`, with animations off and the originals' switcher hidden), every element with its own text has the same font, size, weight, style, letter spacing and line height, and neither side has page errors, failed requests, broken images or sideways scrolling on phones.
 
 This checks that the embed is faithful. It is not an aesthetic score. One quirk is the model's own: With Design Skill /2 leaves a full stop alone at the start of a line at some window sizes (1440×960, the thumbnail's size, is one), and so does the original.
+
+## With Taste Skill v2.6
+
+The skill is design-taste-frontend at [Leonxlnx/taste-skill@bada7b70](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb), which is 2.6.0 plus the 18 commits after it, the version the skill's install command gave on the day. The gallery's earlier v2 entries used v2.1.4, and 2.6 is a rewrite: SKILL.md is about a page, and it asks for one round of drafts and a browser check instead of the earlier inspect-and-score loop. The card says `v2.6`, and its results aren't a like-for-like comparison with the `v2` cards.
+
+Everything else is the setup above, with the skill folder in `.claude/skills/design-taste-frontend` and port 3553.
+
+| Condition | Product | Started (UTC) | Model time | Turns | Browser use | Cost |
+| --- | --- | --- | ---: | ---: | --- | ---: |
+| With Taste Skill v2.6 | Mull | 21:20:32 | 30m 15s | 148 | 22 Playwright scripts, plus the skill's own `look.mjs` checks | $7.44 |
+
+Usage: 106 input, 404,781 cache-write, 8,832,345 cache-read and 182,251 output tokens. For scale, Opus 5.5's v2.1.4 run took 60 minutes and $64.80, with five helper agents; this one started none.
+
+**What it made** ([final reply](design-taste.final.txt)): the app itself as the landing page, with notes that link as you type; one sentence whose phrases unfold; a spilled pile of slips that sorts itself as you scroll; eight months of notes fading back into fog; and a 3D brain drawn from the text of the notes.
+
+**Gallery adaptation** follows the same pattern, with fonts renamed "Opus Taste …". The `@/components` and `@/lib` imports point into the variant folder, and `brain-still.webp` (the still picture /5 shows instead of its WebGL brain, for example under reduced motion) moves to `public/variants/with-taste-skill/opus-5.6/`. The skill's `.taste-skill/` notes and screenshots aren't part of the source.
+
+**Gallery verification** used the same 10 page and size pairs. These pages animate and draw to canvases even under reduced motion, so full-page captures taken while other pages loaded caught some of them mid-frame, in the original or in the gallery. The six pairs that differed that way were compared again after settling, at four scroll positions each, and all are pixel-identical, with the same page heights and no page errors or failed requests. The other four matched on the first pass.

@@ -1,0 +1,109 @@
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .switcher {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 100;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #f4f4f2;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .bar,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) 
+.panel {
+  background: #191a1b;
+  border: 1px solid rgb(255 255 255 / 0.22);
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .bar {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .step,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) 
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  color: inherit;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .toggle {
+  gap: 8px;
+  padding: 0 10px 0 6px;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .step:hover,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) 
+.toggle:hover,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) 
+.panel a:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .switcher :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #f4f4f2;
+  color: #191a1b;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .name {
+  min-width: 92px;
+  text-align: left;
+  white-space: nowrap;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .panel {
+  width: min(280px, calc(100vw - 32px));
+  padding: 6px;
+  border-radius: 18px;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .panel a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 8px;
+  border-radius: 12px;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .panel a[aria-current="page"] {
+  background: rgb(255 255 255 / 0.14);
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .panel strong,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) 
+.panel small {
+  display: block;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .panel strong {
+  font-weight: 600;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .panel small {
+  color: #b9bbbd;
+  font-size: 13px;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .panel p {
+  margin: 0;
+  padding: 8px 8px 4px;
+  color: #b9bbbd;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .name {
+    display: none;
+  }
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="sonnet-5.6"]) .toggle {
+    padding: 0 6px;
+  }
+}

@@ -1,0 +1,22 @@
+All five designs are built and running: **http://localhost:3562/1** through **/5**. The floating button at the bottom switches between them, and so do the number keys 1–5.
+
+All five sell the same app, which I named **Hindmind**, so you're comparing designs rather than products. Each leads with a different pitch:
+
+| Page | Headline | Try this | Best if the pitch is |
+|---|---|---|---|
+| `/1` Transit map | You can get there from here. | Click any stop to route to that note | Your ideas connect |
+| `/2` Forgetting | You'll forget most of this by Friday. | Drag the slider, then switch to "In Hindmind" | You won't lose things |
+| `/3` Desk | Get it out of your head and off your desk. | Drag the scraps, then "Tidy my desk" | Capture anything |
+| `/4` Tip of the tongue | It's on the tip of your tongue. | Ask one of the sample questions | Find it by asking |
+| `/5` Index | Never file a note again. | Press "Add note" and watch it get filed | No folders |
+
+If I had to pick one, I'd take `/2`: it makes you feel the problem before it says anything about the product. `/1` is the most distinctive to look at.
+
+**Before you show these to anyone**
+- **Made-up details:** the name, the $8 price, the platform list, the sample notes and the product claims (plain Markdown files, private sync, reading handwriting) are all my inventions. The name and price on the pages can be changed in `app/_content/product.ts`, though some "Hindmind" text in the examples and switcher logic is separate from the price and platforms.
+- **Demos are scripted:** `/4` only knows four answers, and `/5` files notes by simple word matching. Neither uses AI.
+- **Buttons:** the "Get Hindmind free" buttons only move you around the page. There's nothing to download yet.
+
+Lint, type check and the production build pass. There's no sideways scrolling at phone or tablet widths and no console errors. I tested in an automated browser, not on a real phone or in Safari.
+
+`/` now redirects to `/1`. I left the dev server running; to start it again later, use `npm run dev -- -p 3562`. Nothing is committed.

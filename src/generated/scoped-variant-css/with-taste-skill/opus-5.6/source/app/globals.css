@@ -1,0 +1,49 @@
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) {
+  min-height: 100svh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) button,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"])  summary,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"])  label[for],:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"])  a {
+  touch-action: manipulation;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) button,:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"])  summary {
+  cursor: pointer;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) summary {
+  list-style: none;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) summary::-webkit-details-marker {
+  display: none;
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) ::selection {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Gallery adaptation: what next/font set on each page, with the renamed families from fonts.css. */
+:where(.gallery-generation[data-gallery-group="with-taste-skill"][data-gallery-model="opus-5.6"]) [data-source-html] {
+  --f1: "Opus Taste Schibsted Grotesk", "Opus Taste Schibsted Grotesk Fallback";
+  --f1-mono: "Opus Taste Red Hat Mono", "Opus Taste Red Hat Mono Fallback";
+  --f2: "Opus Taste Familjen Grotesk", "Opus Taste Familjen Grotesk Fallback";
+  --f3: "Opus Taste Special Gothic";
+  --f3-head: "Opus Taste Special Gothic Condensed One";
+  --f4: "Opus Taste Zalando Sans";
+  --f5: "Opus Taste Red Hat Display", "Opus Taste Red Hat Display Fallback";
+  --f5-mono: "Opus Taste Red Hat Mono", "Opus Taste Red Hat Mono Fallback";
+}
